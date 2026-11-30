@@ -220,7 +220,7 @@ El objetivo tiene que ser **SMART**.
 
 Para cada servicio, **2 o 3 indicadores**, cada uno con su ficha. Copiad esta plantilla:
 
-```
+
 | Campo | |
 |---|---|
 | Nombre | |
@@ -229,7 +229,7 @@ Para cada servicio, **2 o 3 indicadores**, cada uno con su ficha. Copiad esta pl
 | Definiciones | |
 | Fuente de los datos | |
 | Limitaciones | |
-```
+
 
 Al menos un indicador de cada servicio tiene que ser de **rendimiento** y al menos uno, de **satisfacción o percepción**.
 
