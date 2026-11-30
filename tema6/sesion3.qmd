@@ -124,22 +124,26 @@ Un **único fichero Excel**, en el repositorio, con **una sola pestaña** en for
 
 | Columna | Contenido |
 |----|----|
-| `id` | Código del indicador (`I01`, `I02`...) |
-| `indicador` | Nombre corto |
-| `servicio` | Servicio, producto o proceso |
-| `nivel` | Recurso, proceso, producto o resultado |
+| `indicador` | Nombre corto del indicador |
+| `definicion` | Qué mide y cómo se calcula, en una frase |
 | `dimension` | Rendimiento, satisfacción o eficiencia |
 | `ambito` | Colegio Máximo o BUG |
 | `periodo` | Año o curso |
-| `numerador` | Valor del numerador |
-| `denominador` | Valor del denominador |
 | `valor` | Resultado del indicador |
-| `unidad` | %, por usuario, escala 1-9... |
-| `meta` | Valor de la meta |
-| `fuente` | Nombre de la fuente |
-| `url` | Enlace a la fuente |
+| `fuente` | Nombre y enlace de la fuente |
 | `fecha_consulta` | Cuándo se consultó |
-| `nota` | Rupturas, estimaciones, avisos |
+| `nota` | Rupturas de serie, estimaciones, avisos |
+
+*¿Cómo trabajar con NotebookLM?*
+
+Podéis cargar en un cuaderno de NotebookLM toda la documentación que habéis reunido y usarlo para localizar datos y construir la tabla. Con estas reglas:
+
+1. **Cargad solo fuentes originales**: los PDF o páginas de REBIUN, las memorias de la BUG, los resultados de vuestra encuesta. No carguéis resúmenes hechos por una IA.
+2. **Preguntad por datos concretos**: «¿Cuántos préstamos registró la BUG en 2024 según el anuario de REBIUN?», no «Dame indicadores de la biblioteca».
+3. **Comprobad cada valor en el documento original.** Abrid la cita que da NotebookLM y verificad que el dato es del **año**, del **ámbito** (Colegio Máximo o BUG) y de la **definición** que buscáis. Son los tres errores más habituales.
+4. **En la columna `fuente` va el documento original**, nunca «NotebookLM».
+5. **Si NotebookLM no encuentra el dato, es un hueco.** No le pidáis que lo estime.
+6. **Guardad las preguntas que le hacéis.** Forman parte del protocolo de recogida y van en la página web.
 
 ### Parte 2. La página web
 
