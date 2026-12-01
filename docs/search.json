@@ -4,63 +4,108 @@
     "href": "tema7/sesion1.html",
     "title": "Visualizar información cuantitativa y cualitativa",
     "section": "",
-    "text": "Objetivos de la sesión\n\n\n\nAl terminar esta sesión deberíais ser capaces de:\n\nElegir el gráfico adecuado según lo que queréis mostrar: comparar, ver una evolución, contrastar con una meta o mostrar partes de un todo.\nMostrar información cualitativa sin forzarla a ser un número.\nReconocer gráficos que engañan aunque los datos sean correctos.\nMostrar siempre la referencia de cada indicador: meta, año anterior u otra organización."
+    "text": "Objetivos de la sesión\n\n\n\nAl terminar esta sesión deberíais ser capaces de:\n\nElegir el gráfico adecuado según lo que queréis mostrar: comparar, ver una evolución, contrastar con una meta o mostrar partes de un todo.\nMostrar información cualitativa sin forzarla a ser un número.\nReconocer gráficos que engañan aunque los datos sean correctos.\nMostrar siempre la referencia de cada indicador: meta, año anterior u otra organización.",
+    "crumbs": [
+      "Más sobre mí",
+      "T7 Del indicador al dashboard",
+      "Visualizar información cuantitativa y cualitativa"
+    ]
   },
   {
     "objectID": "tema7/sesion1.html#de-dónde-venimos",
     "href": "tema7/sesion1.html#de-dónde-venimos",
     "title": "Visualizar información cuantitativa y cualitativa",
     "section": "De dónde venimos",
-    "text": "De dónde venimos\nEn el Tema 6 construisteis el sistema de indicadores de la Biblioteca del Colegio Máximo y lo dejasteis en un Excel en formato largo. En este tema lo convertiremos en un dashboard. Antes de tocar ninguna herramienta, hay que saber cómo se muestra un dato para que se entienda bien.\n\nSi vuestro Excel del T6S3 no está terminado, empezad por ahí. Sin datos no hay dashboard."
+    "text": "De dónde venimos\nEn el Tema 6 construisteis el sistema de indicadores de la Biblioteca del Colegio Máximo y lo dejasteis en un Excel en formato largo. En este tema lo convertiremos en un dashboard. Antes de tocar ninguna herramienta, hay que saber cómo se muestra un dato para que se entienda bien.\n\nSi vuestro Excel del T6S3 no está terminado, empezad por ahí. Sin datos no hay dashboard.",
+    "crumbs": [
+      "Más sobre mí",
+      "T7 Del indicador al dashboard",
+      "Visualizar información cuantitativa y cualitativa"
+    ]
   },
   {
     "objectID": "tema7/sesion1.html#por-qué-visualizar",
     "href": "tema7/sesion1.html#por-qué-visualizar",
     "title": "Visualizar información cuantitativa y cualitativa",
     "section": "Por qué visualizar",
-    "text": "Por qué visualizar\nUna tabla sirve para consultar un valor concreto. Un gráfico sirve para ver patrones: qué sube, qué baja, qué destaca, qué está lejos de la meta.\nEl ejemplo clásico es el cuarteto de Anscombe: cuatro conjuntos de datos con la misma media, la misma varianza y la misma correlación que, al dibujarlos, no se parecen en nada.\n\nPero lo que hace visible un gráfico también lo puede esconder o deformar. Por eso elegir el gráfico es una decisión con consecuencias, como lo era elegir el indicador."
+    "text": "Por qué visualizar\nUna tabla sirve para consultar un valor concreto. Un gráfico sirve para ver patrones: qué sube, qué baja, qué destaca, qué está lejos de la meta.\nEl ejemplo clásico es el cuarteto de Anscombe: cuatro conjuntos de datos con la misma media, la misma varianza y la misma correlación que, al dibujarlos, no se parecen en nada.\n\nPero lo que hace visible un gráfico también lo puede esconder o deformar. Por eso elegir el gráfico es una decisión con consecuencias, como lo era elegir el indicador.",
+    "crumbs": [
+      "Más sobre mí",
+      "T7 Del indicador al dashboard",
+      "Visualizar información cuantitativa y cualitativa"
+    ]
   },
   {
     "objectID": "tema7/sesion1.html#qué-quiero-mostrar-qué-gráfico",
     "href": "tema7/sesion1.html#qué-quiero-mostrar-qué-gráfico",
     "title": "Visualizar información cuantitativa y cualitativa",
     "section": "¿Qué quiero mostrar? → ¿Qué gráfico?",
-    "text": "¿Qué quiero mostrar? → ¿Qué gráfico?\nLa pregunta no es «¿qué gráfico queda bonito?», sino «¿qué tiene que ver quien lo mire?».\n\nInformación cuantitativa\n\n\n\n\n\n\n\n\n\nQuiero mostrar…\nGráfico\nEjemplo en la biblioteca\nMejor evitar\n\n\n\n\nComparación entre categorías\nBarras (horizontales si los nombres son largos), ordenadas de mayor a menor\nPréstamos por servicio\nTartas con muchas porciones\n\n\nEvolución en el tiempo\nLíneas (barras si hay muy pocos periodos)\nPréstamos por usuario 2020-2025\nUnir con una línea categorías que no son tiempo\n\n\nValor frente a meta\nNúmero grande con la meta al lado, o barra de progreso\nSatisfacción con la sala: 7,2 (meta: 7)\nVelocímetros\n\n\nPartes de un todo\nBarra apilada al 100% (o simplemente barras)\nPréstamos por tipo de usuario\nTartas de más de 2-3 porciones; 3D\n\n\n\n\n\nInformación cualitativa\nNo todo indicador es un número. Recordad del T6S2: cualitativo no significa subjetivo.\n\n\n\n\n\n\n\n\nTipo\nCómo mostrarlo\nEjemplo\n\n\n\n\nSí / no\nTabla con iconos o texto\nCarta de servicios actualizada: ✅\n\n\nNiveles ordenados\nSemáforo o escala de color de menos a más\nAccesibilidad de la web: nivel medio 🟡\n\n\nCategorías sin orden\nEtiquetas o una tabla\nCanales de atención disponibles: presencial, correo, chat\n\n\nTexto (opiniones, quejas)\nUnas pocas citas seleccionadas y representativas\n«No encuentro enchufes libres en la sala»\n\n\n\nCuidado con convertir categorías en números para poder hacer un gráfico. Si pasáis «bajo, medio, alto» a 1, 2 y 3 y calculáis una media, estáis suponiendo que la distancia entre «bajo» y «medio» es la misma que entre «medio» y «alto». Casi nunca lo es."
+    "text": "¿Qué quiero mostrar? → ¿Qué gráfico?\nLa pregunta no es «¿qué gráfico queda bonito?», sino «¿qué tiene que ver quien lo mire?».\n\nInformación cuantitativa\n\n\n\n\n\n\n\n\n\nQuiero mostrar…\nGráfico\nEjemplo en la biblioteca\nMejor evitar\n\n\n\n\nComparación entre categorías\nBarras (horizontales si los nombres son largos), ordenadas de mayor a menor\nPréstamos por servicio\nTartas con muchas porciones\n\n\nEvolución en el tiempo\nLíneas (barras si hay muy pocos periodos)\nPréstamos por usuario 2020-2025\nUnir con una línea categorías que no son tiempo\n\n\nValor frente a meta\nNúmero grande con la meta al lado, o barra de progreso\nSatisfacción con la sala: 7,2 (meta: 7)\nVelocímetros\n\n\nPartes de un todo\nBarra apilada al 100% (o simplemente barras)\nPréstamos por tipo de usuario\nTartas de más de 2-3 porciones; 3D\n\n\n\n\n\nInformación cualitativa\nNo todo indicador es un número. Recordad del T6S2: cualitativo no significa subjetivo.\n\n\n\n\n\n\n\n\nTipo\nCómo mostrarlo\nEjemplo\n\n\n\n\nSí / no\nTabla con iconos o texto\nCarta de servicios actualizada: ✅\n\n\nNiveles ordenados\nSemáforo o escala de color de menos a más\nAccesibilidad de la web: nivel medio 🟡\n\n\nCategorías sin orden\nEtiquetas o una tabla\nCanales de atención disponibles: presencial, correo, chat\n\n\nTexto (opiniones, quejas)\nUnas pocas citas seleccionadas y representativas\n«No encuentro enchufes libres en la sala»\n\n\n\nCuidado con convertir categorías en números para poder hacer un gráfico. Si pasáis «bajo, medio, alto» a 1, 2 y 3 y calculáis una media, estáis suponiendo que la distancia entre «bajo» y «medio» es la misma que entre «medio» y «alto». Casi nunca lo es.",
+    "crumbs": [
+      "Más sobre mí",
+      "T7 Del indicador al dashboard",
+      "Visualizar información cuantitativa y cualitativa"
+    ]
   },
   {
     "objectID": "tema7/sesion1.html#gráficos-que-mienten-con-datos-correctos",
     "href": "tema7/sesion1.html#gráficos-que-mienten-con-datos-correctos",
     "title": "Visualizar información cuantitativa y cualitativa",
     "section": "Gráficos que mienten con datos correctos",
-    "text": "Gráficos que mienten con datos correctos\nUn gráfico puede engañar sin que ningún dato sea falso. El curso Calling Bullshit, de Carl Bergstrom y Jevin West, dedica un módulo a esto. Los trucos más habituales:\n\n\n\nTruco\nQué pasa\nRegla\n\n\n\n\nEje truncado\nLas barras no empiezan en 0 y una diferencia del 2% parece enorme\nEn barras, el eje empieza en 0. En líneas no hace falta, pero hay que indicarlo\n\n\nTinta desproporcionada\nEl área o el volumen no es proporcional al valor (burbujas, iconos que crecen, 3D)\nLa cantidad de tinta tiene que ser proporcional al valor\n\n\nDoble eje\nDos escalas distintas hacen que dos series parezcan relacionadas\nMejor dos gráficos, uno al lado del otro\n\n\nElegir el periodo\nEmpezar la serie justo en el peor año hace que todo parezca una mejora\nMostrar la serie completa o explicar por qué se corta\n\n\n\n\n\nPatos y zapatos de cristal\nEn el libro de Bergstrom y West (2020) aparecen dos figuras muy útiles:\n\nPatos: gráficos tan decorados que la forma importa más que los datos. El nombre viene de Tufte y de un edificio con forma de pato que vende patos.\nZapatos de cristal: datos encajados a la fuerza en una forma pensada para otra cosa, como una «tabla periódica» de algo o un «mapa de metro» de algo. La forma sugiere una estructura (filas que significan algo, líneas que conectan) que los datos no tienen.\n\n\n\n🤔 Quien diseña un gráfico es responsable de que se lea bien, no solo de que los datos sean correctos."
+    "text": "Gráficos que mienten con datos correctos\nUn gráfico puede engañar sin que ningún dato sea falso. El curso Calling Bullshit, de Carl Bergstrom y Jevin West, dedica un módulo a esto. Los trucos más habituales:\n\n\n\nTruco\nQué pasa\nRegla\n\n\n\n\nEje truncado\nLas barras no empiezan en 0 y una diferencia del 2% parece enorme\nEn barras, el eje empieza en 0. En líneas no hace falta, pero hay que indicarlo\n\n\nTinta desproporcionada\nEl área o el volumen no es proporcional al valor (burbujas, iconos que crecen, 3D)\nLa cantidad de tinta tiene que ser proporcional al valor\n\n\nDoble eje\nDos escalas distintas hacen que dos series parezcan relacionadas\nMejor dos gráficos, uno al lado del otro\n\n\nElegir el periodo\nEmpezar la serie justo en el peor año hace que todo parezca una mejora\nMostrar la serie completa o explicar por qué se corta\n\n\n\n\n\nPatos y zapatos de cristal\nEn el libro de Bergstrom y West (2020) aparecen dos figuras muy útiles:\n\nPatos: gráficos tan decorados que la forma importa más que los datos. El nombre viene de Tufte y de un edificio con forma de pato que vende patos.\nZapatos de cristal: datos encajados a la fuerza en una forma pensada para otra cosa, como una «tabla periódica» de algo o un «mapa de metro» de algo. La forma sugiere una estructura (filas que significan algo, líneas que conectan) que los datos no tienen.\n\n\n\n🤔 Quien diseña un gráfico es responsable de que se lea bien, no solo de que los datos sean correctos.",
+    "crumbs": [
+      "Más sobre mí",
+      "T7 Del indicador al dashboard",
+      "Visualizar información cuantitativa y cualitativa"
+    ]
   },
   {
     "objectID": "tema7/sesion1.html#sin-referencia-no-hay-indicador",
     "href": "tema7/sesion1.html#sin-referencia-no-hay-indicador",
     "title": "Visualizar información cuantitativa y cualitativa",
     "section": "Sin referencia no hay indicador",
-    "text": "Sin referencia no hay indicador\nLo vimos en el T6: un número sin referencia no dice nada. En un gráfico, la referencia tiene que verse:\n\n\n\n\n\n\n\nReferencia\nCómo se muestra\n\n\n\n\nMeta\nUna línea horizontal en el gráfico, o «meta: X» junto al número\n\n\nAño anterior\nEl valor anterior en gris, o una flecha ▲▼ con la variación\n\n\nOtra organización (benchmark, T4)\nUna barra o línea de la media de REBIUN o de una biblioteca similar\n\n\n\nUsad el color con significado: por ejemplo, en gris todo y en color solo lo que no cumple la meta. Si todo tiene color, nada destaca.\nLa información cualitativa también tiene referencia: ¿se esperaba que la carta de servicios estuviera actualizada? Entonces un ❌ es una alarma."
+    "text": "Sin referencia no hay indicador\nLo vimos en el T6: un número sin referencia no dice nada. En un gráfico, la referencia tiene que verse:\n\n\n\n\n\n\n\nReferencia\nCómo se muestra\n\n\n\n\nMeta\nUna línea horizontal en el gráfico, o «meta: X» junto al número\n\n\nAño anterior\nEl valor anterior en gris, o una flecha ▲▼ con la variación\n\n\nOtra organización (benchmark, T4)\nUna barra o línea de la media de REBIUN o de una biblioteca similar\n\n\n\nUsad el color con significado: por ejemplo, en gris todo y en color solo lo que no cumple la meta. Si todo tiene color, nada destaca.\nLa información cualitativa también tiene referencia: ¿se esperaba que la carta de servicios estuviera actualizada? Entonces un ❌ es una alarma.",
+    "crumbs": [
+      "Más sobre mí",
+      "T7 Del indicador al dashboard",
+      "Visualizar información cuantitativa y cualitativa"
+    ]
   },
   {
     "objectID": "tema7/sesion1.html#avisos-en-el-propio-gráfico",
     "href": "tema7/sesion1.html#avisos-en-el-propio-gráfico",
     "title": "Visualizar información cuantitativa y cualitativa",
     "section": "Avisos en el propio gráfico",
-    "text": "Avisos en el propio gráfico\nLas limitaciones de vuestras fichas no se quedan en la ficha. Si el lector no las ve, el gráfico engaña:\n\nRupturas de serie: marcad el cambio (una línea vertical discontinua, una nota) y no unáis con una línea los puntos de antes y de después.\nÁmbito: dejad claro si el dato es del Colegio Máximo o de la BUG. No los mezcléis en el mismo gráfico sin avisar.\nDatos que faltan: el hueco se deja visible. Un hueco no es un cero."
+    "text": "Avisos en el propio gráfico\nLas limitaciones de vuestras fichas no se quedan en la ficha. Si el lector no las ve, el gráfico engaña:\n\nRupturas de serie: marcad el cambio (una línea vertical discontinua, una nota) y no unáis con una línea los puntos de antes y de después.\nÁmbito: dejad claro si el dato es del Colegio Máximo o de la BUG. No los mezcléis en el mismo gráfico sin avisar.\nDatos que faltan: el hueco se deja visible. Un hueco no es un cero.",
+    "crumbs": [
+      "Más sobre mí",
+      "T7 Del indicador al dashboard",
+      "Visualizar información cuantitativa y cualitativa"
+    ]
   },
   {
     "objectID": "tema7/sesion1.html#tarea-cómo-mostraríais-vuestros-indicadores",
     "href": "tema7/sesion1.html#tarea-cómo-mostraríais-vuestros-indicadores",
     "title": "Visualizar información cuantitativa y cualitativa",
     "section": "Tarea: ¿cómo mostraríais vuestros indicadores?",
-    "text": "Tarea: ¿cómo mostraríais vuestros indicadores?\n\nAntes de construir el dashboard en la próxima sesión, vais a decidir cómo se muestra cada indicador de vuestro sistema. Hoy no hay código: papel, lápiz y criterio.\nPaso 1. La tabla (en grupo)\nEn la wiki, bajo el encabezado T7S1, completad una fila por cada indicador del sistema:\n\n\n\n\n\n\n\n\n\n\n\n\n\nid\nIndicador\nCuanti / cuali\n¿Qué quiero mostrar?\nGráfico\nReferencia que se muestra\nPor qué\nAviso\n\n\n\n\nI01\n\n\nComparación / evolución / frente a meta / partes de un todo / categoría\n\nMeta / año anterior / benchmark\nUna frase\nRuptura, ámbito, datos que faltan… (si lo hay)\n\n\n\nPaso 2. El boceto (individual)\nCada una elige los 3 indicadores con los que hará su dashboard en la próxima sesión y los dibuja a mano: ejes, referencia, títulos y avisos. Haced una foto y subidla a la wiki con vuestro nombre.\nAntes de dar la tarea por terminada, comprobad:\n\n¿Cada indicador tiene un gráfico elegido según lo que se quiere mostrar, y no por estética?\n¿Los indicadores cualitativos se muestran sin convertirlos en números falsos?\n¿Cada indicador tiene una referencia visible?\n¿En los bocetos de barras, el eje empieza en 0?\n¿Están marcados los avisos (rupturas, ámbito, datos que faltan)?\n\nEntrega. Tabla y bocetos en la wiki. Commit antes de que acabe la clase."
+    "text": "Tarea: ¿cómo mostraríais vuestros indicadores?\n\nAntes de construir el dashboard en la próxima sesión, vais a decidir cómo se muestra cada indicador de vuestro sistema. Hoy no hay código: papel, lápiz y criterio.\nPaso 1. La tabla (en grupo)\nEn la wiki, bajo el encabezado T7S1, completad una fila por cada indicador del sistema:\n\n\n\n\n\n\n\n\n\n\n\n\n\nid\nIndicador\nCuanti / cuali\n¿Qué quiero mostrar?\nGráfico\nReferencia que se muestra\nPor qué\nAviso\n\n\n\n\nI01\n\n\nComparación / evolución / frente a meta / partes de un todo / categoría\n\nMeta / año anterior / benchmark\nUna frase\nRuptura, ámbito, datos que faltan… (si lo hay)\n\n\n\nPaso 2. El boceto (individual)\nCada una elige los 3 indicadores con los que hará su dashboard en la próxima sesión y los dibuja a mano: ejes, referencia, títulos y avisos. Haced una foto y subidla a la wiki con vuestro nombre.\nAntes de dar la tarea por terminada, comprobad:\n\n¿Cada indicador tiene un gráfico elegido según lo que se quiere mostrar, y no por estética?\n¿Los indicadores cualitativos se muestran sin convertirlos en números falsos?\n¿Cada indicador tiene una referencia visible?\n¿En los bocetos de barras, el eje empieza en 0?\n¿Están marcados los avisos (rupturas, ámbito, datos que faltan)?\n\nEntrega. Tabla y bocetos en la wiki. Commit antes de que acabe la clase.",
+    "crumbs": [
+      "Más sobre mí",
+      "T7 Del indicador al dashboard",
+      "Visualizar información cuantitativa y cualitativa"
+    ]
   },
   {
     "objectID": "tema7/sesion1.html#lo-que-viene",
     "href": "tema7/sesion1.html#lo-que-viene",
     "title": "Visualizar información cuantitativa y cualitativa",
     "section": "Lo que viene",
-    "text": "Lo que viene\nEn la próxima sesión convertiréis vuestros bocetos en un dashboard con Quarto que lee directamente vuestro Excel."
+    "text": "Lo que viene\nEn la próxima sesión convertiréis vuestros bocetos en un dashboard con Quarto que lee directamente vuestro Excel.",
+    "crumbs": [
+      "Más sobre mí",
+      "T7 Del indicador al dashboard",
+      "Visualizar información cuantitativa y cualitativa"
+    ]
   },
   {
     "objectID": "tema6/sesion2.html",

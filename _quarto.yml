@@ -56,9 +56,9 @@ website:
           - tema6/sesion1.qmd
           - tema6/sesion2.qmd
           - tema6/sesion3.qmd
-      # - section: "7. Normativa ISO 9000/9001"
-      #   contents:
-      #     - tema7/sesion1.qmd
+      - section: "T7 Del indicador al dashboard"
+        contents:
+          - tema7/sesion1.qmd
       - href: TallerA/taller-github.qmd
         text: "Taller Github+Quarto"
       - href: Seminarios/2026_ec3metrics.qmd
