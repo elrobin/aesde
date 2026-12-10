@@ -1,0 +1,17 @@
+{
+  "hash": "be3148adb91ebaa48af1847bc62ae6ee",
+  "result": {
+    "engine": "knitr",
+    "markdown": "---\ntitle: \"Biblioteca del Colegio Máximo · Dashboard de ejemplo\"\nformat: dashboard\n---\n\n\n\n## Row {height=25%}\n\n\n::: {.cell content='valuebox' title='Satisfacción con la sala 2025 · meta: 7'}\n::: {.cell-output .cell-output-stdout}\n\n```\n$icon\n[1] \"check-circle\"\n\n$color\n[1] \"success\"\n\n$value\n[1] 7.2\n```\n\n\n:::\n:::\n\n\n\n::: {.cell content='valuebox' title='Préstamos por usuario 2025 · meta: 4.5'}\n::: {.cell-output .cell-output-stdout}\n\n```\n$icon\n[1] \"exclamation-triangle\"\n\n$color\n[1] \"warning\"\n\n$value\n[1] 4.45\n```\n\n\n:::\n:::\n\n\n## Row\n\n\n::: {.cell title='Préstamos por usuario: ¿llegamos a la meta?'}\n::: {.cell-output-display}\n![](dashboard-ejemplo_files/figure-html/unnamed-chunk-4-1.png){width=768}\n:::\n:::\n\n\n\n::: {.cell title='Ocupación media de los puestos (%)'}\n::: {.cell-output-display}\n![](dashboard-ejemplo_files/figure-html/unnamed-chunk-5-1.png){width=768}\n:::\n:::\n\n",
+    "supporting": [
+      "dashboard-ejemplo_files"
+    ],
+    "filters": [
+      "rmarkdown/pagebreak.lua"
+    ],
+    "includes": {},
+    "engineDependencies": {},
+    "preserve": {},
+    "postProcess": true
+  }
+}
