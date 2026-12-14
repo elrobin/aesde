@@ -60,9 +60,10 @@ website:
         contents:
           - tema7/sesion1.qmd
           - tema7/sesion2.qmd
-          - tema7/sesion3.qmd
+          # - tema7/sesion3.qmd
       - href: TallerA/taller-github.qmd
         text: "Taller Github+Quarto"
+      - href: TallerB/taller-dashboard-quarto.qmd
       - href: Seminarios/2026_ec3metrics.qmd
         text: "Seminario sobre certificación ISO"
 format:

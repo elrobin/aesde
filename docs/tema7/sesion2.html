@@ -2,12 +2,12 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="es" xml:lang="es"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.8.25">
+<meta name="generator" content="quarto-1.5.57">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Primer dashboard con Quarto – AESDE</title>
+<title>Diseñar dashboards que se entiendan – AESDE</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -21,9 +21,8 @@ ul.task-list li input[type="checkbox"] {
   vertical-align: middle;
 }
 /* CSS for syntax highlighting */
-html { -webkit-text-size-adjust: 100%; }
 pre > code.sourceCode { white-space: pre; position: relative; }
-pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span { line-height: 1.25; }
 pre > code.sourceCode > span:empty { height: 1.2em; }
 .sourceCode { overflow: visible; }
 code.sourceCode > span { color: inherit; text-decoration: inherit; }
@@ -34,7 +33,7 @@ div.sourceCode { overflow: auto; }
 }
 @media print {
 pre > code.sourceCode { white-space: pre-wrap; }
-pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+pre > code.sourceCode > span { display: inline-block; text-indent: -5em; padding-left: 5em; }
 }
 pre.numberSource code
   { counter-reset: source-line 0; }
@@ -65,21 +64,22 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../">
-<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
-<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
-<script src="../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<link href="../TallerA/taller-github.html" rel="next">
+<link href="../tema7/sesion1.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-065a5179aebd64318d7ea99d77b64a9e.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-969ddfa49e00a70eb3423444dbc81f6c.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-065a5179aebd64318d7ea99d77b64a9e.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark.css" rel="prefetch" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-ee89d3d96f8263eac5d21f3e431529a4.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-dbd836ca07335ffe93f531f12bcabfc4.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-ee89d3d96f8263eac5d21f3e431529a4.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap.min.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark.min.css" rel="prefetch" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<script src="../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -94,7 +94,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   ],
   "show-item-context": false,
   "language": {
-    "search-no-results-text": "No se han encontrado resultados",
+    "search-no-results-text": "Sin resultados",
     "search-matching-documents-text": "documentos encontrados",
     "search-copy-link-title": "Copiar el enlace en la búsqueda",
     "search-hide-matches-text": "Ocultar resultados adicionales",
@@ -107,182 +107,21 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     "search-label": "Buscar"
   }
 }</script>
+<script src="../site_libs/quarto-diagram/mermaid.min.js"></script>
+<script src="../site_libs/quarto-diagram/mermaid-init.js"></script>
+<link href="../site_libs/quarto-diagram/mermaid.css" rel="stylesheet">
 
 
 <link rel="stylesheet" href="../styles.css">
 </head>
 
-<body class="nav-sidebar docked nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
-    const toggleBodyColorMode = (bsSheetEl) => {
-      const mode = bsSheetEl.getAttribute("data-mode");
-      const bodyEl = window.document.querySelector("body");
-      if (mode === "dark") {
-        bodyEl.classList.add("quarto-dark");
-        bodyEl.classList.remove("quarto-light");
-      } else {
-        bodyEl.classList.add("quarto-light");
-        bodyEl.classList.remove("quarto-dark");
-      }
-    }
-    const toggleBodyColorPrimary = () => {
-      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
-      if (bsSheetEl) {
-        toggleBodyColorMode(bsSheetEl);
-      }
-    }
-    const setColorSchemeToggle = (alternate) => {
-      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
-      for (let i=0; i < toggles.length; i++) {
-        const toggle = toggles[i];
-        if (toggle) {
-          if (alternate) {
-            toggle.classList.add("alternate");
-          } else {
-            toggle.classList.remove("alternate");
-          }
-        }
-      }
-    };
-    const toggleColorMode = (alternate) => {
-      // Switch the stylesheets
-      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
-      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
-      manageTransitions('#quarto-margin-sidebar .nav-link', false);
-      if (alternate) {
-        // note: dark is layered on light, we don't disable primary!
-        enableStylesheet(alternateStylesheets);
-        for (const sheetNode of alternateStylesheets) {
-          if (sheetNode.id === "quarto-bootstrap") {
-            toggleBodyColorMode(sheetNode);
-          }
-        }
-      } else {
-        disableStylesheet(alternateStylesheets);
-        enableStylesheet(primaryStylesheets)
-        toggleBodyColorPrimary();
-      }
-      manageTransitions('#quarto-margin-sidebar .nav-link', true);
-      // Switch the toggles
-      setColorSchemeToggle(alternate)
-      // Hack to workaround the fact that safari doesn't
-      // properly recolor the scrollbar when toggling (#1455)
-      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
-        manageTransitions("body", false);
-        window.scrollTo(0, 1);
-        setTimeout(() => {
-          window.scrollTo(0, 0);
-          manageTransitions("body", true);
-        }, 40);
-      }
-    }
-    const disableStylesheet = (stylesheets) => {
-      for (let i=0; i < stylesheets.length; i++) {
-        const stylesheet = stylesheets[i];
-        stylesheet.rel = 'disabled-stylesheet';
-      }
-    }
-    const enableStylesheet = (stylesheets) => {
-      for (let i=0; i < stylesheets.length; i++) {
-        const stylesheet = stylesheets[i];
-        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
-          stylesheet.rel = 'stylesheet';
-        }
-      }
-    }
-    const manageTransitions = (selector, allowTransitions) => {
-      const els = window.document.querySelectorAll(selector);
-      for (let i=0; i < els.length; i++) {
-        const el = els[i];
-        if (allowTransitions) {
-          el.classList.remove('notransition');
-        } else {
-          el.classList.add('notransition');
-        }
-      }
-    }
-    const isFileUrl = () => {
-      return window.location.protocol === 'file:';
-    }
-    const hasAlternateSentinel = () => {
-      let styleSentinel = getColorSchemeSentinel();
-      if (styleSentinel !== null) {
-        return styleSentinel === "alternate";
-      } else {
-        return false;
-      }
-    }
-    const setStyleSentinel = (alternate) => {
-      const value = alternate ? "alternate" : "default";
-      if (!isFileUrl()) {
-        window.localStorage.setItem("quarto-color-scheme", value);
-      } else {
-        localAlternateSentinel = value;
-      }
-    }
-    const getColorSchemeSentinel = () => {
-      if (!isFileUrl()) {
-        const storageValue = window.localStorage.getItem("quarto-color-scheme");
-        return storageValue != null ? storageValue : localAlternateSentinel;
-      } else {
-        return localAlternateSentinel;
-      }
-    }
-    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
-      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
-      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
-      let newTheme = '';
-      if(authorPrefersDark) {
-        newTheme = isAlternate ? baseTheme : alternateTheme;
-      } else {
-        newTheme = isAlternate ? alternateTheme : baseTheme;
-      }
-      const changeGiscusTheme = () => {
-        // From: https://github.com/giscus/giscus/issues/336
-        const sendMessage = (message) => {
-          const iframe = document.querySelector('iframe.giscus-frame');
-          if (!iframe) return;
-          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
-        }
-        sendMessage({
-          setConfig: {
-            theme: newTheme
-          }
-        });
-      }
-      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
-      if (isGiscussLoaded) {
-        changeGiscusTheme();
-      }
-    };
-    const authorPrefersDark = false;
-    const darkModeDefault = authorPrefersDark;
-      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
-      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
-    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
-    // Dark / light mode switch
-    window.quartoToggleColorScheme = () => {
-      // Read the current dark / light value
-      let toAlternate = !hasAlternateSentinel();
-      toggleColorMode(toAlternate);
-      setStyleSentinel(toAlternate);
-      toggleGiscusIfUsed(toAlternate, darkModeDefault);
-      window.dispatchEvent(new Event('resize'));
-    };
-    // Switch to dark mode if need be
-    if (hasAlternateSentinel()) {
-      toggleColorMode(true);
-    } else {
-      toggleColorMode(false);
-    }
-  </script>
+<body class="nav-sidebar docked nav-fixed">
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
     <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
-    <a href="../index.html" class="navbar-brand navbar-brand-logo">
-    </a>
     <a class="navbar-brand" href="../index.html">
     <span class="navbar-title">AESDE</span>
     </a>
@@ -325,7 +164,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item">Primer dashboard con Quarto</li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../tema7/sesion1.html">T7 Del indicador al dashboard</a></li><li class="breadcrumb-item"><a href="../tema7/sesion2.html">Diseñar dashboards que se entiendan</a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Buscar" onclick="window.quartoOpenSearch();">
@@ -338,10 +177,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
   <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
-    <div class="pt-lg-2 mt-2 text-left sidebar-header">
-      <a href="../index.html" class="sidebar-logo-link">
-      </a>
-      </div>
         <div class="mt-2 flex-shrink-0 align-items-center">
         <div class="sidebar-search">
         <div id="quarto-search" class="" title="Buscar"></div>
@@ -526,12 +361,24 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
  <span class="menu-text">Visualizar información cuantitativa y cualitativa</span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../tema7/sesion2.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Diseñar dashboards que se entiendan</span></a>
+  </div>
+</li>
       </ul>
   </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../TallerA/taller-github.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Taller Github+Quarto</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../TallerB/taller-dashboard-quarto.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Taller de dashboards con Quarto</span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -551,25 +398,28 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
    
   <ul>
   <li><a href="#de-dónde-venimos" id="toc-de-dónde-venimos" class="nav-link active" data-scroll-target="#de-dónde-venimos">De dónde venimos</a></li>
-  <li><a href="#qué-es-un-dashboard" id="toc-qué-es-un-dashboard" class="nav-link" data-scroll-target="#qué-es-un-dashboard">¿Qué es un dashboard?</a></li>
-  <li><a href="#anatomía-de-un-quarto-dashboard" id="toc-anatomía-de-un-quarto-dashboard" class="nav-link" data-scroll-target="#anatomía-de-un-quarto-dashboard">Anatomía de un Quarto dashboard</a></li>
-  <li><a href="#paso-1.-leer-el-excel" id="toc-paso-1.-leer-el-excel" class="nav-link" data-scroll-target="#paso-1.-leer-el-excel">Paso 1. Leer el Excel</a></li>
-  <li><a href="#paso-2.-un-gráfico-con-su-meta" id="toc-paso-2.-un-gráfico-con-su-meta" class="nav-link" data-scroll-target="#paso-2.-un-gráfico-con-su-meta">Paso 2. Un gráfico con su meta</a></li>
-  <li><a href="#paso-3.-una-tarjeta-de-valor" id="toc-paso-3.-una-tarjeta-de-valor" class="nav-link" data-scroll-target="#paso-3.-una-tarjeta-de-valor">Paso 3. Una tarjeta de valor</a></li>
-  <li><a href="#trabajar-con-gemini" id="toc-trabajar-con-gemini" class="nav-link" data-scroll-target="#trabajar-con-gemini">Trabajar con Gemini</a></li>
-  <li><a href="#publicar" id="toc-publicar" class="nav-link" data-scroll-target="#publicar">Publicar</a></li>
-  <li><a href="#tarea-vuestro-primer-dashboard" id="toc-tarea-vuestro-primer-dashboard" class="nav-link" data-scroll-target="#tarea-vuestro-primer-dashboard">Tarea: vuestro primer dashboard</a></li>
+  <li><a href="#para-quién-es-el-dashboard" id="toc-para-quién-es-el-dashboard" class="nav-link" data-scroll-target="#para-quién-es-el-dashboard">¿Para quién es el dashboard?</a></li>
+  <li><a href="#tres-preguntas-para-cualquier-dashboard" id="toc-tres-preguntas-para-cualquier-dashboard" class="nav-link" data-scroll-target="#tres-preguntas-para-cualquier-dashboard">Tres preguntas para cualquier dashboard</a>
+  <ul class="collapse">
+  <li><a href="#inteligible-que-se-entienda-de-un-vistazo" id="toc-inteligible-que-se-entienda-de-un-vistazo" class="nav-link" data-scroll-target="#inteligible-que-se-entienda-de-un-vistazo">Inteligible: que se entienda de un vistazo</a></li>
+  <li><a href="#transparente-que-se-sepa-de-dónde-sale-cada-número" id="toc-transparente-que-se-sepa-de-dónde-sale-cada-número" class="nav-link" data-scroll-target="#transparente-que-se-sepa-de-dónde-sale-cada-número">Transparente: que se sepa de dónde sale cada número</a></li>
+  <li><a href="#interpretable-que-se-sepa-si-es-bueno-o-malo" id="toc-interpretable-que-se-sepa-si-es-bueno-o-malo" class="nav-link" data-scroll-target="#interpretable-que-se-sepa-si-es-bueno-o-malo">Interpretable: que se sepa si es bueno o malo</a></li>
+  </ul></li>
+  <li><a href="#usabilidad-y-accesibilidad-básicas" id="toc-usabilidad-y-accesibilidad-básicas" class="nav-link" data-scroll-target="#usabilidad-y-accesibilidad-básicas">Usabilidad y accesibilidad básicas</a></li>
+  <li><a href="#galería-dashboards-reales" id="toc-galería-dashboards-reales" class="nav-link" data-scroll-target="#galería-dashboards-reales">Galería: dashboards reales</a></li>
+  <li><a href="#aplicado-a-vuestro-caso" id="toc-aplicado-a-vuestro-caso" class="nav-link" data-scroll-target="#aplicado-a-vuestro-caso">Aplicado a vuestro caso</a></li>
+  <li><a href="#pedírselo-bien-a-la-ia" id="toc-pedírselo-bien-a-la-ia" class="nav-link" data-scroll-target="#pedírselo-bien-a-la-ia">Pedírselo bien a la IA</a></li>
+  <li><a href="#lista-de-comprobación-para-vuestro-dashboard" id="toc-lista-de-comprobación-para-vuestro-dashboard" class="nav-link" data-scroll-target="#lista-de-comprobación-para-vuestro-dashboard">Lista de comprobación para vuestro dashboard</a></li>
   <li><a href="#lo-que-viene" id="toc-lo-que-viene" class="nav-link" data-scroll-target="#lo-que-viene">Lo que viene</a></li>
   </ul>
-<div class="toc-actions"><ul><li><a href="https://github.com/elrobin/aesde/edit/main/tema7/sesion2.qmd" class="toc-action"><i class="bi bi-github"></i>Editar esta página</a></li><li><a href="https://github.com/elrobin/aesde/issues/new" class="toc-action"><i class="bi empty"></i>Informar sobre problema</a></li></ul></div></nav>
+<div class="toc-actions"><ul><li><a href="https://github.com/elrobin/aesde/edit/main/tema7/sesion2.qmd" class="toc-action"><i class="bi bi-github"></i>Editar esta página</a></li><li><a href="https://github.com/elrobin/aesde/issues/new" class="toc-action"><i class="bi empty"></i>Informar de un problema</a></li></ul></div></nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
 
-
-<header id="title-block-header" class="quarto-title-block default">
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../tema7/sesion1.html">T7 Del indicador al dashboard</a></li><li class="breadcrumb-item"><a href="../tema7/sesion2.html">Diseñar dashboards que se entiendan</a></li></ol></nav>
 <div class="quarto-title">
-<div class="quarto-title-block"><div><h1 class="title">Primer dashboard con Quarto</h1><button type="button" class="btn code-tools-button" id="quarto-code-tools-source"><i class="bi"></i> Código</button></div></div>
+<div class="quarto-title-block"><div><h1 class="title">Diseñar dashboards que se entiendan</h1><button type="button" class="btn code-tools-button" id="quarto-code-tools-source"><i class="bi"></i> Código</button></div></div>
 </div>
 
 
@@ -592,30 +442,67 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Nota</span>Objetivos de la sesión
+Objetivos de la sesión
 </div>
 </div>
 <div class="callout-body-container callout-body">
 <p>Al terminar esta sesión deberíais ser capaces de:</p>
 <ul>
-<li>Explicar qué es un <strong>dashboard</strong> y en qué se diferencia de un informe.</li>
-<li>Crear un <strong>dashboard con Quarto</strong> que lee los datos directamente de vuestro Excel.</li>
-<li>Mostrar un indicador como <strong>tarjeta de valor</strong> y como <strong>gráfico</strong>, siempre con su <strong>meta</strong>.</li>
-<li>Usar una IA para escribir el código <strong>sin perder el control</strong>: comprobar lo que hace y corregirlo.</li>
+<li>Explicar qué hace que un dashboard sea <strong>inteligible</strong>, <strong>transparente</strong> e <strong>interpretable</strong>.</li>
+<li>Reconocer <strong>buenas y malas prácticas</strong> en dashboards reales.</li>
+<li>Aplicar unas pautas básicas de <strong>usabilidad</strong> y <strong>accesibilidad</strong>.</li>
+<li><strong>Revisar críticamente</strong> vuestro dashboard (y lo que os genere la IA) antes de darlo por bueno.</li>
 </ul>
 </div>
 </div>
 <section id="de-dónde-venimos" class="level2">
 <h2 class="anchored" data-anchor-id="de-dónde-venimos">De dónde venimos</h2>
-<p>En la sesión anterior decidisteis <strong>cómo mostrar</strong> cada indicador y cada una dibujó en papel los 3 que va a usar hoy. Tened a mano vuestra tabla y vuestro boceto: hoy los convertimos en código.</p>
-<div class="consejo">
-<p><strong>Antes de empezar</strong>, comprobad que en RStudio tenéis instalados los paquetes <code>readxl</code>, <code>dplyr</code> y <code>ggplot2</code>:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="fu">c</span>(<span class="st">"readxl"</span>, <span class="st">"dplyr"</span>, <span class="st">"ggplot2"</span>))</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
+<p>En la sesión anterior visteis cómo elegir <strong>un gráfico</strong> según lo que se quiere mostrar, y que un gráfico puede engañar aunque los datos sean correctos. Un dashboard es <strong>un conjunto de gráficos y números</strong> que alguien tiene que leer <strong>solo, sin que nadie se lo explique</strong>. Por eso no basta con que cada gráfico esté bien: el conjunto también tiene que funcionar.</p>
+<p>Si queréis ver cómo se construye un dashboard con Quarto y R paso a paso, tenéis el <a href="../TallerB/taller-dashboard-quarto.html">taller de dashboards con Quarto</a>.</p>
 </section>
-<section id="qué-es-un-dashboard" class="level2">
-<h2 class="anchored" data-anchor-id="qué-es-un-dashboard">¿Qué es un dashboard?</h2>
-<p>Un dashboard es <strong>una sola pantalla</strong> que permite a alguien ver <strong>de un vistazo</strong> si se están cumpliendo sus objetivos.</p>
+<section id="para-quién-es-el-dashboard" class="level2">
+<h2 class="anchored" data-anchor-id="para-quién-es-el-dashboard">¿Para quién es el dashboard?</h2>
+<p>Antes de diseñar nada, hay que saber <strong>quién lo va a mirar y para qué</strong>. No es lo mismo un dashboard para la dirección que uno público en la web.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Usuario</th>
+<th>Qué necesita</th>
+<th>Cada cuánto lo mira</th>
+<th>Qué le sobra</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Dirección</strong></td>
+<td>Si se cumplen los objetivos; dónde hay problemas</td>
+<td>Mensual, trimestral</td>
+<td>El detalle día a día</td>
+</tr>
+<tr class="even">
+<td><strong>Personal de la biblioteca</strong></td>
+<td>Cómo va su servicio; qué hay que ajustar</td>
+<td>Semanal, mensual</td>
+<td>Los indicadores de otros servicios</td>
+</tr>
+<tr class="odd">
+<td><strong>Público</strong> (usuarios, ciudadanía)</td>
+<td>Qué ofrece la biblioteca y cómo rinde cuentas</td>
+<td>De vez en cuando</td>
+<td>La jerga interna</td>
+</tr>
+</tbody>
+</table>
+<p>Un mismo sistema de indicadores puede dar lugar a <strong>dashboards distintos</strong> según el usuario. El vuestro es un <strong>dashboard público</strong> dentro de la web: lo leerá alguien que no conoce la biblioteca por dentro.</p>
+</section>
+<section id="tres-preguntas-para-cualquier-dashboard" class="level2">
+<h2 class="anchored" data-anchor-id="tres-preguntas-para-cualquier-dashboard">Tres preguntas para cualquier dashboard</h2>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 33%">
@@ -624,242 +511,325 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </colgroup>
 <thead>
 <tr class="header">
-<th></th>
-<th>Informe</th>
-<th>Dashboard</th>
+<th>Un buen dashboard es…</th>
+<th>Pregunta</th>
+<th>Si falla…</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td><strong>Se lee</strong></td>
-<td>De principio a fin</td>
-<td>De un vistazo</td>
+<td><strong>Inteligible</strong></td>
+<td>¿Se entiende de un vistazo?</td>
+<td>Nadie lo mira</td>
 </tr>
 <tr class="even">
-<td><strong>Responde a</strong></td>
-<td>Muchas preguntas, con explicaciones</td>
-<td>Pocas preguntas, siempre las mismas</td>
+<td><strong>Transparente</strong></td>
+<td>¿Se sabe de dónde sale cada número?</td>
+<td>Nadie se fía</td>
 </tr>
 <tr class="odd">
-<td><strong>Se actualiza</strong></td>
-<td>Cuando se escribe uno nuevo</td>
-<td>Cada vez que cambian los datos</td>
+<td><strong>Interpretable</strong></td>
+<td>¿Se sabe si cada número es bueno o malo, y con qué límites?</td>
+<td>Se toman decisiones equivocadas</td>
 </tr>
 </tbody>
 </table>
-<p>Esa última fila es la clave: el dashboard <strong>lee los datos del Excel</strong>. Si mañana añadís un año al Excel, el dashboard se actualiza solo. Por eso los números <strong>nunca se escriben a mano</strong> en el código.</p>
+<section id="inteligible-que-se-entienda-de-un-vistazo" class="level3">
+<h3 class="anchored" data-anchor-id="inteligible-que-se-entienda-de-un-vistazo">Inteligible: que se entienda de un vistazo</h3>
+<p>Comparad estas dos versiones del <strong>mismo</strong> dashboard, con <strong>los mismos datos</strong>:</p>
+<div>
+
+</div>
+<div class="quarto-layout-panel" data-layout-ncol="2">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: center;">
+<p><a href="../images/t7s2-saturado.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1"><img src="../images/t7s2-saturado.png" class="img-fluid" alt="Dashboard saturado: tarjetas de colores con números de muchos decimales, una tarta de seis colores, barras de colores con leyenda y eje que no empieza en cero."></a></p>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: center;">
+<p><a href="../images/t7s2-limpio.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2"><img src="../images/t7s2-limpio.png" class="img-fluid" alt="El mismo dashboard limpio: dos tarjetas grises con su meta e icono, un gráfico de líneas con la meta y unas barras desde cero, con títulos en forma de pregunta y fuente."></a></p>
+</div>
+</div>
+</div>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>En la versión saturada…</th>
+<th>En la versión limpia…</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Cada gráfico tiene un color distinto, sin motivo</td>
+<td>Gris por defecto; el color solo marca la meta</td>
+</tr>
+<tr class="even">
+<td>Títulos abreviados («Satisf.», «Prést.»)</td>
+<td>Títulos que dicen qué se pregunta</td>
+</tr>
+<tr class="odd">
+<td>Números con 6 decimales</td>
+<td>Números redondeados: 7,2 y 4,45</td>
+</tr>
+<tr class="even">
+<td>Leyendas que repiten lo que ya dice el eje</td>
+<td>Sin leyendas innecesarias</td>
+</tr>
+<tr class="odd">
+<td>Una tarta de 6 porciones</td>
+<td>Barras ordenadas (o nada, si no aporta)</td>
+</tr>
+<tr class="even">
+<td>No se sabe qué es bueno ni malo</td>
+<td>Meta e icono en cada indicador</td>
+</tr>
+</tbody>
+</table>
+<p>Pautas:</p>
+<ul>
+<li><strong>Pocos indicadores</strong>: 5-7. Si no cabe en una pantalla, sobra algo.</li>
+<li><strong>Lo importante, primero.</strong> Se lee de arriba abajo y de izquierda a derecha: arriba, las tarjetas con lo esencial; debajo, el detalle.</li>
+<li><strong>Lo que va junto, junto.</strong> Indicadores del mismo servicio o nivel, en la misma fila o columna.</li>
+<li><strong>Títulos que dicen qué se pregunta</strong>: «¿Llegamos a la meta de préstamos?» mejor que «Gráfico 1».</li>
+<li><strong>Sin decoración</strong>: nada de 3D, sombras ni velocímetros (recordad los patos de la S1).</li>
+</ul>
 </section>
-<section id="anatomía-de-un-quarto-dashboard" class="level2">
-<h2 class="anchored" data-anchor-id="anatomía-de-un-quarto-dashboard">Anatomía de un Quarto dashboard</h2>
-<p>Un dashboard de Quarto es un <code>.qmd</code> como las demás páginas de vuestra web, con dos diferencias: en la cabecera pone <code>format: dashboard</code>, y los encabezados <code>##</code> no son apartados, sino <strong>filas</strong> de la pantalla.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> "Dashboard de María"</span></span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="an">format:</span><span class="co"> dashboard</span></span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
-<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="fu">## Row {height=25%}</span></span>
-<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>::: {.cell}</span>
-<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a><span class="in">```{.r .cell-code}</span></span>
-<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a><span class="co"># 2. Una tarjeta de valor</span></span>
-<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a>::: {.cell}</span>
-<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a><span class="in">```{.r .cell-code}</span></span>
-<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a><span class="co"># 3. Otra tarjeta de valor</span></span>
-<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a><span class="fu">## Row</span></span>
-<span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-31"><a href="#cb2-31" aria-hidden="true" tabindex="-1"></a>::: {.cell}</span>
-<span id="cb2-32"><a href="#cb2-32" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-33"><a href="#cb2-33" aria-hidden="true" tabindex="-1"></a><span class="in">```{.r .cell-code}</span></span>
-<span id="cb2-34"><a href="#cb2-34" aria-hidden="true" tabindex="-1"></a><span class="co"># 4. Un gráfico</span></span>
-<span id="cb2-35"><a href="#cb2-35" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb2-36"><a href="#cb2-36" aria-hidden="true" tabindex="-1"></a>:::</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<section id="transparente-que-se-sepa-de-dónde-sale-cada-número" class="level3">
+<h3 class="anchored" data-anchor-id="transparente-que-se-sepa-de-dónde-sale-cada-número">Transparente: que se sepa de dónde sale cada número</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Qué tiene que verse</th>
+<th>Ejemplo</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Fuente</strong> de cada indicador</td>
+<td>«Fuente: Estadísticas BUG» al pie del gráfico</td>
+</tr>
+<tr class="even">
+<td><strong>Periodo</strong> y <strong>fecha de actualización</strong></td>
+<td>«Datos 2021-2025. Actualizado: diciembre 2026»</td>
+</tr>
+<tr class="odd">
+<td><strong>Ámbito</strong></td>
+<td>«Colegio Máximo» o «BUG», siempre explícito</td>
+</tr>
+<tr class="even">
+<td><strong>Enlace a las fichas</strong></td>
+<td>La fórmula, las definiciones y las limitaciones (vuestro T6)</td>
+</tr>
+<tr class="odd">
+<td><strong>Enlace a los datos</strong></td>
+<td>El Excel, para quien quiera comprobarlo</td>
+</tr>
+<tr class="even">
+<td><strong>Avisos</strong></td>
+<td>Rupturas de serie, años sin datos</td>
+</tr>
+</tbody>
+</table>
+<p>Un ejemplo real: la biblioteca de la Universidad de Solent avisa en su página de indicadores de que no los recogió en 2020 por la pandemia (<a href="https://libguides.solent.ac.uk/customer-services/facts-and-figures">Solent, <em>Facts and figures</em></a>). Es exactamente un aviso de ruptura de serie, a la vista de quien lo consulta.</p>
+</section>
+<section id="interpretable-que-se-sepa-si-es-bueno-o-malo" class="level3">
+<h3 class="anchored" data-anchor-id="interpretable-que-se-sepa-si-es-bueno-o-malo">Interpretable: que se sepa si es bueno o malo</h3>
+<p><strong>Un número sin referencia no dice nada.</strong> Comparad:</p>
+<p><a href="../images/t7s2-numero-meta.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3"><img src="../images/t7s2-numero-meta.png" class="img-fluid" alt="Tres tarjetas con el valor 7,2: la primera sin más información; la segunda con la meta 7; la tercera con la meta, la variación frente a 2023 y un icono de cumplimiento."></a></p>
+<p><strong>El color no puede ir solo.</strong> Alrededor de uno de cada 12 hombres y una de cada 200 mujeres tiene algún tipo de daltonismo, sobre todo para distinguir rojos y verdes (<a href="https://www.colourblindawareness.org/colour-blindness/">Colour Blind Awareness</a>). Y un dashboard también se imprime en blanco y negro o se ve en una pantalla mala:</p>
+<p><a href="../images/t7s2-color-icono.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4"><img src="../images/t7s2-color-icono.png" class="img-fluid" alt="Arriba, dos tarjetas que solo se distinguen por el color verde y naranja. En medio, las mismas en escala de grises: no se distingue cuál cumple la meta. Abajo, en grises pero con icono y texto: se entiende perfectamente."></a></p>
+<p><strong>El eje también interpreta.</strong> Lo visteis en la S1, pero en un dashboard pasa constantemente:</p>
+<p><a href="../images/t7s2-eje.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5"><img src="../images/t7s2-eje.png" class="img-fluid" alt="Dos gráficos de barras de ocupación con los mismos datos. A la izquierda el eje empieza en 45 y las diferencias parecen enormes; a la derecha empieza en 0 y muestra la meta del 60%."></a></p>
+<p>Pautas:</p>
+<ul>
+<li><strong>Cada indicador con su referencia</strong>: meta, año anterior o benchmark.</li>
+<li><strong>El sentido claro</strong>: si «más alto es mejor» no es evidente (tiempos de espera, quejas), decidlo.</li>
+<li><strong>Color con significado y siempre el mismo</strong>: si el verde es «cumple» en una tarjeta, lo es en todas.</li>
+<li><strong>Color + icono o texto</strong>: ✔ cumple / ⚠ no cumple.</li>
+<li><strong>Rendimiento y satisfacción juntos</strong>, para que uno equilibre al otro (Goodhart, T6S2).</li>
+</ul>
+</section>
+</section>
+<section id="usabilidad-y-accesibilidad-básicas" class="level2">
+<h2 class="anchored" data-anchor-id="usabilidad-y-accesibilidad-básicas">Usabilidad y accesibilidad básicas</h2>
+<p>Un dashboard en una web es una <strong>página web</strong>, y le aplican las mismas reglas de accesibilidad. Las pautas internacionales de referencia son las <a href="https://www.w3.org/WAI/standards-guidelines/wcag/es">WCAG</a> del W3C. Dos de ellas os afectan directamente:</p>
 <table class="caption-top table">
 <thead>
 <tr class="header">
-<th>Pieza</th>
-<th>Qué hace</th>
+<th>Pauta WCAG</th>
+<th>Qué dice</th>
+<th>En vuestro dashboard</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td><code>format: dashboard</code></td>
-<td>Convierte la página en un dashboard</td>
+<td><a href="https://www.w3.org/WAI/WCAG21/Understanding/use-of-color.html">1.4.1 Uso del color</a></td>
+<td>El color no puede ser el único medio para transmitir información</td>
+<td>Icono o texto además del color</td>
 </tr>
 <tr class="even">
-<td><code>## Row</code></td>
-<td>Crea una fila. Lo que va dentro se reparte en columnas</td>
-</tr>
-<tr class="odd">
-<td><code>{height=25%}</code></td>
-<td>Cuánto alto ocupa la fila</td>
-</tr>
-<tr class="even">
-<td>Cada bloque de código</td>
-<td>Una <strong>tarjeta</strong> de la pantalla</td>
-</tr>
-<tr class="odd">
-<td><code>#| include: false</code></td>
-<td>El bloque se ejecuta, pero no se muestra</td>
+<td><a href="https://www.w3.org/WAI/WCAG21/Understanding/contrast-minimum.html">1.4.3 Contraste mínimo</a></td>
+<td>Contraste de al menos 4,5:1 para texto normal y 3:1 para texto grande</td>
+<td>Ojo con texto blanco sobre amarillo o naranja claro</td>
 </tr>
 </tbody>
 </table>
+<p>Y otras comprobaciones sencillas:</p>
+<ul>
+<li><strong>Abridlo en el móvil.</strong> ¿Se lee? ¿Las tarjetas se apilan bien?</li>
+<li><strong>Tamaño de letra</strong>: si hay que hacer zoom para leer un eje, es pequeño.</li>
+<li><strong>Texto alternativo</strong> en las imágenes (lo que lee un lector de pantalla).</li>
+<li><strong>Sin scroll infinito</strong>: lo esencial, en la primera pantalla.</li>
+</ul>
 </section>
-<section id="paso-1.-leer-el-excel" class="level2">
-<h2 class="anchored" data-anchor-id="paso-1.-leer-el-excel">Paso 1. Leer el Excel</h2>
-<p>En el primer bloque cargamos los paquetes y leemos el Excel. El fichero tiene que estar <strong>en la misma carpeta</strong> que el <code>.qmd</code>; si está en otra, ajustad la ruta.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co">#| include: false</span></span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(readxl)   <span class="co"># leer Excel</span></span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(dplyr)    <span class="co"># filtrar datos</span></span>
-<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)  <span class="co"># hacer gráficos</span></span>
-<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>datos <span class="ot">&lt;-</span> <span class="fu">read_excel</span>(<span class="st">"indicadores.xlsx"</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Para quedarnos con un indicador, <strong>filtramos</strong> por su <code>id</code>:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>i01 <span class="ot">&lt;-</span> datos <span class="sc">|&gt;</span> <span class="fu">filter</span>(id <span class="sc">==</span> <span class="st">"I01"</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Aquí es donde se nota el <strong>formato largo</strong> del T6S3: todos los indicadores tienen la misma estructura, así que lo que funciona con uno funciona con todos. Solo cambia el <code>id</code>.</p>
-<div class="bonus">
-<p>🤔 <strong>Si algo falla</strong>, mirad primero los datos: <code>View(datos)</code> en la consola. ¿La columna <code>valor</code> es numérica? Si en el Excel hay celdas como «4,1 (aprox.)», R la leerá como texto. Recordad: <strong>una celda, un dato</strong>.</p>
+<section id="galería-dashboards-reales" class="level2">
+<h2 class="anchored" data-anchor-id="galería-dashboards-reales">Galería: dashboards reales</h2>
+<!-- NICOLÁS: comprobar antes de clase que todos los enlaces siguen vivos (los he revisado el 14/12/2026). Si quieres, añade tus propios ejemplos o capturas de prensa. -->
+<p>Abridlos y pasadles las tres preguntas. Ninguno es perfecto: buscad qué hacen bien y qué no.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Ejemplo</th>
+<th>Qué es</th>
+<th>En qué fijarse</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="https://guides.libraries.wright.edu/library-statistics">Wright State University Libraries</a></td>
+<td>Dashboards públicos de uso de la biblioteca: <a href="https://wright.libinsight.com/overview">resumen</a>, <a href="https://wright.libinsight.com/month">por mes</a>, <a href="https://wright.libinsight.com/year">por año</a> y <a href="https://wright.libinsight.com/collections">colección</a></td>
+<td>¿Para quién están pensados? ¿Hay metas o solo cifras?</td>
+</tr>
+<tr class="even">
+<td><a href="https://www.metmuseum.org/art/libraries-and-research-centers/thomas-j-watson-library/dashboard">Watson Library (Metropolitan Museum)</a></td>
+<td>Dashboard en Power BI: el año en curso en la primera página y la evolución de años anteriores en las siguientes</td>
+<td>¿Qué va en la primera pantalla y qué se deja para después?</td>
+</tr>
+<tr class="odd">
+<td><a href="https://dpi.wi.gov/libraries/public-library-dashboards-data-use-toolkit">Dashboards de bibliotecas públicas de Wisconsin</a></td>
+<td>Datos del informe anual de las bibliotecas públicas, con comparación entre bibliotecas similares</td>
+<td>Benchmarking (T4) dentro del dashboard</td>
+</tr>
+<tr class="even">
+<td><a href="https://libguides.solent.ac.uk/customer-services/facts-and-figures">Solent University Library</a></td>
+<td>Indicadores agrupados por prioridades estratégicas, publicados como documentos</td>
+<td>¿Es un dashboard? ¿Qué se pierde al publicarlos así?</td>
+</tr>
+<tr class="odd">
+<td><a href="https://viz.wtf/">WTF Visualizations</a></td>
+<td>Colección de visualizaciones que no tienen sentido</td>
+<td>Buscad un ejemplo de cada problema de la S1</td>
+</tr>
+</tbody>
+</table>
+<!-- NICOLÁS: el enlace directo al WPLC Data Dashboard (https://wplc.info/for-libraries/data-dashboard/) no me cargaba; he puesto la página del Departamento de Educación de Wisconsin que enlaza a él. Prueba el directo en clase. -->
+<!-- NICOLÁS: la página de Watson Library, según el buscador, dice que los datos salen de un Excel compartido que se actualiza cada mes (igual que el vuestro). No he podido confirmarlo leyendo la página: compruébalo antes de usarlo como ejemplo. -->
+<p>Para leer cualquier gráfico con sentido crítico, Tableau propone una lista de comprobación en cuatro pasos (fuente, tipo de gráfico, ejes y mensaje): <a href="https://www.tableau.com/blog/how-spot-misleading-check-chart-design">How to spot misleading charts</a>.</p>
+</section>
+<section id="aplicado-a-vuestro-caso" class="level2">
+<h2 class="anchored" data-anchor-id="aplicado-a-vuestro-caso">Aplicado a vuestro caso</h2>
+<p>¿En qué orden ponemos los indicadores de la Biblioteca del Colegio Máximo? En el Tema 1 describimos la biblioteca como un <strong>sistema</strong>: tiene <strong>recursos</strong>, los transforma mediante <strong>procesos</strong> en <strong>productos y servicios</strong>, y eso produce <strong>resultados</strong> en los usuarios.</p>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div>
+<p></p><figure class="figure"><p></p>
+<div>
+<pre class="mermaid mermaid-js">flowchart LR
+    A["Recursos&lt;br/&gt;presupuesto, personal,&lt;br/&gt;colección, puestos"] --&gt; B["Procesos&lt;br/&gt;tiempos, plazos,&lt;br/&gt;errores"]
+    B --&gt; C["Productos y servicios&lt;br/&gt;préstamos, consultas,&lt;br/&gt;formación"]
+    C --&gt; D["Resultados&lt;br/&gt;satisfacción,&lt;br/&gt;uso, aplicación"]
+</pre>
 </div>
+<p></p></figure><p></p>
+</div>
+</div>
+</div>
+<p>Vuestro Excel ya tiene esa información en la columna <strong><code>nivel</code></strong>. Un posible boceto:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Recursos</th>
+<th>Procesos</th>
+<th>Productos y servicios</th>
+<th>Resultados</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Puestos de lectura por usuario</td>
+<td>% de ocupación de los puestos</td>
+<td>Préstamos por usuario</td>
+<td>Satisfacción con la sala</td>
+</tr>
+<tr class="even">
+<td></td>
+<td>Carta de servicios actualizada (sí/no)</td>
+<td>Asistentes por sesión de formación</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Leído de izquierda a derecha cuenta una historia: <strong>con qué contamos, cómo trabajamos, qué hacemos y qué conseguimos</strong>. Si los resultados van mal, se puede buscar la causa hacia la izquierda.</p>
+<p>No es la única opción: también se puede ordenar <strong>por servicio</strong> (Préstamo, Espacios, Formación…). Lo importante es que el orden <strong>responda a una lógica y se explique</strong> en la propia página.</p>
 </section>
-<section id="paso-2.-un-gráfico-con-su-meta" class="level2">
-<h2 class="anchored" data-anchor-id="paso-2.-un-gráfico-con-su-meta">Paso 2. Un gráfico con su meta</h2>
-<p>Un gráfico de líneas con la <strong>meta como línea discontinua</strong>:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co">#| title: "Préstamos por usuario: ¿llegamos a la meta?"</span></span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>i01 <span class="ot">&lt;-</span> datos <span class="sc">|&gt;</span> <span class="fu">filter</span>(id <span class="sc">==</span> <span class="st">"I01"</span>)</span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(i01, <span class="fu">aes</span>(<span class="at">x =</span> periodo, <span class="at">y =</span> valor, <span class="at">group =</span> <span class="dv">1</span>)) <span class="sc">+</span></span>
-<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">linewidth =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
-<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">size =</span> <span class="dv">2</span>) <span class="sc">+</span></span>
-<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="fu">aes</span>(<span class="at">y =</span> meta), <span class="at">linetype =</span> <span class="st">"dashed"</span>, <span class="at">colour =</span> <span class="st">"grey50"</span>) <span class="sc">+</span></span>
-<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="cn">NULL</span>, <span class="at">y =</span> <span class="st">"Préstamos por usuario"</span>,</span>
-<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>       <span class="at">caption =</span> <span class="st">"Línea discontinua: meta. Fuente: Estadísticas BUG"</span>) <span class="sc">+</span></span>
-<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>(<span class="at">base_size =</span> <span class="dv">14</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
-<ul>
-<li><code>#| title:</code> es el título de la tarjeta. Mejor si es una <strong>pregunta</strong>.</li>
-<li>La meta sale <strong>del Excel</strong> (columna <code>meta</code>), no la escribimos a mano.</li>
-<li><code>caption</code> es el sitio para la <strong>fuente</strong> y los <strong>avisos</strong>.</li>
-</ul>
-<p>Si el gráfico es de <strong>barras</strong>, recordad la S1: el eje empieza en 0. Se añade con <code>scale_y_continuous(limits = c(0, 100))</code> (o el máximo que corresponda).</p>
-</section>
-<section id="paso-3.-una-tarjeta-de-valor" class="level2">
-<h2 class="anchored" data-anchor-id="paso-3.-una-tarjeta-de-valor">Paso 3. Una tarjeta de valor</h2>
-<p>Para un indicador que se mira <strong>frente a su meta</strong>, basta con un número grande. En el bloque de preparación calculamos el último valor:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>i02 <span class="ot">&lt;-</span> datos <span class="sc">|&gt;</span> <span class="fu">filter</span>(id <span class="sc">==</span> <span class="st">"I02"</span>) <span class="sc">|&gt;</span> <span class="fu">filter</span>(periodo <span class="sc">==</span> <span class="fu">max</span>(periodo))</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Y la tarjeta:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co">#| content: valuebox</span></span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="co">#| title: !expr 'paste0("Satisfacción con la sala ", i02$periodo, " · meta: ", i02$meta)'</span></span>
-<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="fu">list</span>(</span>
-<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">icon  =</span> <span class="st">"emoji-smile"</span>,</span>
-<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">color =</span> <span class="cf">if</span> (i02<span class="sc">$</span>valor <span class="sc">&gt;=</span> i02<span class="sc">$</span>meta) <span class="st">"success"</span> <span class="cf">else</span> <span class="st">"warning"</span>,</span>
-<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">value =</span> i02<span class="sc">$</span>valor</span>
-<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
-<ul>
-<li><code>content: valuebox</code> convierte el bloque en tarjeta de valor.</li>
-<li>El título se construye <strong>con los datos</strong>: periodo y meta salen del Excel.</li>
-<li>El <strong>color tiene significado</strong>: verde si se cumple la meta, amarillo si no. Ojo con el <strong>sentido</strong> del indicador (T6S1): si «cuanto más bajo, mejor», hay que darle la vuelta a la comparación (<code>&lt;=</code>).</li>
-<li>Los iconos son de <a href="https://icons.getbootstrap.com/">Bootstrap Icons</a>: <code>book</code>, <code>people</code>, <code>clock</code>…</li>
-</ul>
-<!-- NICOLÁS: captura del dashboard de ejemplo -->
-</section>
-<section id="trabajar-con-gemini" class="level2">
-<h2 class="anchored" data-anchor-id="trabajar-con-gemini">Trabajar con Gemini</h2>
-<p>La IA escribe código muy rápido, pero <strong>no conoce vuestros datos</strong> y se equivoca con seguridad. Vuestro trabajo es decirle bien qué queréis y <strong>comprobar</strong> lo que devuelve.</p>
-<p><strong>Cómo pedirlo.</strong> Un buen prompt dice qué herramienta, qué datos y qué resultado:</p>
+<section id="pedírselo-bien-a-la-ia" class="level2">
+<h2 class="anchored" data-anchor-id="pedírselo-bien-a-la-ia">Pedírselo bien a la IA</h2>
+<p>La IA hace dashboards vistosos en segundos, pero <strong>no aplica estas pautas si no se las pedís</strong>, y aun pidiéndoselas a veces se le olvidan. Incluid los requisitos de diseño en el prompt, no solo los datos:</p>
 <blockquote class="blockquote">
-<p>Tengo un Excel <code>indicadores.xlsx</code> en formato largo con estas columnas: <code>id</code>, <code>indicador</code>, <code>servicio</code>, <code>periodo</code>, <code>valor</code>, <code>unidad</code>, <code>meta</code>, <code>fuente</code>. Quiero un <strong>Quarto dashboard</strong> (<code>format: dashboard</code>) en <strong>R</strong> que lea el Excel con <code>readxl</code> y muestre: una tarjeta de valor con el último valor del indicador I02 y su meta, y un gráfico de líneas del I01 con la meta como línea discontinua. <strong>No escribas los datos en el código</strong>: léelos del Excel.</p>
+<p>Construye un dashboard que lea <code>indicadores.xlsx</code> (columnas: …). Organiza los indicadores en columnas según la variable <code>nivel</code>: recurso, proceso, producto, resultado. Cada indicador debe mostrar su meta y su fuente. Usa gris por defecto y color solo para indicar si se cumple la meta, siempre acompañado de un icono. Sin 3D ni velocímetros. Las barras empiezan en 0. Añade una nota al pie con el periodo, el ámbito (Colegio Máximo) y un enlace a las fichas de los indicadores. No escribas datos en el código.</p>
 </blockquote>
-<p><strong>Errores típicos de la IA:</strong></p>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 50%">
-<col style="width: 50%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>Error</th>
-<th>Cómo detectarlo</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>Usa <strong>flexdashboard</strong>, <strong>shinydashboard</strong> o <strong>Shiny</strong></td>
-<td>En la cabecera no pone <code>format: dashboard</code></td>
-</tr>
-<tr class="even">
-<td>Se <strong>inventa columnas</strong> que no tenéis</td>
-<td>Error tipo <code>object 'xxx' not found</code></td>
-</tr>
-<tr class="odd">
-<td>Escribe los <strong>datos a mano</strong> en el código</td>
-<td>Veis números vuestros dentro del código</td>
-</tr>
-<tr class="even">
-<td>Usa paquetes que no tenéis instalados</td>
-<td>Error <code>there is no package called...</code></td>
-</tr>
-<tr class="odd">
-<td>El eje de las barras <strong>no empieza en 0</strong></td>
-<td>Miradlo: la S1 sigue valiendo</td>
-</tr>
-</tbody>
-</table>
-<p><strong>La regla de oro:</strong> cada número que sale en el dashboard tiene que coincidir con el del Excel. Comprobadlo.</p>
+<p>Después, <strong>revisad el resultado</strong> con la lista de abajo y pedid los cambios <strong>de uno en uno</strong>: «la tarjeta de satisfacción no indica la escala», «el gráfico de ocupación no empieza en 0». Funciona mucho mejor que un «mejóralo».</p>
 </section>
-<section id="publicar" class="level2">
-<h2 class="anchored" data-anchor-id="publicar">Publicar</h2>
-<ol type="1">
-<li>Añadid vuestro dashboard al menú de la web en <code>_quarto.yml</code>, como el resto de páginas.</li>
-<li><strong>Render</strong> en RStudio y comprobad que se ve bien.</li>
-<li><strong>Commit</strong> y <strong>push</strong>, y comprobad que aparece en la web publicada.</li>
-</ol>
-</section>
-<section id="tarea-vuestro-primer-dashboard" class="level2">
-<h2 class="anchored" data-anchor-id="tarea-vuestro-primer-dashboard">Tarea: vuestro primer dashboard</h2>
-<div class="ejercicio">
-<p>Cada una construye <strong>su propio dashboard</strong> con los <strong>3 indicadores</strong> que dibujó en la S1. Mañana los juntaremos en uno común; hoy, cada una el suyo.</p>
-<p><strong>Paso 1. El dashboard</strong></p>
-<p>Cread un fichero <code>dashboard-nombre.qmd</code> (con vuestro nombre) que:</p>
-<ul>
-<li>Lea los datos de <strong>vuestro Excel</strong> del T6S3, sin datos escritos a mano.</li>
-<li>Muestre <strong>3 indicadores</strong>, cada uno con el gráfico o la tarjeta que elegisteis en la S1.</li>
-<li>Muestre la <strong>referencia</strong> de cada indicador (meta o año anterior).</li>
-<li>Indique la <strong>fuente</strong> de los datos.</li>
-</ul>
-<p>Podéis (y debéis) usar Gemini.</p>
-<p><strong>Paso 2. La IA, documentada</strong></p>
-<p>En la wiki, bajo el encabezado <strong>T7S2</strong> y con vuestro nombre:</p>
-<ol type="1">
-<li>Los <strong>prompts</strong> que habéis usado, tal cual.</li>
-<li><strong>Al menos un error de la IA</strong> que hayáis detectado, y cómo lo habéis corregido.</li>
-</ol>
-<p><strong>Antes de dar la tarea por terminada</strong>, comprobad:</p>
+<section id="lista-de-comprobación-para-vuestro-dashboard" class="level2">
+<h2 class="anchored" data-anchor-id="lista-de-comprobación-para-vuestro-dashboard">Lista de comprobación para vuestro dashboard</h2>
+<div class="consejo">
+<p><strong>Inteligible</strong></p>
 <ul class="task-list">
-<li><label><input type="checkbox">¿El dashboard se abre en la web publicada?</label></li>
-<li><label><input type="checkbox">¿Los datos se leen del Excel y no están escritos en el código?</label></li>
-<li><label><input type="checkbox">¿Hay 3 indicadores, cada uno con su referencia visible?</label></li>
-<li><label><input type="checkbox">¿Los números coinciden con los del Excel?</label></li>
-<li><label><input type="checkbox">¿Están los prompts copiados tal cual y el error de la IA explicado?</label></li>
+<li><label><input type="checkbox">¿Entre 5 y 7 indicadores, en una pantalla?</label></li>
+<li><label><input type="checkbox">¿Lo importante arriba y lo relacionado junto?</label></li>
+<li><label><input type="checkbox">¿Títulos que dicen qué se pregunta?</label></li>
+<li><label><input type="checkbox">¿Números redondeados y sin decoración?</label></li>
 </ul>
-<p><strong>Entrega.</strong> Dashboard en el repositorio del grupo y documentación en la wiki. Commit antes de que acabe la clase.</p>
+<p><strong>Transparente</strong></p>
+<ul class="task-list">
+<li><label><input type="checkbox">¿Cada indicador con su fuente?</label></li>
+<li><label><input type="checkbox">¿Periodo, ámbito y fecha de actualización visibles?</label></li>
+<li><label><input type="checkbox">¿Enlaces a las fichas y a los datos?</label></li>
+</ul>
+<p><strong>Interpretable</strong></p>
+<ul class="task-list">
+<li><label><input type="checkbox">¿Cada indicador con su referencia y su sentido claro?</label></li>
+<li><label><input type="checkbox">¿El color significa siempre lo mismo y va con icono o texto?</label></li>
+<li><label><input type="checkbox">¿Ejes de las barras desde 0?</label></li>
+<li><label><input type="checkbox">¿Rupturas, huecos y limitaciones avisados?</label></li>
+<li><label><input type="checkbox">¿Los números coinciden con los del Excel?</label></li>
+</ul>
+<p><strong>Usable y accesible</strong></p>
+<ul class="task-list">
+<li><label><input type="checkbox">¿Se lee bien en el móvil?</label></li>
+<li><label><input type="checkbox">¿Contraste suficiente y texto alternativo en las imágenes?</label></li>
+</ul>
+</div>
+<div class="bonus">
+<p>🤔 <strong>La prueba del desconocido.</strong> Enseñad vuestro dashboard 10 segundos a alguien que no lo conozca y preguntadle: ¿va bien o mal la biblioteca?, ¿en qué?, ¿de dónde salen los datos? Si no sabe contestar, todavía no está terminado.</p>
 </div>
 </section>
 <section id="lo-que-viene" class="level2">
 <h2 class="anchored" data-anchor-id="lo-que-viene">Lo que viene</h2>
-<p>En la última sesión pondréis en común vuestros dashboards, aprenderemos unas <strong>pautas básicas de diseño</strong> y construiréis <strong>el dashboard del grupo</strong> para la Biblioteca del Colegio Máximo.</p>
+<p>En la próxima sesión daremos un paso atrás y miraremos <strong>la web en su conjunto</strong>: estructura, navegación y coherencia, para que el dashboard encaje en ella de cara a la presentación.</p>
 
 
 <!-- -->
@@ -868,307 +838,434 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
-  window.document.addEventListener("DOMContentLoaded", function (event) {
-    // Ensure there is a toggle, if there isn't float one in the top right
-    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
-      const a = window.document.createElement('a');
-      a.classList.add('top-right');
-      a.classList.add('quarto-color-scheme-toggle');
-      a.href = "";
-      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
-      const i = window.document.createElement("i");
-      i.classList.add('bi');
-      a.appendChild(i);
-      window.document.body.appendChild(a);
+window.document.addEventListener("DOMContentLoaded", function (event) {
+  const toggleBodyColorMode = (bsSheetEl) => {
+    const mode = bsSheetEl.getAttribute("data-mode");
+    const bodyEl = window.document.querySelector("body");
+    if (mode === "dark") {
+      bodyEl.classList.add("quarto-dark");
+      bodyEl.classList.remove("quarto-light");
+    } else {
+      bodyEl.classList.add("quarto-light");
+      bodyEl.classList.remove("quarto-dark");
     }
-    setColorSchemeToggle(hasAlternateSentinel())
-    const icon = "";
-    const anchorJS = new window.AnchorJS();
-    anchorJS.options = {
-      placement: 'right',
-      icon: icon
-    };
-    anchorJS.add('.anchored');
-    const isCodeAnnotation = (el) => {
-      for (const clz of el.classList) {
-        if (clz.startsWith('code-annotation-')) {                     
-          return true;
+  }
+  const toggleBodyColorPrimary = () => {
+    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
+    if (bsSheetEl) {
+      toggleBodyColorMode(bsSheetEl);
+    }
+  }
+  toggleBodyColorPrimary();  
+  const disableStylesheet = (stylesheets) => {
+    for (let i=0; i < stylesheets.length; i++) {
+      const stylesheet = stylesheets[i];
+      stylesheet.rel = 'prefetch';
+    }
+  }
+  const enableStylesheet = (stylesheets) => {
+    for (let i=0; i < stylesheets.length; i++) {
+      const stylesheet = stylesheets[i];
+      stylesheet.rel = 'stylesheet';
+    }
+  }
+  const manageTransitions = (selector, allowTransitions) => {
+    const els = window.document.querySelectorAll(selector);
+    for (let i=0; i < els.length; i++) {
+      const el = els[i];
+      if (allowTransitions) {
+        el.classList.remove('notransition');
+      } else {
+        el.classList.add('notransition');
+      }
+    }
+  }
+  const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+    const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+    const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+    let newTheme = '';
+    if(darkModeDefault) {
+      newTheme = isAlternate ? baseTheme : alternateTheme;
+    } else {
+      newTheme = isAlternate ? alternateTheme : baseTheme;
+    }
+    const changeGiscusTheme = () => {
+      // From: https://github.com/giscus/giscus/issues/336
+      const sendMessage = (message) => {
+        const iframe = document.querySelector('iframe.giscus-frame');
+        if (!iframe) return;
+        iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+      }
+      sendMessage({
+        setConfig: {
+          theme: newTheme
+        }
+      });
+    }
+    const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+    if (isGiscussLoaded) {
+      changeGiscusTheme();
+    }
+  }
+  const toggleColorMode = (alternate) => {
+    // Switch the stylesheets
+    const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+    manageTransitions('#quarto-margin-sidebar .nav-link', false);
+    if (alternate) {
+      enableStylesheet(alternateStylesheets);
+      for (const sheetNode of alternateStylesheets) {
+        if (sheetNode.id === "quarto-bootstrap") {
+          toggleBodyColorMode(sheetNode);
         }
       }
+    } else {
+      disableStylesheet(alternateStylesheets);
+      toggleBodyColorPrimary();
+    }
+    manageTransitions('#quarto-margin-sidebar .nav-link', true);
+    // Switch the toggles
+    const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+    for (let i=0; i < toggles.length; i++) {
+      const toggle = toggles[i];
+      if (toggle) {
+        if (alternate) {
+          toggle.classList.add("alternate");     
+        } else {
+          toggle.classList.remove("alternate");
+        }
+      }
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455)
+    if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+      manageTransitions("body", false);
+      window.scrollTo(0, 1);
+      setTimeout(() => {
+        window.scrollTo(0, 0);
+        manageTransitions("body", true);
+      }, 40);  
+    }
+  }
+  const isFileUrl = () => { 
+    return window.location.protocol === 'file:';
+  }
+  const hasAlternateSentinel = () => {  
+    let styleSentinel = getColorSchemeSentinel();
+    if (styleSentinel !== null) {
+      return styleSentinel === "alternate";
+    } else {
       return false;
     }
-    const onCopySuccess = function(e) {
-      // button target
-      const button = e.trigger;
-      // don't keep focus
-      button.blur();
-      // flash "checked"
-      button.classList.add('code-copy-button-checked');
-      var currentTitle = button.getAttribute("title");
-      button.setAttribute("title", "Copiado");
-      let tooltip;
-      if (window.bootstrap) {
-        button.setAttribute("data-bs-toggle", "tooltip");
-        button.setAttribute("data-bs-placement", "left");
-        button.setAttribute("data-bs-title", "Copiado");
-        tooltip = new bootstrap.Tooltip(button, 
-          { trigger: "manual", 
-            customClass: "code-copy-button-tooltip",
-            offset: [0, -8]});
-        tooltip.show();    
-      }
-      setTimeout(function() {
-        if (tooltip) {
-          tooltip.hide();
-          button.removeAttribute("data-bs-title");
-          button.removeAttribute("data-bs-toggle");
-          button.removeAttribute("data-bs-placement");
-        }
-        button.setAttribute("title", currentTitle);
-        button.classList.remove('code-copy-button-checked');
-      }, 1000);
-      // clear code selection
-      e.clearSelection();
+  }
+  const setStyleSentinel = (alternate) => {
+    const value = alternate ? "alternate" : "default";
+    if (!isFileUrl()) {
+      window.localStorage.setItem("quarto-color-scheme", value);
+    } else {
+      localAlternateSentinel = value;
     }
-    const getTextToCopy = function(trigger) {
-      const outerScaffold = trigger.parentElement.cloneNode(true);
-      const codeEl = outerScaffold.querySelector('code');
+  }
+  const getColorSchemeSentinel = () => {
+    if (!isFileUrl()) {
+      const storageValue = window.localStorage.getItem("quarto-color-scheme");
+      return storageValue != null ? storageValue : localAlternateSentinel;
+    } else {
+      return localAlternateSentinel;
+    }
+  }
+  const darkModeDefault = false;
+  let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+  // Dark / light mode switch
+  window.quartoToggleColorScheme = () => {
+    // Read the current dark / light value 
+    let toAlternate = !hasAlternateSentinel();
+    toggleColorMode(toAlternate);
+    setStyleSentinel(toAlternate);
+    toggleGiscusIfUsed(toAlternate, darkModeDefault);
+  };
+  // Ensure there is a toggle, if there isn't float one in the top right
+  if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+    const a = window.document.createElement('a');
+    a.classList.add('top-right');
+    a.classList.add('quarto-color-scheme-toggle');
+    a.href = "";
+    a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+    const i = window.document.createElement("i");
+    i.classList.add('bi');
+    a.appendChild(i);
+    window.document.body.appendChild(a);
+  }
+  // Switch to dark mode if need be
+  if (hasAlternateSentinel()) {
+    toggleColorMode(true);
+  } else {
+    toggleColorMode(false);
+  }
+  const icon = "";
+  const anchorJS = new window.AnchorJS();
+  anchorJS.options = {
+    placement: 'right',
+    icon: icon
+  };
+  anchorJS.add('.anchored');
+  const isCodeAnnotation = (el) => {
+    for (const clz of el.classList) {
+      if (clz.startsWith('code-annotation-')) {                     
+        return true;
+      }
+    }
+    return false;
+  }
+  const onCopySuccess = function(e) {
+    // button target
+    const button = e.trigger;
+    // don't keep focus
+    button.blur();
+    // flash "checked"
+    button.classList.add('code-copy-button-checked');
+    var currentTitle = button.getAttribute("title");
+    button.setAttribute("title", "Copiado");
+    let tooltip;
+    if (window.bootstrap) {
+      button.setAttribute("data-bs-toggle", "tooltip");
+      button.setAttribute("data-bs-placement", "left");
+      button.setAttribute("data-bs-title", "Copiado");
+      tooltip = new bootstrap.Tooltip(button, 
+        { trigger: "manual", 
+          customClass: "code-copy-button-tooltip",
+          offset: [0, -8]});
+      tooltip.show();    
+    }
+    setTimeout(function() {
+      if (tooltip) {
+        tooltip.hide();
+        button.removeAttribute("data-bs-title");
+        button.removeAttribute("data-bs-toggle");
+        button.removeAttribute("data-bs-placement");
+      }
+      button.setAttribute("title", currentTitle);
+      button.classList.remove('code-copy-button-checked');
+    }, 1000);
+    // clear code selection
+    e.clearSelection();
+  }
+  const getTextToCopy = function(trigger) {
+      const codeEl = trigger.previousElementSibling.cloneNode(true);
       for (const childEl of codeEl.children) {
         if (isCodeAnnotation(childEl)) {
           childEl.remove();
         }
       }
       return codeEl.innerText;
-    }
-    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
-      text: getTextToCopy
+  }
+  const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+    text: getTextToCopy
+  });
+  clipboard.on('success', onCopySuccess);
+  if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+    // For code content inside modals, clipBoardJS needs to be initialized with a container option
+    // TODO: Check when it could be a function (https://github.com/zenorocha/clipboard.js/issues/860)
+    const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+      text: getTextToCopy,
+      container: window.document.getElementById('quarto-embedded-source-code-modal')
     });
-    clipboard.on('success', onCopySuccess);
-    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
-      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
-        text: getTextToCopy,
-        container: window.document.getElementById('quarto-embedded-source-code-modal')
-      });
-      clipboardModal.on('success', onCopySuccess);
-    }
-    const viewSource = window.document.getElementById('quarto-view-source') ||
-                       window.document.getElementById('quarto-code-tools-source');
-    if (viewSource) {
-      const sourceUrl = viewSource.getAttribute("data-quarto-source-url");
-      viewSource.addEventListener("click", function(e) {
-        if (sourceUrl) {
-          // rstudio viewer pane
-          if (/\bcapabilities=\b/.test(window.location)) {
-            window.open(sourceUrl);
-          } else {
-            window.location.href = sourceUrl;
-          }
+    clipboardModal.on('success', onCopySuccess);
+  }
+  const viewSource = window.document.getElementById('quarto-view-source') ||
+                     window.document.getElementById('quarto-code-tools-source');
+  if (viewSource) {
+    const sourceUrl = viewSource.getAttribute("data-quarto-source-url");
+    viewSource.addEventListener("click", function(e) {
+      if (sourceUrl) {
+        // rstudio viewer pane
+        if (/\bcapabilities=\b/.test(window.location)) {
+          window.open(sourceUrl);
         } else {
-          const modal = new bootstrap.Modal(document.getElementById('quarto-embedded-source-code-modal'));
-          modal.show();
-        }
-        return false;
-      });
-    }
-    function toggleCodeHandler(show) {
-      return function(e) {
-        const detailsSrc = window.document.querySelectorAll(".cell > details > .sourceCode");
-        for (let i=0; i<detailsSrc.length; i++) {
-          const details = detailsSrc[i].parentElement;
-          if (show) {
-            details.open = true;
-          } else {
-            details.removeAttribute("open");
-          }
-        }
-        const cellCodeDivs = window.document.querySelectorAll(".cell > .sourceCode");
-        const fromCls = show ? "hidden" : "unhidden";
-        const toCls = show ? "unhidden" : "hidden";
-        for (let i=0; i<cellCodeDivs.length; i++) {
-          const codeDiv = cellCodeDivs[i];
-          if (codeDiv.classList.contains(fromCls)) {
-            codeDiv.classList.remove(fromCls);
-            codeDiv.classList.add(toCls);
-          } 
-        }
-        return false;
-      }
-    }
-    const hideAllCode = window.document.getElementById("quarto-hide-all-code");
-    if (hideAllCode) {
-      hideAllCode.addEventListener("click", toggleCodeHandler(false));
-    }
-    const showAllCode = window.document.getElementById("quarto-show-all-code");
-    if (showAllCode) {
-      showAllCode.addEventListener("click", toggleCodeHandler(true));
-    }
-      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
-      var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp("https:\/\/elrobin\.github\.io\/aesde\/");
-      var isInternal = (href) => {
-          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
-      }
-      // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
-      for (var i=0; i<links.length; i++) {
-        const link = links[i];
-        if (!isInternal(link.href)) {
-          // undo the damage that might have been done by quarto-nav.js in the case of
-          // links that we want to consider external
-          if (link.dataset.originalHref !== undefined) {
-            link.href = link.dataset.originalHref;
-          }
-        }
-      }
-    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
-      const config = {
-        allowHTML: true,
-        maxWidth: 500,
-        delay: 100,
-        arrow: false,
-        appendTo: function(el) {
-            return el.parentElement;
-        },
-        interactive: true,
-        interactiveBorder: 10,
-        theme: 'quarto',
-        placement: 'bottom-start',
-      };
-      if (contentFn) {
-        config.content = contentFn;
-      }
-      if (onTriggerFn) {
-        config.onTrigger = onTriggerFn;
-      }
-      if (onUntriggerFn) {
-        config.onUntrigger = onUntriggerFn;
-      }
-      window.tippy(el, config); 
-    }
-    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
-    for (var i=0; i<noterefs.length; i++) {
-      const ref = noterefs[i];
-      tippyHover(ref, function() {
-        // use id or data attribute instead here
-        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
-        try { href = new URL(href).hash; } catch {}
-        const id = href.replace(/^#\/?/, "");
-        const note = window.document.getElementById(id);
-        if (note) {
-          return note.innerHTML;
-        } else {
-          return "";
-        }
-      });
-    }
-    const xrefs = window.document.querySelectorAll('a.quarto-xref');
-    const processXRef = (id, note) => {
-      // Strip column container classes
-      const stripColumnClz = (el) => {
-        el.classList.remove("page-full", "page-columns");
-        if (el.children) {
-          for (const child of el.children) {
-            stripColumnClz(child);
-          }
-        }
-      }
-      stripColumnClz(note)
-      if (id === null || id.startsWith('sec-')) {
-        // Special case sections, only their first couple elements
-        const container = document.createElement("div");
-        if (note.children && note.children.length > 2) {
-          container.appendChild(note.children[0].cloneNode(true));
-          for (let i = 1; i < note.children.length; i++) {
-            const child = note.children[i];
-            if (child.tagName === "P" && child.innerText === "") {
-              continue;
-            } else {
-              container.appendChild(child.cloneNode(true));
-              break;
-            }
-          }
-          if (window.Quarto?.typesetMath) {
-            window.Quarto.typesetMath(container);
-          }
-          return container.innerHTML
-        } else {
-          if (window.Quarto?.typesetMath) {
-            window.Quarto.typesetMath(note);
-          }
-          return note.innerHTML;
+          window.location.href = sourceUrl;
         }
       } else {
-        // Remove any anchor links if they are present
-        const anchorLink = note.querySelector('a.anchorjs-link');
-        if (anchorLink) {
-          anchorLink.remove();
+        const modal = new bootstrap.Modal(document.getElementById('quarto-embedded-source-code-modal'));
+        modal.show();
+      }
+      return false;
+    });
+  }
+  function toggleCodeHandler(show) {
+    return function(e) {
+      const detailsSrc = window.document.querySelectorAll(".cell > details > .sourceCode");
+      for (let i=0; i<detailsSrc.length; i++) {
+        const details = detailsSrc[i].parentElement;
+        if (show) {
+          details.open = true;
+        } else {
+          details.removeAttribute("open");
         }
+      }
+      const cellCodeDivs = window.document.querySelectorAll(".cell > .sourceCode");
+      const fromCls = show ? "hidden" : "unhidden";
+      const toCls = show ? "unhidden" : "hidden";
+      for (let i=0; i<cellCodeDivs.length; i++) {
+        const codeDiv = cellCodeDivs[i];
+        if (codeDiv.classList.contains(fromCls)) {
+          codeDiv.classList.remove(fromCls);
+          codeDiv.classList.add(toCls);
+        } 
+      }
+      return false;
+    }
+  }
+  const hideAllCode = window.document.getElementById("quarto-hide-all-code");
+  if (hideAllCode) {
+    hideAllCode.addEventListener("click", toggleCodeHandler(false));
+  }
+  const showAllCode = window.document.getElementById("quarto-show-all-code");
+  if (showAllCode) {
+    showAllCode.addEventListener("click", toggleCodeHandler(true));
+  }
+    var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+    var mailtoRegex = new RegExp(/^mailto:/);
+      var filterRegex = new RegExp("https:\/\/elrobin\.github\.io\/aesde\/");
+    var isInternal = (href) => {
+        return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+    }
+    // Inspect non-navigation links and adorn them if external
+ 	var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+    for (var i=0; i<links.length; i++) {
+      const link = links[i];
+      if (!isInternal(link.href)) {
+        // undo the damage that might have been done by quarto-nav.js in the case of
+        // links that we want to consider external
+        if (link.dataset.originalHref !== undefined) {
+          link.href = link.dataset.originalHref;
+        }
+      }
+    }
+  function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+    const config = {
+      allowHTML: true,
+      maxWidth: 500,
+      delay: 100,
+      arrow: false,
+      appendTo: function(el) {
+          return el.parentElement;
+      },
+      interactive: true,
+      interactiveBorder: 10,
+      theme: 'quarto',
+      placement: 'bottom-start',
+    };
+    if (contentFn) {
+      config.content = contentFn;
+    }
+    if (onTriggerFn) {
+      config.onTrigger = onTriggerFn;
+    }
+    if (onUntriggerFn) {
+      config.onUntrigger = onUntriggerFn;
+    }
+    window.tippy(el, config); 
+  }
+  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+  for (var i=0; i<noterefs.length; i++) {
+    const ref = noterefs[i];
+    tippyHover(ref, function() {
+      // use id or data attribute instead here
+      let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+      try { href = new URL(href).hash; } catch {}
+      const id = href.replace(/^#\/?/, "");
+      const note = window.document.getElementById(id);
+      if (note) {
+        return note.innerHTML;
+      } else {
+        return "";
+      }
+    });
+  }
+  const xrefs = window.document.querySelectorAll('a.quarto-xref');
+  const processXRef = (id, note) => {
+    // Strip column container classes
+    const stripColumnClz = (el) => {
+      el.classList.remove("page-full", "page-columns");
+      if (el.children) {
+        for (const child of el.children) {
+          stripColumnClz(child);
+        }
+      }
+    }
+    stripColumnClz(note)
+    if (id === null || id.startsWith('sec-')) {
+      // Special case sections, only their first couple elements
+      const container = document.createElement("div");
+      if (note.children && note.children.length > 2) {
+        container.appendChild(note.children[0].cloneNode(true));
+        for (let i = 1; i < note.children.length; i++) {
+          const child = note.children[i];
+          if (child.tagName === "P" && child.innerText === "") {
+            continue;
+          } else {
+            container.appendChild(child.cloneNode(true));
+            break;
+          }
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(container);
+        }
+        return container.innerHTML
+      } else {
         if (window.Quarto?.typesetMath) {
           window.Quarto.typesetMath(note);
         }
-        if (note.classList.contains("callout")) {
-          return note.outerHTML;
-        } else {
-          return note.innerHTML;
-        }
+        return note.innerHTML;
+      }
+    } else {
+      // Remove any anchor links if they are present
+      const anchorLink = note.querySelector('a.anchorjs-link');
+      if (anchorLink) {
+        anchorLink.remove();
+      }
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(note);
+      }
+      // TODO in 1.5, we should make sure this works without a callout special case
+      if (note.classList.contains("callout")) {
+        return note.outerHTML;
+      } else {
+        return note.innerHTML;
       }
     }
-    for (var i=0; i<xrefs.length; i++) {
-      const xref = xrefs[i];
-      tippyHover(xref, undefined, function(instance) {
-        instance.disable();
-        let url = xref.getAttribute('href');
-        let hash = undefined; 
-        if (url.startsWith('#')) {
-          hash = url;
-        } else {
-          try { hash = new URL(url).hash; } catch {}
-        }
-        if (hash) {
-          const id = hash.replace(/^#\/?/, "");
-          const note = window.document.getElementById(id);
-          if (note !== null) {
-            try {
-              const html = processXRef(id, note.cloneNode(true));
-              instance.setContent(html);
-            } finally {
-              instance.enable();
-              instance.show();
-            }
-          } else {
-            // See if we can fetch this
-            fetch(url.split('#')[0])
-            .then(res => res.text())
-            .then(html => {
-              const parser = new DOMParser();
-              const htmlDoc = parser.parseFromString(html, "text/html");
-              const note = htmlDoc.getElementById(id);
-              if (note !== null) {
-                const html = processXRef(id, note);
-                instance.setContent(html);
-              } 
-            }).finally(() => {
-              instance.enable();
-              instance.show();
-            });
+  }
+  for (var i=0; i<xrefs.length; i++) {
+    const xref = xrefs[i];
+    tippyHover(xref, undefined, function(instance) {
+      instance.disable();
+      let url = xref.getAttribute('href');
+      let hash = undefined; 
+      if (url.startsWith('#')) {
+        hash = url;
+      } else {
+        try { hash = new URL(url).hash; } catch {}
+      }
+      if (hash) {
+        const id = hash.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note !== null) {
+          try {
+            const html = processXRef(id, note.cloneNode(true));
+            instance.setContent(html);
+          } finally {
+            instance.enable();
+            instance.show();
           }
         } else {
-          // See if we can fetch a full url (with no hash to target)
-          // This is a special case and we should probably do some content thinning / targeting
-          fetch(url)
+          // See if we can fetch this
+          fetch(url.split('#')[0])
           .then(res => res.text())
           .then(html => {
             const parser = new DOMParser();
             const htmlDoc = parser.parseFromString(html, "text/html");
-            const note = htmlDoc.querySelector('main.content');
+            const note = htmlDoc.getElementById(id);
             if (note !== null) {
-              // This should only happen for chapter cross references
-              // (since there is no id in the URL)
-              // remove the first header
-              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
-                note.children[0].remove();
-              }
-              const html = processXRef(null, note);
+              const html = processXRef(id, note);
               instance.setContent(html);
             } 
           }).finally(() => {
@@ -1176,383 +1273,441 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
             instance.show();
           });
         }
-      }, function(instance) {
-      });
-    }
-        let selectedAnnoteEl;
-        const selectorForAnnotation = ( cell, annotation) => {
-          let cellAttr = 'data-code-cell="' + cell + '"';
-          let lineAttr = 'data-code-annotation="' +  annotation + '"';
-          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
-          return selector;
-        }
-        const selectCodeLines = (annoteEl) => {
-          const doc = window.document;
-          const targetCell = annoteEl.getAttribute("data-target-cell");
-          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
-          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
-          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
-          const lineIds = lines.map((line) => {
-            return targetCell + "-" + line;
-          })
-          let top = null;
-          let height = null;
-          let parent = null;
-          if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
-            }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
-            }
-            selectedAnnoteEl = annoteEl;
-          }
-        };
-        const unselectCodeLines = () => {
-          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
-          elementsIds.forEach((elId) => {
-            const div = window.document.getElementById(elId);
-            if (div) {
-              div.remove();
-            }
-          });
-          selectedAnnoteEl = undefined;
-        };
-          // Handle positioning of the toggle
-      window.addEventListener(
-        "resize",
-        throttle(() => {
-          elRect = undefined;
-          if (selectedAnnoteEl) {
-            selectCodeLines(selectedAnnoteEl);
-          }
-        }, 10)
-      );
-      function throttle(fn, ms) {
-      let throttle = false;
-      let timer;
-        return (...args) => {
-          if(!throttle) { // first call gets through
-              fn.apply(this, args);
-              throttle = true;
-          } else { // all the others get throttled
-              if(timer) clearTimeout(timer); // cancel #2
-              timer = setTimeout(() => {
-                fn.apply(this, args);
-                timer = throttle = false;
-              }, ms);
-          }
-        };
-      }
-        // Attach click handler to the DT
-        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
-        for (const annoteDlNode of annoteDls) {
-          annoteDlNode.addEventListener('click', (event) => {
-            const clickedEl = event.target;
-            if (clickedEl !== selectedAnnoteEl) {
-              unselectCodeLines();
-              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
-              if (activeEl) {
-                activeEl.classList.remove('code-annotation-active');
-              }
-              selectCodeLines(clickedEl);
-              clickedEl.classList.add('code-annotation-active');
-            } else {
-              // Unselect the line
-              unselectCodeLines();
-              clickedEl.classList.remove('code-annotation-active');
-            }
-          });
-        }
-    const findCites = (el) => {
-      const parentEl = el.parentElement;
-      if (parentEl) {
-        const cites = parentEl.dataset.cites;
-        if (cites) {
-          return {
-            el,
-            cites: cites.split(' ')
-          };
-        } else {
-          return findCites(el.parentElement)
-        }
       } else {
-        return undefined;
-      }
-    };
-    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
-    for (var i=0; i<bibliorefs.length; i++) {
-      const ref = bibliorefs[i];
-      const citeInfo = findCites(ref);
-      if (citeInfo) {
-        tippyHover(citeInfo.el, function() {
-          var popup = window.document.createElement('div');
-          citeInfo.cites.forEach(function(cite) {
-            var citeDiv = window.document.createElement('div');
-            citeDiv.classList.add('hanging-indent');
-            citeDiv.classList.add('csl-entry');
-            var biblioDiv = window.document.getElementById('ref-' + cite);
-            if (biblioDiv) {
-              citeDiv.innerHTML = biblioDiv.innerHTML;
+        // See if we can fetch a full url (with no hash to target)
+        // This is a special case and we should probably do some content thinning / targeting
+        fetch(url)
+        .then(res => res.text())
+        .then(html => {
+          const parser = new DOMParser();
+          const htmlDoc = parser.parseFromString(html, "text/html");
+          const note = htmlDoc.querySelector('main.content');
+          if (note !== null) {
+            // This should only happen for chapter cross references
+            // (since there is no id in the URL)
+            // remove the first header
+            if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+              note.children[0].remove();
             }
-            popup.appendChild(citeDiv);
-          });
-          return popup.innerHTML;
+            const html = processXRef(null, note);
+            instance.setContent(html);
+          } 
+        }).finally(() => {
+          instance.enable();
+          instance.show();
         });
       }
+    }, function(instance) {
+    });
+  }
+      let selectedAnnoteEl;
+      const selectorForAnnotation = ( cell, annotation) => {
+        let cellAttr = 'data-code-cell="' + cell + '"';
+        let lineAttr = 'data-code-annotation="' +  annotation + '"';
+        const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+        return selector;
+      }
+      const selectCodeLines = (annoteEl) => {
+        const doc = window.document;
+        const targetCell = annoteEl.getAttribute("data-target-cell");
+        const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+        const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+        const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+        const lineIds = lines.map((line) => {
+          return targetCell + "-" + line;
+        })
+        let top = null;
+        let height = null;
+        let parent = null;
+        if (lineIds.length > 0) {
+            //compute the position of the single el (top and bottom and make a div)
+            const el = window.document.getElementById(lineIds[0]);
+            top = el.offsetTop;
+            height = el.offsetHeight;
+            parent = el.parentElement.parentElement;
+          if (lineIds.length > 1) {
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+            height = bottom - top;
+          }
+          if (top !== null && height !== null && parent !== null) {
+            // cook up a div (if necessary) and position it 
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            div.style.top = top - 2 + "px";
+            div.style.height = height + 4 + "px";
+            div.style.left = 0;
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            gutterDiv.style.top = top - 2 + "px";
+            gutterDiv.style.height = height + 4 + "px";
+          }
+          selectedAnnoteEl = annoteEl;
+        }
+      };
+      const unselectCodeLines = () => {
+        const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+        elementsIds.forEach((elId) => {
+          const div = window.document.getElementById(elId);
+          if (div) {
+            div.remove();
+          }
+        });
+        selectedAnnoteEl = undefined;
+      };
+        // Handle positioning of the toggle
+    window.addEventListener(
+      "resize",
+      throttle(() => {
+        elRect = undefined;
+        if (selectedAnnoteEl) {
+          selectCodeLines(selectedAnnoteEl);
+        }
+      }, 10)
+    );
+    function throttle(fn, ms) {
+    let throttle = false;
+    let timer;
+      return (...args) => {
+        if(!throttle) { // first call gets through
+            fn.apply(this, args);
+            throttle = true;
+        } else { // all the others get throttled
+            if(timer) clearTimeout(timer); // cancel #2
+            timer = setTimeout(() => {
+              fn.apply(this, args);
+              timer = throttle = false;
+            }, ms);
+        }
+      };
     }
-  });
-  </script><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Ejecutar el código</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
-<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> "Primer dashboard con Quarto"</span></span>
-<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
-<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>::: callout-note</span>
-<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a><span class="fu">## Objetivos de la sesión</span></span>
-<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>Al terminar esta sesión deberíais ser capaces de:</span>
-<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Explicar qué es un **dashboard** y en qué se diferencia de un informe.</span>
-<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Crear un **dashboard con Quarto** que lee los datos directamente de vuestro Excel.</span>
-<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Mostrar un indicador como **tarjeta de valor** y como **gráfico**, siempre con su **meta**.</span>
-<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Usar una IA para escribir el código **sin perder el control**: comprobar lo que hace y corregirlo.</span>
-<span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb8-15"><a href="#cb8-15" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-16"><a href="#cb8-16" aria-hidden="true" tabindex="-1"></a><span class="fu">## De dónde venimos</span></span>
-<span id="cb8-17"><a href="#cb8-17" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-18"><a href="#cb8-18" aria-hidden="true" tabindex="-1"></a>En la sesión anterior decidisteis **cómo mostrar** cada indicador y cada una dibujó en papel los 3 que va a usar hoy. Tened a mano vuestra tabla y vuestro boceto: hoy los convertimos en código.</span>
-<span id="cb8-19"><a href="#cb8-19" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-20"><a href="#cb8-20" aria-hidden="true" tabindex="-1"></a>::: consejo</span>
-<span id="cb8-21"><a href="#cb8-21" aria-hidden="true" tabindex="-1"></a>**Antes de empezar**, comprobad que en RStudio tenéis instalados los paquetes <span class="in">`readxl`</span>, <span class="in">`dplyr`</span> y <span class="in">`ggplot2`</span>:</span>
-<span id="cb8-22"><a href="#cb8-22" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-23"><a href="#cb8-23" aria-hidden="true" tabindex="-1"></a><span class="in">```r</span></span>
-<span id="cb8-24"><a href="#cb8-24" aria-hidden="true" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="fu">c</span>(<span class="st">"readxl"</span>, <span class="st">"dplyr"</span>, <span class="st">"ggplot2"</span>))</span>
-<span id="cb8-25"><a href="#cb8-25" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb8-26"><a href="#cb8-26" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb8-27"><a href="#cb8-27" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-28"><a href="#cb8-28" aria-hidden="true" tabindex="-1"></a><span class="fu">## ¿Qué es un dashboard?</span></span>
-<span id="cb8-29"><a href="#cb8-29" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-30"><a href="#cb8-30" aria-hidden="true" tabindex="-1"></a>Un dashboard es **una sola pantalla** que permite a alguien ver **de un vistazo** si se están cumpliendo sus objetivos.</span>
-<span id="cb8-31"><a href="#cb8-31" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-32"><a href="#cb8-32" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="pp">|</span> Informe <span class="pp">|</span> Dashboard <span class="pp">|</span></span>
-<span id="cb8-33"><a href="#cb8-33" aria-hidden="true" tabindex="-1"></a><span class="pp">|----|----|----|</span></span>
-<span id="cb8-34"><a href="#cb8-34" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **Se lee** <span class="pp">|</span> De principio a fin <span class="pp">|</span> De un vistazo <span class="pp">|</span></span>
-<span id="cb8-35"><a href="#cb8-35" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **Responde a** <span class="pp">|</span> Muchas preguntas, con explicaciones <span class="pp">|</span> Pocas preguntas, siempre las mismas <span class="pp">|</span></span>
-<span id="cb8-36"><a href="#cb8-36" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **Se actualiza** <span class="pp">|</span> Cuando se escribe uno nuevo <span class="pp">|</span> Cada vez que cambian los datos <span class="pp">|</span></span>
-<span id="cb8-37"><a href="#cb8-37" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-38"><a href="#cb8-38" aria-hidden="true" tabindex="-1"></a>Esa última fila es la clave: el dashboard **lee los datos del Excel**. Si mañana añadís un año al Excel, el dashboard se actualiza solo. Por eso los números **nunca se escriben a mano** en el código.</span>
-<span id="cb8-39"><a href="#cb8-39" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-40"><a href="#cb8-40" aria-hidden="true" tabindex="-1"></a><span class="fu">## Anatomía de un Quarto dashboard</span></span>
-<span id="cb8-41"><a href="#cb8-41" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-42"><a href="#cb8-42" aria-hidden="true" tabindex="-1"></a>Un dashboard de Quarto es un <span class="in">`.qmd`</span> como las demás páginas de vuestra web, con dos diferencias: en la cabecera pone <span class="in">`format: dashboard`</span>, y los encabezados <span class="in">`##`</span> no son apartados, sino **filas** de la pantalla.</span>
-<span id="cb8-43"><a href="#cb8-43" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-44"><a href="#cb8-44" aria-hidden="true" tabindex="-1"></a><span class="in">````markdown</span></span>
-<span id="cb8-45"><a href="#cb8-45" aria-hidden="true" tabindex="-1"></a>---</span>
-<span id="cb8-46"><a href="#cb8-46" aria-hidden="true" tabindex="-1"></a>title: "Dashboard de María"</span>
-<span id="cb8-47"><a href="#cb8-47" aria-hidden="true" tabindex="-1"></a>format: dashboard</span>
-<span id="cb8-48"><a href="#cb8-48" aria-hidden="true" tabindex="-1"></a>---</span>
-<span id="cb8-49"><a href="#cb8-49" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-52"><a href="#cb8-52" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb8-53"><a href="#cb8-53" aria-hidden="true" tabindex="-1"></a><span class="co">#| include: false</span></span>
-<span id="cb8-54"><a href="#cb8-54" aria-hidden="true" tabindex="-1"></a><span class="co"># 1. Preparación: paquetes y datos (no se muestra)</span></span>
-<span id="cb8-55"><a href="#cb8-55" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb8-56"><a href="#cb8-56" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-57"><a href="#cb8-57" aria-hidden="true" tabindex="-1"></a><span class="fu">## Row {height=25%}</span></span>
-<span id="cb8-58"><a href="#cb8-58" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-61"><a href="#cb8-61" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb8-62"><a href="#cb8-62" aria-hidden="true" tabindex="-1"></a><span class="co"># 2. Una tarjeta de valor</span></span>
-<span id="cb8-63"><a href="#cb8-63" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb8-64"><a href="#cb8-64" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-67"><a href="#cb8-67" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb8-68"><a href="#cb8-68" aria-hidden="true" tabindex="-1"></a><span class="co"># 3. Otra tarjeta de valor</span></span>
-<span id="cb8-69"><a href="#cb8-69" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb8-70"><a href="#cb8-70" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-71"><a href="#cb8-71" aria-hidden="true" tabindex="-1"></a><span class="fu">## Row</span></span>
-<span id="cb8-72"><a href="#cb8-72" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-75"><a href="#cb8-75" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb8-76"><a href="#cb8-76" aria-hidden="true" tabindex="-1"></a><span class="co"># 4. Un gráfico</span></span>
-<span id="cb8-77"><a href="#cb8-77" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb8-78"><a href="#cb8-78" aria-hidden="true" tabindex="-1"></a><span class="in">````</span></span>
-<span id="cb8-79"><a href="#cb8-79" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-80"><a href="#cb8-80" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Pieza <span class="pp">|</span> Qué hace <span class="pp">|</span></span>
-<span id="cb8-81"><a href="#cb8-81" aria-hidden="true" tabindex="-1"></a><span class="pp">|----|----|</span></span>
-<span id="cb8-82"><a href="#cb8-82" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`format: dashboard`</span> <span class="pp">|</span> Convierte la página en un dashboard <span class="pp">|</span></span>
-<span id="cb8-83"><a href="#cb8-83" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`## Row`</span> <span class="pp">|</span> Crea una fila. Lo que va dentro se reparte en columnas <span class="pp">|</span></span>
-<span id="cb8-84"><a href="#cb8-84" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`{height=25%}`</span> <span class="pp">|</span> Cuánto alto ocupa la fila <span class="pp">|</span></span>
-<span id="cb8-85"><a href="#cb8-85" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Cada bloque de código <span class="pp">|</span> Una **tarjeta** de la pantalla <span class="pp">|</span></span>
-<span id="cb8-86"><a href="#cb8-86" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`#| include: false`</span> <span class="pp">|</span> El bloque se ejecuta, pero no se muestra <span class="pp">|</span></span>
-<span id="cb8-87"><a href="#cb8-87" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-88"><a href="#cb8-88" aria-hidden="true" tabindex="-1"></a><span class="fu">## Paso 1. Leer el Excel</span></span>
-<span id="cb8-89"><a href="#cb8-89" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-90"><a href="#cb8-90" aria-hidden="true" tabindex="-1"></a>En el primer bloque cargamos los paquetes y leemos el Excel. El fichero tiene que estar **en la misma carpeta** que el <span class="in">`.qmd`</span>; si está en otra, ajustad la ruta.</span>
-<span id="cb8-91"><a href="#cb8-91" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-92"><a href="#cb8-92" aria-hidden="true" tabindex="-1"></a><span class="in">```r</span></span>
-<span id="cb8-93"><a href="#cb8-93" aria-hidden="true" tabindex="-1"></a><span class="co">#| include: false</span></span>
-<span id="cb8-94"><a href="#cb8-94" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(readxl)   <span class="co"># leer Excel</span></span>
-<span id="cb8-95"><a href="#cb8-95" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(dplyr)    <span class="co"># filtrar datos</span></span>
-<span id="cb8-96"><a href="#cb8-96" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)  <span class="co"># hacer gráficos</span></span>
-<span id="cb8-97"><a href="#cb8-97" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-98"><a href="#cb8-98" aria-hidden="true" tabindex="-1"></a>datos <span class="ot">&lt;-</span> <span class="fu">read_excel</span>(<span class="st">"indicadores.xlsx"</span>)</span>
-<span id="cb8-99"><a href="#cb8-99" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb8-100"><a href="#cb8-100" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-101"><a href="#cb8-101" aria-hidden="true" tabindex="-1"></a>Para quedarnos con un indicador, **filtramos** por su <span class="in">`id`</span>:</span>
-<span id="cb8-102"><a href="#cb8-102" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-103"><a href="#cb8-103" aria-hidden="true" tabindex="-1"></a><span class="in">```r</span></span>
-<span id="cb8-104"><a href="#cb8-104" aria-hidden="true" tabindex="-1"></a>i01 <span class="ot">&lt;-</span> datos <span class="sc">|&gt;</span> <span class="fu">filter</span>(id <span class="sc">==</span> <span class="st">"I01"</span>)</span>
-<span id="cb8-105"><a href="#cb8-105" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb8-106"><a href="#cb8-106" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-107"><a href="#cb8-107" aria-hidden="true" tabindex="-1"></a>Aquí es donde se nota el **formato largo** del T6S3: todos los indicadores tienen la misma estructura, así que lo que funciona con uno funciona con todos. Solo cambia el <span class="in">`id`</span>.</span>
-<span id="cb8-108"><a href="#cb8-108" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-109"><a href="#cb8-109" aria-hidden="true" tabindex="-1"></a>::: bonus</span>
-<span id="cb8-110"><a href="#cb8-110" aria-hidden="true" tabindex="-1"></a>🤔 **Si algo falla**, mirad primero los datos: `View(datos)` en la consola. ¿La columna `valor` es numérica? Si en el Excel hay celdas como «4,1 (aprox.)», R la leerá como texto. Recordad: **una celda, un dato**.</span>
-<span id="cb8-111"><a href="#cb8-111" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb8-112"><a href="#cb8-112" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-113"><a href="#cb8-113" aria-hidden="true" tabindex="-1"></a><span class="fu">## Paso 2. Un gráfico con su meta</span></span>
-<span id="cb8-114"><a href="#cb8-114" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-115"><a href="#cb8-115" aria-hidden="true" tabindex="-1"></a>Un gráfico de líneas con la **meta como línea discontinua**:</span>
-<span id="cb8-116"><a href="#cb8-116" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-117"><a href="#cb8-117" aria-hidden="true" tabindex="-1"></a><span class="in">```r</span></span>
-<span id="cb8-118"><a href="#cb8-118" aria-hidden="true" tabindex="-1"></a><span class="co">#| title: "Préstamos por usuario: ¿llegamos a la meta?"</span></span>
-<span id="cb8-119"><a href="#cb8-119" aria-hidden="true" tabindex="-1"></a>i01 <span class="ot">&lt;-</span> datos <span class="sc">|&gt;</span> <span class="fu">filter</span>(id <span class="sc">==</span> <span class="st">"I01"</span>)</span>
-<span id="cb8-120"><a href="#cb8-120" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-121"><a href="#cb8-121" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(i01, <span class="fu">aes</span>(<span class="at">x =</span> periodo, <span class="at">y =</span> valor, <span class="at">group =</span> <span class="dv">1</span>)) <span class="sc">+</span></span>
-<span id="cb8-122"><a href="#cb8-122" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">linewidth =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
-<span id="cb8-123"><a href="#cb8-123" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">size =</span> <span class="dv">2</span>) <span class="sc">+</span></span>
-<span id="cb8-124"><a href="#cb8-124" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="fu">aes</span>(<span class="at">y =</span> meta), <span class="at">linetype =</span> <span class="st">"dashed"</span>, <span class="at">colour =</span> <span class="st">"grey50"</span>) <span class="sc">+</span></span>
-<span id="cb8-125"><a href="#cb8-125" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="cn">NULL</span>, <span class="at">y =</span> <span class="st">"Préstamos por usuario"</span>,</span>
-<span id="cb8-126"><a href="#cb8-126" aria-hidden="true" tabindex="-1"></a>       <span class="at">caption =</span> <span class="st">"Línea discontinua: meta. Fuente: Estadísticas BUG"</span>) <span class="sc">+</span></span>
-<span id="cb8-127"><a href="#cb8-127" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>(<span class="at">base_size =</span> <span class="dv">14</span>)</span>
-<span id="cb8-128"><a href="#cb8-128" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb8-129"><a href="#cb8-129" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-130"><a href="#cb8-130" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="in">`#| title:`</span> es el título de la tarjeta. Mejor si es una **pregunta**.</span>
-<span id="cb8-131"><a href="#cb8-131" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>La meta sale **del Excel** (columna <span class="in">`meta`</span>), no la escribimos a mano.</span>
-<span id="cb8-132"><a href="#cb8-132" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="in">`caption`</span> es el sitio para la **fuente** y los **avisos**.</span>
-<span id="cb8-133"><a href="#cb8-133" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-134"><a href="#cb8-134" aria-hidden="true" tabindex="-1"></a>Si el gráfico es de **barras**, recordad la S1: el eje empieza en 0. Se añade con <span class="in">`scale_y_continuous(limits = c(0, 100))`</span> (o el máximo que corresponda).</span>
-<span id="cb8-135"><a href="#cb8-135" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-136"><a href="#cb8-136" aria-hidden="true" tabindex="-1"></a><span class="fu">## Paso 3. Una tarjeta de valor</span></span>
-<span id="cb8-137"><a href="#cb8-137" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-138"><a href="#cb8-138" aria-hidden="true" tabindex="-1"></a>Para un indicador que se mira **frente a su meta**, basta con un número grande. En el bloque de preparación calculamos el último valor:</span>
-<span id="cb8-139"><a href="#cb8-139" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-140"><a href="#cb8-140" aria-hidden="true" tabindex="-1"></a><span class="in">```r</span></span>
-<span id="cb8-141"><a href="#cb8-141" aria-hidden="true" tabindex="-1"></a>i02 <span class="ot">&lt;-</span> datos <span class="sc">|&gt;</span> <span class="fu">filter</span>(id <span class="sc">==</span> <span class="st">"I02"</span>) <span class="sc">|&gt;</span> <span class="fu">filter</span>(periodo <span class="sc">==</span> <span class="fu">max</span>(periodo))</span>
-<span id="cb8-142"><a href="#cb8-142" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb8-143"><a href="#cb8-143" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-144"><a href="#cb8-144" aria-hidden="true" tabindex="-1"></a>Y la tarjeta:</span>
-<span id="cb8-145"><a href="#cb8-145" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-146"><a href="#cb8-146" aria-hidden="true" tabindex="-1"></a><span class="in">```r</span></span>
-<span id="cb8-147"><a href="#cb8-147" aria-hidden="true" tabindex="-1"></a><span class="co">#| content: valuebox</span></span>
-<span id="cb8-148"><a href="#cb8-148" aria-hidden="true" tabindex="-1"></a><span class="co">#| title: !expr 'paste0("Satisfacción con la sala ", i02$periodo, " · meta: ", i02$meta)'</span></span>
-<span id="cb8-149"><a href="#cb8-149" aria-hidden="true" tabindex="-1"></a><span class="fu">list</span>(</span>
-<span id="cb8-150"><a href="#cb8-150" aria-hidden="true" tabindex="-1"></a>  <span class="at">icon  =</span> <span class="st">"emoji-smile"</span>,</span>
-<span id="cb8-151"><a href="#cb8-151" aria-hidden="true" tabindex="-1"></a>  <span class="at">color =</span> <span class="cf">if</span> (i02<span class="sc">$</span>valor <span class="sc">&gt;=</span> i02<span class="sc">$</span>meta) <span class="st">"success"</span> <span class="cf">else</span> <span class="st">"warning"</span>,</span>
-<span id="cb8-152"><a href="#cb8-152" aria-hidden="true" tabindex="-1"></a>  <span class="at">value =</span> i02<span class="sc">$</span>valor</span>
-<span id="cb8-153"><a href="#cb8-153" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb8-154"><a href="#cb8-154" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb8-155"><a href="#cb8-155" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-156"><a href="#cb8-156" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="in">`content: valuebox`</span> convierte el bloque en tarjeta de valor.</span>
-<span id="cb8-157"><a href="#cb8-157" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>El título se construye **con los datos**: periodo y meta salen del Excel.</span>
-<span id="cb8-158"><a href="#cb8-158" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>El **color tiene significado**: verde si se cumple la meta, amarillo si no. Ojo con el **sentido** del indicador (T6S1): si «cuanto más bajo, mejor», hay que darle la vuelta a la comparación (<span class="in">`&lt;=`</span>).</span>
-<span id="cb8-159"><a href="#cb8-159" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Los iconos son de <span class="co">[</span><span class="ot">Bootstrap Icons</span><span class="co">](https://icons.getbootstrap.com/)</span>: <span class="in">`book`</span>, <span class="in">`people`</span>, <span class="in">`clock`</span>...</span>
-<span id="cb8-160"><a href="#cb8-160" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-161"><a href="#cb8-161" aria-hidden="true" tabindex="-1"></a><span class="co">&lt;!-- NICOLÁS: captura del dashboard de ejemplo --&gt;</span></span>
-<span id="cb8-162"><a href="#cb8-162" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-163"><a href="#cb8-163" aria-hidden="true" tabindex="-1"></a><span class="fu">## Trabajar con Gemini</span></span>
-<span id="cb8-164"><a href="#cb8-164" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-165"><a href="#cb8-165" aria-hidden="true" tabindex="-1"></a>La IA escribe código muy rápido, pero **no conoce vuestros datos** y se equivoca con seguridad. Vuestro trabajo es decirle bien qué queréis y **comprobar** lo que devuelve.</span>
-<span id="cb8-166"><a href="#cb8-166" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-167"><a href="#cb8-167" aria-hidden="true" tabindex="-1"></a>**Cómo pedirlo.** Un buen prompt dice qué herramienta, qué datos y qué resultado:</span>
-<span id="cb8-168"><a href="#cb8-168" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-169"><a href="#cb8-169" aria-hidden="true" tabindex="-1"></a><span class="at">&gt; Tengo un Excel </span><span class="in">`indicadores.xlsx`</span><span class="at"> en formato largo con estas columnas: </span><span class="in">`id`</span><span class="at">, </span><span class="in">`indicador`</span><span class="at">, </span><span class="in">`servicio`</span><span class="at">, </span><span class="in">`periodo`</span><span class="at">, </span><span class="in">`valor`</span><span class="at">, </span><span class="in">`unidad`</span><span class="at">, </span><span class="in">`meta`</span><span class="at">, </span><span class="in">`fuente`</span><span class="at">. Quiero un **Quarto dashboard** (`format: dashboard`) en **R** que lea el Excel con `readxl` y muestre: una tarjeta de valor con el último valor del indicador I02 y su meta, y un gráfico de líneas del I01 con la meta como línea discontinua. **No escribas los datos en el código**: léelos del Excel.</span></span>
-<span id="cb8-170"><a href="#cb8-170" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-171"><a href="#cb8-171" aria-hidden="true" tabindex="-1"></a>**Errores típicos de la IA:**</span>
-<span id="cb8-172"><a href="#cb8-172" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-173"><a href="#cb8-173" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Error <span class="pp">|</span> Cómo detectarlo <span class="pp">|</span></span>
-<span id="cb8-174"><a href="#cb8-174" aria-hidden="true" tabindex="-1"></a><span class="pp">|----|----|</span></span>
-<span id="cb8-175"><a href="#cb8-175" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Usa **flexdashboard**, **shinydashboard** o **Shiny** <span class="pp">|</span> En la cabecera no pone <span class="in">`format: dashboard`</span> <span class="pp">|</span></span>
-<span id="cb8-176"><a href="#cb8-176" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Se **inventa columnas** que no tenéis <span class="pp">|</span> Error tipo <span class="in">`object 'xxx' not found`</span> <span class="pp">|</span></span>
-<span id="cb8-177"><a href="#cb8-177" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Escribe los **datos a mano** en el código <span class="pp">|</span> Veis números vuestros dentro del código <span class="pp">|</span></span>
-<span id="cb8-178"><a href="#cb8-178" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Usa paquetes que no tenéis instalados <span class="pp">|</span> Error <span class="in">`there is no package called...`</span> <span class="pp">|</span></span>
-<span id="cb8-179"><a href="#cb8-179" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> El eje de las barras **no empieza en 0** <span class="pp">|</span> Miradlo: la S1 sigue valiendo <span class="pp">|</span></span>
-<span id="cb8-180"><a href="#cb8-180" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-181"><a href="#cb8-181" aria-hidden="true" tabindex="-1"></a>**La regla de oro:** cada número que sale en el dashboard tiene que coincidir con el del Excel. Comprobadlo.</span>
-<span id="cb8-182"><a href="#cb8-182" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-183"><a href="#cb8-183" aria-hidden="true" tabindex="-1"></a><span class="fu">## Publicar</span></span>
-<span id="cb8-184"><a href="#cb8-184" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-185"><a href="#cb8-185" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>Añadid vuestro dashboard al menú de la web en <span class="in">`_quarto.yml`</span>, como el resto de páginas.</span>
-<span id="cb8-186"><a href="#cb8-186" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>**Render** en RStudio y comprobad que se ve bien.</span>
-<span id="cb8-187"><a href="#cb8-187" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>**Commit** y **push**, y comprobad que aparece en la web publicada.</span>
-<span id="cb8-188"><a href="#cb8-188" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-189"><a href="#cb8-189" aria-hidden="true" tabindex="-1"></a><span class="fu">## Tarea: vuestro primer dashboard</span></span>
-<span id="cb8-190"><a href="#cb8-190" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-191"><a href="#cb8-191" aria-hidden="true" tabindex="-1"></a>::: ejercicio</span>
-<span id="cb8-192"><a href="#cb8-192" aria-hidden="true" tabindex="-1"></a>Cada una construye **su propio dashboard** con los **3 indicadores** que dibujó en la S1. Mañana los juntaremos en uno común; hoy, cada una el suyo.</span>
-<span id="cb8-193"><a href="#cb8-193" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-194"><a href="#cb8-194" aria-hidden="true" tabindex="-1"></a>**Paso 1. El dashboard**</span>
-<span id="cb8-195"><a href="#cb8-195" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-196"><a href="#cb8-196" aria-hidden="true" tabindex="-1"></a>Cread un fichero <span class="in">`dashboard-nombre.qmd`</span> (con vuestro nombre) que:</span>
-<span id="cb8-197"><a href="#cb8-197" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-198"><a href="#cb8-198" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Lea los datos de **vuestro Excel** del T6S3, sin datos escritos a mano.</span>
-<span id="cb8-199"><a href="#cb8-199" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Muestre **3 indicadores**, cada uno con el gráfico o la tarjeta que elegisteis en la S1.</span>
-<span id="cb8-200"><a href="#cb8-200" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Muestre la **referencia** de cada indicador (meta o año anterior).</span>
-<span id="cb8-201"><a href="#cb8-201" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Indique la **fuente** de los datos.</span>
-<span id="cb8-202"><a href="#cb8-202" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-203"><a href="#cb8-203" aria-hidden="true" tabindex="-1"></a>Podéis (y debéis) usar Gemini.</span>
-<span id="cb8-204"><a href="#cb8-204" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-205"><a href="#cb8-205" aria-hidden="true" tabindex="-1"></a>**Paso 2. La IA, documentada**</span>
-<span id="cb8-206"><a href="#cb8-206" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-207"><a href="#cb8-207" aria-hidden="true" tabindex="-1"></a>En la wiki, bajo el encabezado **T7S2** y con vuestro nombre:</span>
-<span id="cb8-208"><a href="#cb8-208" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-209"><a href="#cb8-209" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>Los **prompts** que habéis usado, tal cual.</span>
-<span id="cb8-210"><a href="#cb8-210" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>**Al menos un error de la IA** que hayáis detectado, y cómo lo habéis corregido.</span>
-<span id="cb8-211"><a href="#cb8-211" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-212"><a href="#cb8-212" aria-hidden="true" tabindex="-1"></a>**Antes de dar la tarea por terminada**, comprobad:</span>
-<span id="cb8-213"><a href="#cb8-213" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-214"><a href="#cb8-214" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> ¿El dashboard se abre en la web publicada?</span>
-<span id="cb8-215"><a href="#cb8-215" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> ¿Los datos se leen del Excel y no están escritos en el código?</span>
-<span id="cb8-216"><a href="#cb8-216" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> ¿Hay 3 indicadores, cada uno con su referencia visible?</span>
-<span id="cb8-217"><a href="#cb8-217" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> ¿Los números coinciden con los del Excel?</span>
-<span id="cb8-218"><a href="#cb8-218" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> ¿Están los prompts copiados tal cual y el error de la IA explicado?</span>
-<span id="cb8-219"><a href="#cb8-219" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-220"><a href="#cb8-220" aria-hidden="true" tabindex="-1"></a>**Entrega.** Dashboard en el repositorio del grupo y documentación en la wiki. Commit antes de que acabe la clase.</span>
-<span id="cb8-221"><a href="#cb8-221" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb8-222"><a href="#cb8-222" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-223"><a href="#cb8-223" aria-hidden="true" tabindex="-1"></a><span class="fu">## Lo que viene</span></span>
-<span id="cb8-224"><a href="#cb8-224" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-225"><a href="#cb8-225" aria-hidden="true" tabindex="-1"></a>En la última sesión pondréis en común vuestros dashboards, aprenderemos unas **pautas básicas de diseño** y construiréis **el dashboard del grupo** para la Biblioteca del Colegio Máximo.</span>
-</code></pre></div><button title="Copiar al portapapeles" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
+      // Attach click handler to the DT
+      const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+      for (const annoteDlNode of annoteDls) {
+        annoteDlNode.addEventListener('click', (event) => {
+          const clickedEl = event.target;
+          if (clickedEl !== selectedAnnoteEl) {
+            unselectCodeLines();
+            const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+            if (activeEl) {
+              activeEl.classList.remove('code-annotation-active');
+            }
+            selectCodeLines(clickedEl);
+            clickedEl.classList.add('code-annotation-active');
+          } else {
+            // Unselect the line
+            unselectCodeLines();
+            clickedEl.classList.remove('code-annotation-active');
+          }
+        });
+      }
+  const findCites = (el) => {
+    const parentEl = el.parentElement;
+    if (parentEl) {
+      const cites = parentEl.dataset.cites;
+      if (cites) {
+        return {
+          el,
+          cites: cites.split(' ')
+        };
+      } else {
+        return findCites(el.parentElement)
+      }
+    } else {
+      return undefined;
+    }
+  };
+  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+  for (var i=0; i<bibliorefs.length; i++) {
+    const ref = bibliorefs[i];
+    const citeInfo = findCites(ref);
+    if (citeInfo) {
+      tippyHover(citeInfo.el, function() {
+        var popup = window.document.createElement('div');
+        citeInfo.cites.forEach(function(cite) {
+          var citeDiv = window.document.createElement('div');
+          citeDiv.classList.add('hanging-indent');
+          citeDiv.classList.add('csl-entry');
+          var biblioDiv = window.document.getElementById('ref-' + cite);
+          if (biblioDiv) {
+            citeDiv.innerHTML = biblioDiv.innerHTML;
+          }
+          popup.appendChild(citeDiv);
+        });
+        return popup.innerHTML;
+      });
+    }
+  }
+});
+</script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../tema7/sesion1.html" class="pagination-link" aria-label="Visualizar información cuantitativa y cualitativa">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Visualizar información cuantitativa y cualitativa</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../TallerA/taller-github.html" class="pagination-link" aria-label="Taller Github+Quarto">
+        <span class="nav-page-text">Taller Github+Quarto</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Ejecutar el código</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
+<div class="sourceCode" id="cb1" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> "Diseñar dashboards que se entiendan"</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="an">lightbox:</span><span class="co"> true</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>::: callout-note</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="fu">## Objetivos de la sesión</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>Al terminar esta sesión deberíais ser capaces de:</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Explicar qué hace que un dashboard sea **inteligible**, **transparente** e **interpretable**.</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Reconocer **buenas y malas prácticas** en dashboards reales.</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Aplicar unas pautas básicas de **usabilidad** y **accesibilidad**.</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Revisar críticamente** vuestro dashboard (y lo que os genere la IA) antes de darlo por bueno.</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a><span class="fu">## De dónde venimos</span></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>En la sesión anterior visteis cómo elegir **un gráfico** según lo que se quiere mostrar, y que un gráfico puede engañar aunque los datos sean correctos. Un dashboard es **un conjunto de gráficos y números** que alguien tiene que leer **solo, sin que nadie se lo explique**. Por eso no basta con que cada gráfico esté bien: el conjunto también tiene que funcionar.</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>Si queréis ver cómo se construye un dashboard con Quarto y R paso a paso, tenéis el <span class="co">[</span><span class="ot">taller de dashboards con Quarto</span><span class="co">](../TallerB/taller-dashboard-quarto.qmd)</span>.</span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a><span class="fu">## ¿Para quién es el dashboard?</span></span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>Antes de diseñar nada, hay que saber **quién lo va a mirar y para qué**. No es lo mismo un dashboard para la dirección que uno público en la web.</span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>| Usuario | Qué necesita | Cada cuánto lo mira | Qué le sobra |</span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>|----|----|----|----|</span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>| **Dirección** | Si se cumplen los objetivos; dónde hay problemas | Mensual, trimestral | El detalle día a día |</span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a>| **Personal de la biblioteca** | Cómo va su servicio; qué hay que ajustar | Semanal, mensual | Los indicadores de otros servicios |</span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a>| **Público** (usuarios, ciudadanía) | Qué ofrece la biblioteca y cómo rinde cuentas | De vez en cuando | La jerga interna |</span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a>Un mismo sistema de indicadores puede dar lugar a **dashboards distintos** según el usuario. El vuestro es un **dashboard público** dentro de la web: lo leerá alguien que no conoce la biblioteca por dentro.</span>
+<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a><span class="fu">## Tres preguntas para cualquier dashboard</span></span>
+<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a>| Un buen dashboard es... | Pregunta | Si falla... |</span>
+<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a>|----|----|----|</span>
+<span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a>| **Inteligible** | ¿Se entiende de un vistazo? | Nadie lo mira |</span>
+<span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a>| **Transparente** | ¿Se sabe de dónde sale cada número? | Nadie se fía |</span>
+<span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a>| **Interpretable** | ¿Se sabe si cada número es bueno o malo, y con qué límites? | Se toman decisiones equivocadas |</span>
+<span id="cb1-42"><a href="#cb1-42" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-43"><a href="#cb1-43" aria-hidden="true" tabindex="-1"></a><span class="fu">### Inteligible: que se entienda de un vistazo</span></span>
+<span id="cb1-44"><a href="#cb1-44" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-45"><a href="#cb1-45" aria-hidden="true" tabindex="-1"></a>Comparad estas dos versiones del **mismo** dashboard, con **los mismos datos**:</span>
+<span id="cb1-46"><a href="#cb1-46" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-47"><a href="#cb1-47" aria-hidden="true" tabindex="-1"></a>::: {layout-ncol="2"}</span>
+<span id="cb1-48"><a href="#cb1-48" aria-hidden="true" tabindex="-1"></a><span class="al">![](../images/t7s2-saturado.png)</span>{fig-alt="Dashboard saturado: tarjetas de colores con números de muchos decimales, una tarta de seis colores, barras de colores con leyenda y eje que no empieza en cero."}</span>
+<span id="cb1-49"><a href="#cb1-49" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-50"><a href="#cb1-50" aria-hidden="true" tabindex="-1"></a><span class="al">![](../images/t7s2-limpio.png)</span>{fig-alt="El mismo dashboard limpio: dos tarjetas grises con su meta e icono, un gráfico de líneas con la meta y unas barras desde cero, con títulos en forma de pregunta y fuente."}</span>
+<span id="cb1-51"><a href="#cb1-51" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb1-52"><a href="#cb1-52" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-53"><a href="#cb1-53" aria-hidden="true" tabindex="-1"></a>| En la versión saturada... | En la versión limpia... |</span>
+<span id="cb1-54"><a href="#cb1-54" aria-hidden="true" tabindex="-1"></a>|----|----|</span>
+<span id="cb1-55"><a href="#cb1-55" aria-hidden="true" tabindex="-1"></a>| Cada gráfico tiene un color distinto, sin motivo | Gris por defecto; el color solo marca la meta |</span>
+<span id="cb1-56"><a href="#cb1-56" aria-hidden="true" tabindex="-1"></a>| Títulos abreviados («Satisf.», «Prést.») | Títulos que dicen qué se pregunta |</span>
+<span id="cb1-57"><a href="#cb1-57" aria-hidden="true" tabindex="-1"></a>| Números con 6 decimales | Números redondeados: 7,2 y 4,45 |</span>
+<span id="cb1-58"><a href="#cb1-58" aria-hidden="true" tabindex="-1"></a>| Leyendas que repiten lo que ya dice el eje | Sin leyendas innecesarias |</span>
+<span id="cb1-59"><a href="#cb1-59" aria-hidden="true" tabindex="-1"></a>| Una tarta de 6 porciones | Barras ordenadas (o nada, si no aporta) |</span>
+<span id="cb1-60"><a href="#cb1-60" aria-hidden="true" tabindex="-1"></a>| No se sabe qué es bueno ni malo | Meta e icono en cada indicador |</span>
+<span id="cb1-61"><a href="#cb1-61" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-62"><a href="#cb1-62" aria-hidden="true" tabindex="-1"></a>Pautas:</span>
+<span id="cb1-63"><a href="#cb1-63" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-64"><a href="#cb1-64" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Pocos indicadores**: 5-7. Si no cabe en una pantalla, sobra algo.</span>
+<span id="cb1-65"><a href="#cb1-65" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Lo importante, primero.** Se lee de arriba abajo y de izquierda a derecha: arriba, las tarjetas con lo esencial; debajo, el detalle.</span>
+<span id="cb1-66"><a href="#cb1-66" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Lo que va junto, junto.** Indicadores del mismo servicio o nivel, en la misma fila o columna.</span>
+<span id="cb1-67"><a href="#cb1-67" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Títulos que dicen qué se pregunta**: «¿Llegamos a la meta de préstamos?» mejor que «Gráfico 1».</span>
+<span id="cb1-68"><a href="#cb1-68" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Sin decoración**: nada de 3D, sombras ni velocímetros (recordad los patos de la S1).</span>
+<span id="cb1-69"><a href="#cb1-69" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-70"><a href="#cb1-70" aria-hidden="true" tabindex="-1"></a><span class="fu">### Transparente: que se sepa de dónde sale cada número</span></span>
+<span id="cb1-71"><a href="#cb1-71" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-72"><a href="#cb1-72" aria-hidden="true" tabindex="-1"></a>| Qué tiene que verse | Ejemplo |</span>
+<span id="cb1-73"><a href="#cb1-73" aria-hidden="true" tabindex="-1"></a>|----|----|</span>
+<span id="cb1-74"><a href="#cb1-74" aria-hidden="true" tabindex="-1"></a>| **Fuente** de cada indicador | «Fuente: Estadísticas BUG» al pie del gráfico |</span>
+<span id="cb1-75"><a href="#cb1-75" aria-hidden="true" tabindex="-1"></a>| **Periodo** y **fecha de actualización** | «Datos 2021-2025. Actualizado: diciembre 2026» |</span>
+<span id="cb1-76"><a href="#cb1-76" aria-hidden="true" tabindex="-1"></a>| **Ámbito** | «Colegio Máximo» o «BUG», siempre explícito |</span>
+<span id="cb1-77"><a href="#cb1-77" aria-hidden="true" tabindex="-1"></a>| **Enlace a las fichas** | La fórmula, las definiciones y las limitaciones (vuestro T6) |</span>
+<span id="cb1-78"><a href="#cb1-78" aria-hidden="true" tabindex="-1"></a>| **Enlace a los datos** | El Excel, para quien quiera comprobarlo |</span>
+<span id="cb1-79"><a href="#cb1-79" aria-hidden="true" tabindex="-1"></a>| **Avisos** | Rupturas de serie, años sin datos |</span>
+<span id="cb1-80"><a href="#cb1-80" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-81"><a href="#cb1-81" aria-hidden="true" tabindex="-1"></a>Un ejemplo real: la biblioteca de la Universidad de Solent avisa en su página de indicadores de que no los recogió en 2020 por la pandemia (<span class="co">[</span><span class="ot">Solent, *Facts and figures*</span><span class="co">](https://libguides.solent.ac.uk/customer-services/facts-and-figures)</span>). Es exactamente un aviso de ruptura de serie, a la vista de quien lo consulta.</span>
+<span id="cb1-82"><a href="#cb1-82" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-83"><a href="#cb1-83" aria-hidden="true" tabindex="-1"></a><span class="fu">### Interpretable: que se sepa si es bueno o malo</span></span>
+<span id="cb1-84"><a href="#cb1-84" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-85"><a href="#cb1-85" aria-hidden="true" tabindex="-1"></a>**Un número sin referencia no dice nada.** Comparad:</span>
+<span id="cb1-86"><a href="#cb1-86" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-87"><a href="#cb1-87" aria-hidden="true" tabindex="-1"></a><span class="al">![](../images/t7s2-numero-meta.png)</span>{fig-alt="Tres tarjetas con el valor 7,2: la primera sin más información; la segunda con la meta 7; la tercera con la meta, la variación frente a 2023 y un icono de cumplimiento."}</span>
+<span id="cb1-88"><a href="#cb1-88" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-89"><a href="#cb1-89" aria-hidden="true" tabindex="-1"></a>**El color no puede ir solo.** Alrededor de uno de cada 12 hombres y una de cada 200 mujeres tiene algún tipo de daltonismo, sobre todo para distinguir rojos y verdes (<span class="co">[</span><span class="ot">Colour Blind Awareness</span><span class="co">](https://www.colourblindawareness.org/colour-blindness/)</span>). Y un dashboard también se imprime en blanco y negro o se ve en una pantalla mala:</span>
+<span id="cb1-90"><a href="#cb1-90" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-91"><a href="#cb1-91" aria-hidden="true" tabindex="-1"></a><span class="al">![](../images/t7s2-color-icono.png)</span>{fig-alt="Arriba, dos tarjetas que solo se distinguen por el color verde y naranja. En medio, las mismas en escala de grises: no se distingue cuál cumple la meta. Abajo, en grises pero con icono y texto: se entiende perfectamente."}</span>
+<span id="cb1-92"><a href="#cb1-92" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-93"><a href="#cb1-93" aria-hidden="true" tabindex="-1"></a>**El eje también interpreta.** Lo visteis en la S1, pero en un dashboard pasa constantemente:</span>
+<span id="cb1-94"><a href="#cb1-94" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-95"><a href="#cb1-95" aria-hidden="true" tabindex="-1"></a><span class="al">![](../images/t7s2-eje.png)</span>{fig-alt="Dos gráficos de barras de ocupación con los mismos datos. A la izquierda el eje empieza en 45 y las diferencias parecen enormes; a la derecha empieza en 0 y muestra la meta del 60%."}</span>
+<span id="cb1-96"><a href="#cb1-96" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-97"><a href="#cb1-97" aria-hidden="true" tabindex="-1"></a>Pautas:</span>
+<span id="cb1-98"><a href="#cb1-98" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-99"><a href="#cb1-99" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Cada indicador con su referencia**: meta, año anterior o benchmark.</span>
+<span id="cb1-100"><a href="#cb1-100" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**El sentido claro**: si «más alto es mejor» no es evidente (tiempos de espera, quejas), decidlo.</span>
+<span id="cb1-101"><a href="#cb1-101" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Color con significado y siempre el mismo**: si el verde es «cumple» en una tarjeta, lo es en todas.</span>
+<span id="cb1-102"><a href="#cb1-102" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Color + icono o texto**: ✔ cumple / ⚠ no cumple.</span>
+<span id="cb1-103"><a href="#cb1-103" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Rendimiento y satisfacción juntos**, para que uno equilibre al otro (Goodhart, T6S2).</span>
+<span id="cb1-104"><a href="#cb1-104" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-105"><a href="#cb1-105" aria-hidden="true" tabindex="-1"></a><span class="fu">## Usabilidad y accesibilidad básicas</span></span>
+<span id="cb1-106"><a href="#cb1-106" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-107"><a href="#cb1-107" aria-hidden="true" tabindex="-1"></a>Un dashboard en una web es una **página web**, y le aplican las mismas reglas de accesibilidad. Las pautas internacionales de referencia son las <span class="co">[</span><span class="ot">WCAG</span><span class="co">](https://www.w3.org/WAI/standards-guidelines/wcag/es)</span> del W3C. Dos de ellas os afectan directamente:</span>
+<span id="cb1-108"><a href="#cb1-108" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-109"><a href="#cb1-109" aria-hidden="true" tabindex="-1"></a>| Pauta WCAG | Qué dice | En vuestro dashboard |</span>
+<span id="cb1-110"><a href="#cb1-110" aria-hidden="true" tabindex="-1"></a>|----|----|----|</span>
+<span id="cb1-111"><a href="#cb1-111" aria-hidden="true" tabindex="-1"></a>| <span class="co">[</span><span class="ot">1.4.1 Uso del color</span><span class="co">](https://www.w3.org/WAI/WCAG21/Understanding/use-of-color.html)</span> | El color no puede ser el único medio para transmitir información | Icono o texto además del color |</span>
+<span id="cb1-112"><a href="#cb1-112" aria-hidden="true" tabindex="-1"></a>| <span class="co">[</span><span class="ot">1.4.3 Contraste mínimo</span><span class="co">](https://www.w3.org/WAI/WCAG21/Understanding/contrast-minimum.html)</span> | Contraste de al menos 4,5:1 para texto normal y 3:1 para texto grande | Ojo con texto blanco sobre amarillo o naranja claro |</span>
+<span id="cb1-113"><a href="#cb1-113" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-114"><a href="#cb1-114" aria-hidden="true" tabindex="-1"></a>Y otras comprobaciones sencillas:</span>
+<span id="cb1-115"><a href="#cb1-115" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-116"><a href="#cb1-116" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Abridlo en el móvil.** ¿Se lee? ¿Las tarjetas se apilan bien?</span>
+<span id="cb1-117"><a href="#cb1-117" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Tamaño de letra**: si hay que hacer zoom para leer un eje, es pequeño.</span>
+<span id="cb1-118"><a href="#cb1-118" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Texto alternativo** en las imágenes (lo que lee un lector de pantalla).</span>
+<span id="cb1-119"><a href="#cb1-119" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Sin scroll infinito**: lo esencial, en la primera pantalla.</span>
+<span id="cb1-120"><a href="#cb1-120" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-121"><a href="#cb1-121" aria-hidden="true" tabindex="-1"></a><span class="fu">## Galería: dashboards reales</span></span>
+<span id="cb1-122"><a href="#cb1-122" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-123"><a href="#cb1-123" aria-hidden="true" tabindex="-1"></a><span class="co">&lt;!-- NICOLÁS: comprobar antes de clase que todos los enlaces siguen vivos (los he revisado el 14/12/2026). Si quieres, añade tus propios ejemplos o capturas de prensa. --&gt;</span></span>
+<span id="cb1-124"><a href="#cb1-124" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-125"><a href="#cb1-125" aria-hidden="true" tabindex="-1"></a>Abridlos y pasadles las tres preguntas. Ninguno es perfecto: buscad qué hacen bien y qué no.</span>
+<span id="cb1-126"><a href="#cb1-126" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-127"><a href="#cb1-127" aria-hidden="true" tabindex="-1"></a>| Ejemplo | Qué es | En qué fijarse |</span>
+<span id="cb1-128"><a href="#cb1-128" aria-hidden="true" tabindex="-1"></a>|----|----|----|</span>
+<span id="cb1-129"><a href="#cb1-129" aria-hidden="true" tabindex="-1"></a>| <span class="co">[</span><span class="ot">Wright State University Libraries</span><span class="co">](https://guides.libraries.wright.edu/library-statistics)</span> | Dashboards públicos de uso de la biblioteca: <span class="co">[</span><span class="ot">resumen</span><span class="co">](https://wright.libinsight.com/overview)</span>, <span class="co">[</span><span class="ot">por mes</span><span class="co">](https://wright.libinsight.com/month)</span>, <span class="co">[</span><span class="ot">por año</span><span class="co">](https://wright.libinsight.com/year)</span> y <span class="co">[</span><span class="ot">colección</span><span class="co">](https://wright.libinsight.com/collections)</span> | ¿Para quién están pensados? ¿Hay metas o solo cifras? |</span>
+<span id="cb1-130"><a href="#cb1-130" aria-hidden="true" tabindex="-1"></a>| <span class="co">[</span><span class="ot">Watson Library (Metropolitan Museum)</span><span class="co">](https://www.metmuseum.org/art/libraries-and-research-centers/thomas-j-watson-library/dashboard)</span> | Dashboard en Power BI: el año en curso en la primera página y la evolución de años anteriores en las siguientes | ¿Qué va en la primera pantalla y qué se deja para después? |</span>
+<span id="cb1-131"><a href="#cb1-131" aria-hidden="true" tabindex="-1"></a>| <span class="co">[</span><span class="ot">Dashboards de bibliotecas públicas de Wisconsin</span><span class="co">](https://dpi.wi.gov/libraries/public-library-dashboards-data-use-toolkit)</span> | Datos del informe anual de las bibliotecas públicas, con comparación entre bibliotecas similares | Benchmarking (T4) dentro del dashboard |</span>
+<span id="cb1-132"><a href="#cb1-132" aria-hidden="true" tabindex="-1"></a>| <span class="co">[</span><span class="ot">Solent University Library</span><span class="co">](https://libguides.solent.ac.uk/customer-services/facts-and-figures)</span> | Indicadores agrupados por prioridades estratégicas, publicados como documentos | ¿Es un dashboard? ¿Qué se pierde al publicarlos así? |</span>
+<span id="cb1-133"><a href="#cb1-133" aria-hidden="true" tabindex="-1"></a>| <span class="co">[</span><span class="ot">WTF Visualizations</span><span class="co">](https://viz.wtf/)</span> | Colección de visualizaciones que no tienen sentido | Buscad un ejemplo de cada problema de la S1 |</span>
+<span id="cb1-134"><a href="#cb1-134" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-135"><a href="#cb1-135" aria-hidden="true" tabindex="-1"></a><span class="co">&lt;!-- NICOLÁS: el enlace directo al WPLC Data Dashboard (https://wplc.info/for-libraries/data-dashboard/) no me cargaba; he puesto la página del Departamento de Educación de Wisconsin que enlaza a él. Prueba el directo en clase. --&gt;</span></span>
+<span id="cb1-136"><a href="#cb1-136" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-137"><a href="#cb1-137" aria-hidden="true" tabindex="-1"></a><span class="co">&lt;!-- NICOLÁS: la página de Watson Library, según el buscador, dice que los datos salen de un Excel compartido que se actualiza cada mes (igual que el vuestro). No he podido confirmarlo leyendo la página: compruébalo antes de usarlo como ejemplo. --&gt;</span></span>
+<span id="cb1-138"><a href="#cb1-138" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-139"><a href="#cb1-139" aria-hidden="true" tabindex="-1"></a>Para leer cualquier gráfico con sentido crítico, Tableau propone una lista de comprobación en cuatro pasos (fuente, tipo de gráfico, ejes y mensaje): <span class="co">[</span><span class="ot">How to spot misleading charts</span><span class="co">](https://www.tableau.com/blog/how-spot-misleading-check-chart-design)</span>.</span>
+<span id="cb1-140"><a href="#cb1-140" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-141"><a href="#cb1-141" aria-hidden="true" tabindex="-1"></a><span class="fu">## Aplicado a vuestro caso</span></span>
+<span id="cb1-142"><a href="#cb1-142" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-143"><a href="#cb1-143" aria-hidden="true" tabindex="-1"></a>¿En qué orden ponemos los indicadores de la Biblioteca del Colegio Máximo? En el Tema 1 describimos la biblioteca como un **sistema**: tiene **recursos**, los transforma mediante **procesos** en **productos y servicios**, y eso produce **resultados** en los usuarios.</span>
+<span id="cb1-144"><a href="#cb1-144" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-147"><a href="#cb1-147" aria-hidden="true" tabindex="-1"></a><span class="in">```{mermaid}</span></span>
+<span id="cb1-148"><a href="#cb1-148" aria-hidden="true" tabindex="-1"></a><span class="in">flowchart LR</span></span>
+<span id="cb1-149"><a href="#cb1-149" aria-hidden="true" tabindex="-1"></a><span class="in">    A["Recursos&lt;br/&gt;presupuesto, personal,&lt;br/&gt;colección, puestos"] --&gt; B["Procesos&lt;br/&gt;tiempos, plazos,&lt;br/&gt;errores"]</span></span>
+<span id="cb1-150"><a href="#cb1-150" aria-hidden="true" tabindex="-1"></a><span class="in">    B --&gt; C["Productos y servicios&lt;br/&gt;préstamos, consultas,&lt;br/&gt;formación"]</span></span>
+<span id="cb1-151"><a href="#cb1-151" aria-hidden="true" tabindex="-1"></a><span class="in">    C --&gt; D["Resultados&lt;br/&gt;satisfacción,&lt;br/&gt;uso, aplicación"]</span></span>
+<span id="cb1-152"><a href="#cb1-152" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb1-153"><a href="#cb1-153" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-154"><a href="#cb1-154" aria-hidden="true" tabindex="-1"></a>Vuestro Excel ya tiene esa información en la columna **`nivel`**. Un posible boceto:</span>
+<span id="cb1-155"><a href="#cb1-155" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-156"><a href="#cb1-156" aria-hidden="true" tabindex="-1"></a>| Recursos | Procesos | Productos y servicios | Resultados |</span>
+<span id="cb1-157"><a href="#cb1-157" aria-hidden="true" tabindex="-1"></a>|----|----|----|----|</span>
+<span id="cb1-158"><a href="#cb1-158" aria-hidden="true" tabindex="-1"></a>| Puestos de lectura por usuario | % de ocupación de los puestos | Préstamos por usuario | Satisfacción con la sala |</span>
+<span id="cb1-159"><a href="#cb1-159" aria-hidden="true" tabindex="-1"></a>| | Carta de servicios actualizada (sí/no) | Asistentes por sesión de formación | |</span>
+<span id="cb1-160"><a href="#cb1-160" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-161"><a href="#cb1-161" aria-hidden="true" tabindex="-1"></a>Leído de izquierda a derecha cuenta una historia: **con qué contamos, cómo trabajamos, qué hacemos y qué conseguimos**. Si los resultados van mal, se puede buscar la causa hacia la izquierda.</span>
+<span id="cb1-162"><a href="#cb1-162" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-163"><a href="#cb1-163" aria-hidden="true" tabindex="-1"></a>No es la única opción: también se puede ordenar **por servicio** (Préstamo, Espacios, Formación...). Lo importante es que el orden **responda a una lógica y se explique** en la propia página.</span>
+<span id="cb1-164"><a href="#cb1-164" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-165"><a href="#cb1-165" aria-hidden="true" tabindex="-1"></a><span class="fu">## Pedírselo bien a la IA</span></span>
+<span id="cb1-166"><a href="#cb1-166" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-167"><a href="#cb1-167" aria-hidden="true" tabindex="-1"></a>La IA hace dashboards vistosos en segundos, pero **no aplica estas pautas si no se las pedís**, y aun pidiéndoselas a veces se le olvidan. Incluid los requisitos de diseño en el prompt, no solo los datos:</span>
+<span id="cb1-168"><a href="#cb1-168" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-169"><a href="#cb1-169" aria-hidden="true" tabindex="-1"></a><span class="at">&gt; Construye un dashboard que lea </span><span class="in">`indicadores.xlsx`</span><span class="at"> (columnas: ...). Organiza los indicadores en columnas según la variable </span><span class="in">`nivel`</span><span class="at">: recurso, proceso, producto, resultado. Cada indicador debe mostrar su meta y su fuente. Usa gris por defecto y color solo para indicar si se cumple la meta, siempre acompañado de un icono. Sin 3D ni velocímetros. Las barras empiezan en 0. Añade una nota al pie con el periodo, el ámbito (Colegio Máximo) y un enlace a las fichas de los indicadores. No escribas datos en el código.</span></span>
+<span id="cb1-170"><a href="#cb1-170" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-171"><a href="#cb1-171" aria-hidden="true" tabindex="-1"></a>Después, **revisad el resultado** con la lista de abajo y pedid los cambios **de uno en uno**: «la tarjeta de satisfacción no indica la escala», «el gráfico de ocupación no empieza en 0». Funciona mucho mejor que un «mejóralo».</span>
+<span id="cb1-172"><a href="#cb1-172" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-173"><a href="#cb1-173" aria-hidden="true" tabindex="-1"></a><span class="fu">## Lista de comprobación para vuestro dashboard</span></span>
+<span id="cb1-174"><a href="#cb1-174" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-175"><a href="#cb1-175" aria-hidden="true" tabindex="-1"></a>::: consejo</span>
+<span id="cb1-176"><a href="#cb1-176" aria-hidden="true" tabindex="-1"></a>**Inteligible**</span>
+<span id="cb1-177"><a href="#cb1-177" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-178"><a href="#cb1-178" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> ¿Entre 5 y 7 indicadores, en una pantalla?</span>
+<span id="cb1-179"><a href="#cb1-179" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> ¿Lo importante arriba y lo relacionado junto?</span>
+<span id="cb1-180"><a href="#cb1-180" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> ¿Títulos que dicen qué se pregunta?</span>
+<span id="cb1-181"><a href="#cb1-181" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> ¿Números redondeados y sin decoración?</span>
+<span id="cb1-182"><a href="#cb1-182" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-183"><a href="#cb1-183" aria-hidden="true" tabindex="-1"></a>**Transparente**</span>
+<span id="cb1-184"><a href="#cb1-184" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-185"><a href="#cb1-185" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> ¿Cada indicador con su fuente?</span>
+<span id="cb1-186"><a href="#cb1-186" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> ¿Periodo, ámbito y fecha de actualización visibles?</span>
+<span id="cb1-187"><a href="#cb1-187" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> ¿Enlaces a las fichas y a los datos?</span>
+<span id="cb1-188"><a href="#cb1-188" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-189"><a href="#cb1-189" aria-hidden="true" tabindex="-1"></a>**Interpretable**</span>
+<span id="cb1-190"><a href="#cb1-190" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-191"><a href="#cb1-191" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> ¿Cada indicador con su referencia y su sentido claro?</span>
+<span id="cb1-192"><a href="#cb1-192" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> ¿El color significa siempre lo mismo y va con icono o texto?</span>
+<span id="cb1-193"><a href="#cb1-193" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> ¿Ejes de las barras desde 0?</span>
+<span id="cb1-194"><a href="#cb1-194" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> ¿Rupturas, huecos y limitaciones avisados?</span>
+<span id="cb1-195"><a href="#cb1-195" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> ¿Los números coinciden con los del Excel?</span>
+<span id="cb1-196"><a href="#cb1-196" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-197"><a href="#cb1-197" aria-hidden="true" tabindex="-1"></a>**Usable y accesible**</span>
+<span id="cb1-198"><a href="#cb1-198" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-199"><a href="#cb1-199" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> ¿Se lee bien en el móvil?</span>
+<span id="cb1-200"><a href="#cb1-200" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="va">[ ]</span> ¿Contraste suficiente y texto alternativo en las imágenes?</span>
+<span id="cb1-201"><a href="#cb1-201" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb1-202"><a href="#cb1-202" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-203"><a href="#cb1-203" aria-hidden="true" tabindex="-1"></a>::: bonus</span>
+<span id="cb1-204"><a href="#cb1-204" aria-hidden="true" tabindex="-1"></a>🤔 **La prueba del desconocido.** Enseñad vuestro dashboard 10 segundos a alguien que no lo conozca y preguntadle: ¿va bien o mal la biblioteca?, ¿en qué?, ¿de dónde salen los datos? Si no sabe contestar, todavía no está terminado.</span>
+<span id="cb1-205"><a href="#cb1-205" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb1-206"><a href="#cb1-206" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-207"><a href="#cb1-207" aria-hidden="true" tabindex="-1"></a><span class="fu">## Lo que viene</span></span>
+<span id="cb1-208"><a href="#cb1-208" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-209"><a href="#cb1-209" aria-hidden="true" tabindex="-1"></a>En la próxima sesión daremos un paso atrás y miraremos **la web en su conjunto**: estructura, navegación y coherencia, para que el dashboard encaje en ella de cara a la presentación.</span>
+</code><button title="Copiar al portapapeles" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></pre></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
+<footer class="footer"><div class="nav-footer"><div class="nav-footer-center"><div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/elrobin/aesde/edit/main/tema7/sesion2.qmd" class="toc-action"><i class="bi bi-github"></i>Editar esta página</a></li><li><a href="https://github.com/elrobin/aesde/issues/new" class="toc-action"><i class="bi empty"></i>Informar de un problema</a></li></ul></div></div></div></footer><script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","selector":".lightbox","loop":false,"openEffect":"zoom"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
 
 
 
 
-<footer class="footer"><div class="nav-footer"><div class="nav-footer-center"><div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/elrobin/aesde/edit/main/tema7/sesion2.qmd" class="toc-action"><i class="bi bi-github"></i>Editar esta página</a></li><li><a href="https://github.com/elrobin/aesde/issues/new" class="toc-action"><i class="bi empty"></i>Informar sobre problema</a></li></ul></div></div></div></footer></body></html>
+</body></html>

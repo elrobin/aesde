@@ -1,5 +1,6 @@
 ---
-title: "Primer dashboard con Quarto"
+title: "Diseñar dashboards que se entiendan"
+lightbox: true
 ---
 
 ::: callout-note
@@ -7,211 +8,200 @@ title: "Primer dashboard con Quarto"
 
 Al terminar esta sesión deberíais ser capaces de:
 
-- Explicar qué es un **dashboard** y en qué se diferencia de un informe.
-- Crear un **dashboard con Quarto** que lee los datos directamente de vuestro Excel.
-- Mostrar un indicador como **tarjeta de valor** y como **gráfico**, siempre con su **meta**.
-- Usar una IA para escribir el código **sin perder el control**: comprobar lo que hace y corregirlo.
+- Explicar qué hace que un dashboard sea **inteligible**, **transparente** e **interpretable**.
+- Reconocer **buenas y malas prácticas** en dashboards reales.
+- Aplicar unas pautas básicas de **usabilidad** y **accesibilidad**.
+- **Revisar críticamente** vuestro dashboard (y lo que os genere la IA) antes de darlo por bueno.
 :::
 
 ## De dónde venimos
 
-En la sesión anterior decidisteis **cómo mostrar** cada indicador y cada una dibujó en papel los 3 que va a usar hoy. Tened a mano vuestra tabla y vuestro boceto: hoy los convertimos en código.
+En la sesión anterior visteis cómo elegir **un gráfico** según lo que se quiere mostrar, y que un gráfico puede engañar aunque los datos sean correctos. Un dashboard es **un conjunto de gráficos y números** que alguien tiene que leer **solo, sin que nadie se lo explique**. Por eso no basta con que cada gráfico esté bien: el conjunto también tiene que funcionar.
+
+Si queréis ver cómo se construye un dashboard con Quarto y R paso a paso, tenéis el [taller de dashboards con Quarto](../TallerB/taller-dashboard-quarto.qmd).
+
+## ¿Para quién es el dashboard?
+
+Antes de diseñar nada, hay que saber **quién lo va a mirar y para qué**. No es lo mismo un dashboard para la dirección que uno público en la web.
+
+| Usuario | Qué necesita | Cada cuánto lo mira | Qué le sobra |
+|----|----|----|----|
+| **Dirección** | Si se cumplen los objetivos; dónde hay problemas | Mensual, trimestral | El detalle día a día |
+| **Personal de la biblioteca** | Cómo va su servicio; qué hay que ajustar | Semanal, mensual | Los indicadores de otros servicios |
+| **Público** (usuarios, ciudadanía) | Qué ofrece la biblioteca y cómo rinde cuentas | De vez en cuando | La jerga interna |
+
+Un mismo sistema de indicadores puede dar lugar a **dashboards distintos** según el usuario. El vuestro es un **dashboard público** dentro de la web: lo leerá alguien que no conoce la biblioteca por dentro.
+
+## Tres preguntas para cualquier dashboard
+
+| Un buen dashboard es... | Pregunta | Si falla... |
+|----|----|----|
+| **Inteligible** | ¿Se entiende de un vistazo? | Nadie lo mira |
+| **Transparente** | ¿Se sabe de dónde sale cada número? | Nadie se fía |
+| **Interpretable** | ¿Se sabe si cada número es bueno o malo, y con qué límites? | Se toman decisiones equivocadas |
+
+### Inteligible: que se entienda de un vistazo
+
+Comparad estas dos versiones del **mismo** dashboard, con **los mismos datos**:
+
+::: {layout-ncol="2"}
+![](../images/t7s2-saturado.png){fig-alt="Dashboard saturado: tarjetas de colores con números de muchos decimales, una tarta de seis colores, barras de colores con leyenda y eje que no empieza en cero."}
+
+![](../images/t7s2-limpio.png){fig-alt="El mismo dashboard limpio: dos tarjetas grises con su meta e icono, un gráfico de líneas con la meta y unas barras desde cero, con títulos en forma de pregunta y fuente."}
+:::
+
+| En la versión saturada... | En la versión limpia... |
+|----|----|
+| Cada gráfico tiene un color distinto, sin motivo | Gris por defecto; el color solo marca la meta |
+| Títulos abreviados («Satisf.», «Prést.») | Títulos que dicen qué se pregunta |
+| Números con 6 decimales | Números redondeados: 7,2 y 4,45 |
+| Leyendas que repiten lo que ya dice el eje | Sin leyendas innecesarias |
+| Una tarta de 6 porciones | Barras ordenadas (o nada, si no aporta) |
+| No se sabe qué es bueno ni malo | Meta e icono en cada indicador |
+
+Pautas:
+
+- **Pocos indicadores**: 5-7. Si no cabe en una pantalla, sobra algo.
+- **Lo importante, primero.** Se lee de arriba abajo y de izquierda a derecha: arriba, las tarjetas con lo esencial; debajo, el detalle.
+- **Lo que va junto, junto.** Indicadores del mismo servicio o nivel, en la misma fila o columna.
+- **Títulos que dicen qué se pregunta**: «¿Llegamos a la meta de préstamos?» mejor que «Gráfico 1».
+- **Sin decoración**: nada de 3D, sombras ni velocímetros (recordad los patos de la S1).
+
+### Transparente: que se sepa de dónde sale cada número
+
+| Qué tiene que verse | Ejemplo |
+|----|----|
+| **Fuente** de cada indicador | «Fuente: Estadísticas BUG» al pie del gráfico |
+| **Periodo** y **fecha de actualización** | «Datos 2021-2025. Actualizado: diciembre 2026» |
+| **Ámbito** | «Colegio Máximo» o «BUG», siempre explícito |
+| **Enlace a las fichas** | La fórmula, las definiciones y las limitaciones (vuestro T6) |
+| **Enlace a los datos** | El Excel, para quien quiera comprobarlo |
+| **Avisos** | Rupturas de serie, años sin datos |
+
+Un ejemplo real: la biblioteca de la Universidad de Solent avisa en su página de indicadores de que no los recogió en 2020 por la pandemia ([Solent, *Facts and figures*](https://libguides.solent.ac.uk/customer-services/facts-and-figures)). Es exactamente un aviso de ruptura de serie, a la vista de quien lo consulta.
+
+### Interpretable: que se sepa si es bueno o malo
+
+**Un número sin referencia no dice nada.** Comparad:
+
+![](../images/t7s2-numero-meta.png){fig-alt="Tres tarjetas con el valor 7,2: la primera sin más información; la segunda con la meta 7; la tercera con la meta, la variación frente a 2023 y un icono de cumplimiento."}
+
+**El color no puede ir solo.** Alrededor de uno de cada 12 hombres y una de cada 200 mujeres tiene algún tipo de daltonismo, sobre todo para distinguir rojos y verdes ([Colour Blind Awareness](https://www.colourblindawareness.org/colour-blindness/)). Y un dashboard también se imprime en blanco y negro o se ve en una pantalla mala:
+
+![](../images/t7s2-color-icono.png){fig-alt="Arriba, dos tarjetas que solo se distinguen por el color verde y naranja. En medio, las mismas en escala de grises: no se distingue cuál cumple la meta. Abajo, en grises pero con icono y texto: se entiende perfectamente."}
+
+**El eje también interpreta.** Lo visteis en la S1, pero en un dashboard pasa constantemente:
+
+![](../images/t7s2-eje.png){fig-alt="Dos gráficos de barras de ocupación con los mismos datos. A la izquierda el eje empieza en 45 y las diferencias parecen enormes; a la derecha empieza en 0 y muestra la meta del 60%."}
+
+Pautas:
+
+- **Cada indicador con su referencia**: meta, año anterior o benchmark.
+- **El sentido claro**: si «más alto es mejor» no es evidente (tiempos de espera, quejas), decidlo.
+- **Color con significado y siempre el mismo**: si el verde es «cumple» en una tarjeta, lo es en todas.
+- **Color + icono o texto**: ✔ cumple / ⚠ no cumple.
+- **Rendimiento y satisfacción juntos**, para que uno equilibre al otro (Goodhart, T6S2).
+
+## Usabilidad y accesibilidad básicas
+
+Un dashboard en una web es una **página web**, y le aplican las mismas reglas de accesibilidad. Las pautas internacionales de referencia son las [WCAG](https://www.w3.org/WAI/standards-guidelines/wcag/es) del W3C. Dos de ellas os afectan directamente:
+
+| Pauta WCAG | Qué dice | En vuestro dashboard |
+|----|----|----|
+| [1.4.1 Uso del color](https://www.w3.org/WAI/WCAG21/Understanding/use-of-color.html) | El color no puede ser el único medio para transmitir información | Icono o texto además del color |
+| [1.4.3 Contraste mínimo](https://www.w3.org/WAI/WCAG21/Understanding/contrast-minimum.html) | Contraste de al menos 4,5:1 para texto normal y 3:1 para texto grande | Ojo con texto blanco sobre amarillo o naranja claro |
+
+Y otras comprobaciones sencillas:
+
+- **Abridlo en el móvil.** ¿Se lee? ¿Las tarjetas se apilan bien?
+- **Tamaño de letra**: si hay que hacer zoom para leer un eje, es pequeño.
+- **Texto alternativo** en las imágenes (lo que lee un lector de pantalla).
+- **Sin scroll infinito**: lo esencial, en la primera pantalla.
+
+## Galería: dashboards reales
+
+<!-- NICOLÁS: comprobar antes de clase que todos los enlaces siguen vivos (los he revisado el 14/12/2026). Si quieres, añade tus propios ejemplos o capturas de prensa. -->
+
+Abridlos y pasadles las tres preguntas. Ninguno es perfecto: buscad qué hacen bien y qué no.
+
+| Ejemplo | Qué es | En qué fijarse |
+|----|----|----|
+| [Wright State University Libraries](https://guides.libraries.wright.edu/library-statistics) | Dashboards públicos de uso de la biblioteca: [resumen](https://wright.libinsight.com/overview), [por mes](https://wright.libinsight.com/month), [por año](https://wright.libinsight.com/year) y [colección](https://wright.libinsight.com/collections) | ¿Para quién están pensados? ¿Hay metas o solo cifras? |
+| [Watson Library (Metropolitan Museum)](https://www.metmuseum.org/art/libraries-and-research-centers/thomas-j-watson-library/dashboard) | Dashboard en Power BI: el año en curso en la primera página y la evolución de años anteriores en las siguientes | ¿Qué va en la primera pantalla y qué se deja para después? |
+| [Dashboards de bibliotecas públicas de Wisconsin](https://dpi.wi.gov/libraries/public-library-dashboards-data-use-toolkit) | Datos del informe anual de las bibliotecas públicas, con comparación entre bibliotecas similares | Benchmarking (T4) dentro del dashboard |
+| [Solent University Library](https://libguides.solent.ac.uk/customer-services/facts-and-figures) | Indicadores agrupados por prioridades estratégicas, publicados como documentos | ¿Es un dashboard? ¿Qué se pierde al publicarlos así? |
+| [WTF Visualizations](https://viz.wtf/) | Colección de visualizaciones que no tienen sentido | Buscad un ejemplo de cada problema de la S1 |
+
+<!-- NICOLÁS: el enlace directo al WPLC Data Dashboard (https://wplc.info/for-libraries/data-dashboard/) no me cargaba; he puesto la página del Departamento de Educación de Wisconsin que enlaza a él. Prueba el directo en clase. -->
+
+<!-- NICOLÁS: la página de Watson Library, según el buscador, dice que los datos salen de un Excel compartido que se actualiza cada mes (igual que el vuestro). No he podido confirmarlo leyendo la página: compruébalo antes de usarlo como ejemplo. -->
+
+Para leer cualquier gráfico con sentido crítico, Tableau propone una lista de comprobación en cuatro pasos (fuente, tipo de gráfico, ejes y mensaje): [How to spot misleading charts](https://www.tableau.com/blog/how-spot-misleading-check-chart-design).
+
+## Aplicado a vuestro caso
+
+¿En qué orden ponemos los indicadores de la Biblioteca del Colegio Máximo? En el Tema 1 describimos la biblioteca como un **sistema**: tiene **recursos**, los transforma mediante **procesos** en **productos y servicios**, y eso produce **resultados** en los usuarios.
+
+```{mermaid}
+flowchart LR
+    A["Recursos<br/>presupuesto, personal,<br/>colección, puestos"] --> B["Procesos<br/>tiempos, plazos,<br/>errores"]
+    B --> C["Productos y servicios<br/>préstamos, consultas,<br/>formación"]
+    C --> D["Resultados<br/>satisfacción,<br/>uso, aplicación"]
+```
+
+Vuestro Excel ya tiene esa información en la columna **`nivel`**. Un posible boceto:
+
+| Recursos | Procesos | Productos y servicios | Resultados |
+|----|----|----|----|
+| Puestos de lectura por usuario | % de ocupación de los puestos | Préstamos por usuario | Satisfacción con la sala |
+| | Carta de servicios actualizada (sí/no) | Asistentes por sesión de formación | |
+
+Leído de izquierda a derecha cuenta una historia: **con qué contamos, cómo trabajamos, qué hacemos y qué conseguimos**. Si los resultados van mal, se puede buscar la causa hacia la izquierda.
+
+No es la única opción: también se puede ordenar **por servicio** (Préstamo, Espacios, Formación...). Lo importante es que el orden **responda a una lógica y se explique** en la propia página.
+
+## Pedírselo bien a la IA
+
+La IA hace dashboards vistosos en segundos, pero **no aplica estas pautas si no se las pedís**, y aun pidiéndoselas a veces se le olvidan. Incluid los requisitos de diseño en el prompt, no solo los datos:
+
+> Construye un dashboard que lea `indicadores.xlsx` (columnas: ...). Organiza los indicadores en columnas según la variable `nivel`: recurso, proceso, producto, resultado. Cada indicador debe mostrar su meta y su fuente. Usa gris por defecto y color solo para indicar si se cumple la meta, siempre acompañado de un icono. Sin 3D ni velocímetros. Las barras empiezan en 0. Añade una nota al pie con el periodo, el ámbito (Colegio Máximo) y un enlace a las fichas de los indicadores. No escribas datos en el código.
+
+Después, **revisad el resultado** con la lista de abajo y pedid los cambios **de uno en uno**: «la tarjeta de satisfacción no indica la escala», «el gráfico de ocupación no empieza en 0». Funciona mucho mejor que un «mejóralo».
+
+## Lista de comprobación para vuestro dashboard
 
 ::: consejo
-**Antes de empezar**, comprobad que en RStudio tenéis instalados los paquetes `readxl`, `dplyr` y `ggplot2`:
+**Inteligible**
 
-```r
-install.packages(c("readxl", "dplyr", "ggplot2"))
-```
+- [ ] ¿Entre 5 y 7 indicadores, en una pantalla?
+- [ ] ¿Lo importante arriba y lo relacionado junto?
+- [ ] ¿Títulos que dicen qué se pregunta?
+- [ ] ¿Números redondeados y sin decoración?
+
+**Transparente**
+
+- [ ] ¿Cada indicador con su fuente?
+- [ ] ¿Periodo, ámbito y fecha de actualización visibles?
+- [ ] ¿Enlaces a las fichas y a los datos?
+
+**Interpretable**
+
+- [ ] ¿Cada indicador con su referencia y su sentido claro?
+- [ ] ¿El color significa siempre lo mismo y va con icono o texto?
+- [ ] ¿Ejes de las barras desde 0?
+- [ ] ¿Rupturas, huecos y limitaciones avisados?
+- [ ] ¿Los números coinciden con los del Excel?
+
+**Usable y accesible**
+
+- [ ] ¿Se lee bien en el móvil?
+- [ ] ¿Contraste suficiente y texto alternativo en las imágenes?
 :::
-
-## ¿Qué es un dashboard?
-
-Un dashboard es **una sola pantalla** que permite a alguien ver **de un vistazo** si se están cumpliendo sus objetivos.
-
-| | Informe | Dashboard |
-|----|----|----|
-| **Se lee** | De principio a fin | De un vistazo |
-| **Responde a** | Muchas preguntas, con explicaciones | Pocas preguntas, siempre las mismas |
-| **Se actualiza** | Cuando se escribe uno nuevo | Cada vez que cambian los datos |
-
-Esa última fila es la clave: el dashboard **lee los datos del Excel**. Si mañana añadís un año al Excel, el dashboard se actualiza solo. Por eso los números **nunca se escriben a mano** en el código.
-
-## Anatomía de un Quarto dashboard
-
-Un dashboard de Quarto es un `.qmd` como las demás páginas de vuestra web, con dos diferencias: en la cabecera pone `format: dashboard`, y los encabezados `##` no son apartados, sino **filas** de la pantalla.
-
-````markdown
----
-title: "Dashboard de María"
-format: dashboard
----
-
-```{r}
-#| include: false
-# 1. Preparación: paquetes y datos (no se muestra)
-```
-
-## Row {height=25%}
-
-```{r}
-# 2. Una tarjeta de valor
-```
-
-```{r}
-# 3. Otra tarjeta de valor
-```
-
-## Row
-
-```{r}
-# 4. Un gráfico
-```
-````
-
-| Pieza | Qué hace |
-|----|----|
-| `format: dashboard` | Convierte la página en un dashboard |
-| `## Row` | Crea una fila. Lo que va dentro se reparte en columnas |
-| `{height=25%}` | Cuánto alto ocupa la fila |
-| Cada bloque de código | Una **tarjeta** de la pantalla |
-| `#| include: false` | El bloque se ejecuta, pero no se muestra |
-
-## Paso 1. Leer el Excel
-
-En el primer bloque cargamos los paquetes y leemos el Excel. El fichero tiene que estar **en la misma carpeta** que el `.qmd`; si está en otra, ajustad la ruta.
-
-```r
-#| include: false
-library(readxl)   # leer Excel
-library(dplyr)    # filtrar datos
-library(ggplot2)  # hacer gráficos
-
-datos <- read_excel("indicadores.xlsx")
-```
-
-Para quedarnos con un indicador, **filtramos** por su `id`:
-
-```r
-i01 <- datos |> filter(id == "I01")
-```
-
-Aquí es donde se nota el **formato largo** del T6S3: todos los indicadores tienen la misma estructura, así que lo que funciona con uno funciona con todos. Solo cambia el `id`.
 
 ::: bonus
-🤔 **Si algo falla**, mirad primero los datos: `View(datos)` en la consola. ¿La columna `valor` es numérica? Si en el Excel hay celdas como «4,1 (aprox.)», R la leerá como texto. Recordad: **una celda, un dato**.
-:::
-
-## Paso 2. Un gráfico con su meta
-
-Un gráfico de líneas con la **meta como línea discontinua**:
-
-```r
-#| title: "Préstamos por usuario: ¿llegamos a la meta?"
-i01 <- datos |> filter(id == "I01")
-
-ggplot(i01, aes(x = periodo, y = valor, group = 1)) +
-  geom_line(linewidth = 1) +
-  geom_point(size = 2) +
-  geom_line(aes(y = meta), linetype = "dashed", colour = "grey50") +
-  labs(x = NULL, y = "Préstamos por usuario",
-       caption = "Línea discontinua: meta. Fuente: Estadísticas BUG") +
-  theme_minimal(base_size = 14)
-```
-
-- `#| title:` es el título de la tarjeta. Mejor si es una **pregunta**.
-- La meta sale **del Excel** (columna `meta`), no la escribimos a mano.
-- `caption` es el sitio para la **fuente** y los **avisos**.
-
-Si el gráfico es de **barras**, recordad la S1: el eje empieza en 0. Se añade con `scale_y_continuous(limits = c(0, 100))` (o el máximo que corresponda).
-
-## Paso 3. Una tarjeta de valor
-
-Para un indicador que se mira **frente a su meta**, basta con un número grande. En el bloque de preparación calculamos el último valor:
-
-```r
-i02 <- datos |> filter(id == "I02") |> filter(periodo == max(periodo))
-```
-
-Y la tarjeta:
-
-```r
-#| content: valuebox
-#| title: !expr 'paste0("Satisfacción con la sala ", i02$periodo, " · meta: ", i02$meta)'
-list(
-  icon  = "emoji-smile",
-  color = if (i02$valor >= i02$meta) "success" else "warning",
-  value = i02$valor
-)
-```
-
-- `content: valuebox` convierte el bloque en tarjeta de valor.
-- El título se construye **con los datos**: periodo y meta salen del Excel.
-- El **color tiene significado**: verde si se cumple la meta, amarillo si no. Ojo con el **sentido** del indicador (T6S1): si «cuanto más bajo, mejor», hay que darle la vuelta a la comparación (`<=`).
-- Los iconos son de [Bootstrap Icons](https://icons.getbootstrap.com/): `book`, `people`, `clock`...
-
-<!-- NICOLÁS: captura del dashboard de ejemplo -->
-
-## Trabajar con Gemini
-
-La IA escribe código muy rápido, pero **no conoce vuestros datos** y se equivoca con seguridad. Vuestro trabajo es decirle bien qué queréis y **comprobar** lo que devuelve.
-
-**Cómo pedirlo.** Un buen prompt dice qué herramienta, qué datos y qué resultado:
-
-> Tengo un Excel `indicadores.xlsx` en formato largo con estas columnas: `id`, `indicador`, `servicio`, `periodo`, `valor`, `unidad`, `meta`, `fuente`. Quiero un **Quarto dashboard** (`format: dashboard`) en **R** que lea el Excel con `readxl` y muestre: una tarjeta de valor con el último valor del indicador I02 y su meta, y un gráfico de líneas del I01 con la meta como línea discontinua. **No escribas los datos en el código**: léelos del Excel.
-
-**Errores típicos de la IA:**
-
-| Error | Cómo detectarlo |
-|----|----|
-| Usa **flexdashboard**, **shinydashboard** o **Shiny** | En la cabecera no pone `format: dashboard` |
-| Se **inventa columnas** que no tenéis | Error tipo `object 'xxx' not found` |
-| Escribe los **datos a mano** en el código | Veis números vuestros dentro del código |
-| Usa paquetes que no tenéis instalados | Error `there is no package called...` |
-| El eje de las barras **no empieza en 0** | Miradlo: la S1 sigue valiendo |
-
-**La regla de oro:** cada número que sale en el dashboard tiene que coincidir con el del Excel. Comprobadlo.
-
-## Publicar
-
-1. Añadid vuestro dashboard al menú de la web en `_quarto.yml`, como el resto de páginas.
-2. **Render** en RStudio y comprobad que se ve bien.
-3. **Commit** y **push**, y comprobad que aparece en la web publicada.
-
-## Tarea: vuestro primer dashboard
-
-::: ejercicio
-Cada una construye **su propio dashboard** con los **3 indicadores** que dibujó en la S1. Mañana los juntaremos en uno común; hoy, cada una el suyo.
-
-**Paso 1. El dashboard**
-
-Cread un fichero `dashboard-nombre.qmd` (con vuestro nombre) que:
-
-- Lea los datos de **vuestro Excel** del T6S3, sin datos escritos a mano.
-- Muestre **3 indicadores**, cada uno con el gráfico o la tarjeta que elegisteis en la S1.
-- Muestre la **referencia** de cada indicador (meta o año anterior).
-- Indique la **fuente** de los datos.
-
-Podéis (y debéis) usar Gemini.
-
-**Paso 2. La IA, documentada**
-
-En la wiki, bajo el encabezado **T7S2** y con vuestro nombre:
-
-1. Los **prompts** que habéis usado, tal cual.
-2. **Al menos un error de la IA** que hayáis detectado, y cómo lo habéis corregido.
-
-**Antes de dar la tarea por terminada**, comprobad:
-
-- [ ] ¿El dashboard se abre en la web publicada?
-- [ ] ¿Los datos se leen del Excel y no están escritos en el código?
-- [ ] ¿Hay 3 indicadores, cada uno con su referencia visible?
-- [ ] ¿Los números coinciden con los del Excel?
-- [ ] ¿Están los prompts copiados tal cual y el error de la IA explicado?
-
-**Entrega.** Dashboard en el repositorio del grupo y documentación en la wiki. Commit antes de que acabe la clase.
+🤔 **La prueba del desconocido.** Enseñad vuestro dashboard 10 segundos a alguien que no lo conozca y preguntadle: ¿va bien o mal la biblioteca?, ¿en qué?, ¿de dónde salen los datos? Si no sabe contestar, todavía no está terminado.
 :::
 
 ## Lo que viene
 
-En la última sesión pondréis en común vuestros dashboards, aprenderemos unas **pautas básicas de diseño** y construiréis **el dashboard del grupo** para la Biblioteca del Colegio Máximo.
+En la próxima sesión daremos un paso atrás y miraremos **la web en su conjunto**: estructura, navegación y coherencia, para que el dashboard encaje en ella de cara a la presentación.

@@ -1,0 +1,175 @@
+---
+title: "Taller de dashboards con Quarto"
+---
+
+# Objetivos
+
+1.  Crear un **dashboard con Quarto** que lee los datos directamente de un Excel.
+2.  Mostrar un indicador como **tarjeta de valor** y como **gráfico**, siempre con su **meta**.
+3.  Usar una IA para escribir el código **sin perder el control**: comprobar lo que hace y corregirlo.
+4.  Tener un lugar de consulta para cuando construyáis vuestros propios dashboards.
+
+Este taller es de **consulta**: no hay entrega. Las pautas de diseño (qué mostrar y cómo) están en la [sesión 2 del Tema 7](../tema7/sesion2.qmd).
+
+::: consejo
+**Ejemplo completo.** Todo el código de este taller está en un dashboard que funciona: [ver el dashboard](../tema7/dashboard-ejemplo.qmd). Para probarlo en vuestro ordenador necesitáis el fichero [`dashboard-ejemplo.qmd`](https://github.com/elrobin/aesde/blob/main/tema7/dashboard-ejemplo.qmd) y el Excel de ejemplo [`indicadores.xlsx`](https://github.com/elrobin/aesde/raw/main/tema7/indicadores.xlsx) (datos **ficticios**) en la misma carpeta.
+:::
+
+**Antes de empezar**, comprobad que en RStudio tenéis instalados los paquetes `readxl`, `dplyr` y `ggplot2`:
+
+```r
+install.packages(c("readxl", "dplyr", "ggplot2"))
+```
+
+## ¿Qué es un dashboard?
+
+Un dashboard es **una sola pantalla** que permite a alguien ver **de un vistazo** si se están cumpliendo sus objetivos.
+
+| | Informe | Dashboard |
+|----|----|----|
+| **Se lee** | De principio a fin | De un vistazo |
+| **Responde a** | Muchas preguntas, con explicaciones | Pocas preguntas, siempre las mismas |
+| **Se actualiza** | Cuando se escribe uno nuevo | Cada vez que cambian los datos |
+
+Esa última fila es la clave: el dashboard **lee los datos del Excel**. Si mañana añadís un año al Excel, el dashboard se actualiza solo. Por eso los números **nunca se escriben a mano** en el código.
+
+## Anatomía de un Quarto dashboard
+
+Un dashboard de Quarto es un `.qmd` como las demás páginas de vuestra web, con dos diferencias: en la cabecera pone `format: dashboard`, y los encabezados `##` no son apartados, sino **filas** de la pantalla.
+
+````markdown
+---
+title: "Dashboard de María"
+format: dashboard
+---
+
+```{r}
+#| include: false
+# 1. Preparación: paquetes y datos (no se muestra)
+```
+
+## Row {height=25%}
+
+```{r}
+# 2. Una tarjeta de valor
+```
+
+```{r}
+# 3. Otra tarjeta de valor
+```
+
+## Row
+
+```{r}
+# 4. Un gráfico
+```
+````
+
+| Pieza | Qué hace |
+|----|----|
+| `format: dashboard` | Convierte la página en un dashboard |
+| `## Row` | Crea una fila. Lo que va dentro se reparte en columnas |
+| `{height=25%}` | Cuánto alto ocupa la fila |
+| Cada bloque de código | Una **tarjeta** de la pantalla |
+| `#| include: false` | El bloque se ejecuta, pero no se muestra |
+
+## Paso 1. Leer el Excel
+
+En el primer bloque cargamos los paquetes y leemos el Excel. El fichero tiene que estar **en la misma carpeta** que el `.qmd`; si está en otra, ajustad la ruta.
+
+```r
+#| include: false
+library(readxl)   # leer Excel
+library(dplyr)    # filtrar datos
+library(ggplot2)  # hacer gráficos
+
+datos <- read_excel("indicadores.xlsx")
+```
+
+Para quedarnos con un indicador, **filtramos** por su `id`:
+
+```r
+i01 <- datos |> filter(id == "I01")
+```
+
+Aquí es donde se nota el **formato largo**: todos los indicadores tienen la misma estructura, así que lo que funciona con uno funciona con todos. Solo cambia el `id`.
+
+::: bonus
+🤔 **Si algo falla**, mirad primero los datos: `View(datos)` en la consola. ¿La columna `valor` es numérica? Si en el Excel hay celdas como «4,1 (aprox.)», R la leerá como texto. Recordad: **una celda, un dato**.
+:::
+
+## Paso 2. Un gráfico con su meta
+
+Un gráfico de líneas con la **meta como línea discontinua**:
+
+```r
+#| title: "Préstamos por usuario: ¿llegamos a la meta?"
+i01 <- datos |> filter(id == "I01")
+
+ggplot(i01, aes(x = periodo, y = valor, group = 1)) +
+  geom_line(linewidth = 1) +
+  geom_point(size = 2) +
+  geom_line(aes(y = meta), linetype = "dashed", colour = "grey50") +
+  labs(x = NULL, y = "Préstamos por usuario",
+       caption = "Línea discontinua: meta. Fuente: Estadísticas BUG") +
+  theme_minimal(base_size = 14)
+```
+
+- `#| title:` es el título de la tarjeta. Mejor si es una **pregunta**.
+- La meta sale **del Excel** (columna `meta`), no la escribimos a mano.
+- `caption` es el sitio para la **fuente** y los **avisos**.
+
+Si el gráfico es de **barras**, recordad la S1: el eje empieza en 0. Se añade con `scale_y_continuous(limits = c(0, 100))` (o el máximo que corresponda).
+
+## Paso 3. Una tarjeta de valor
+
+Para un indicador que se mira **frente a su meta**, basta con un número grande. En el bloque de preparación calculamos el último valor:
+
+```r
+i02 <- datos |> filter(id == "I02") |> filter(periodo == max(periodo))
+```
+
+Y la tarjeta:
+
+```r
+#| content: valuebox
+#| title: !expr 'paste0("Satisfacción con la sala ", i02$periodo, " · meta: ", i02$meta)'
+cumple <- i02$valor >= i02$meta
+list(
+  icon  = if (cumple) "check-circle" else "exclamation-triangle",
+  color = if (cumple) "success" else "warning",
+  value = i02$valor
+)
+```
+
+- `content: valuebox` convierte el bloque en tarjeta de valor.
+- El título se construye **con los datos**: periodo y meta salen del Excel.
+- El **color y el icono tienen significado**: verde y ✔ si se cumple la meta, amarillo y ⚠ si no. El color nunca va solo. Ojo con el **sentido** del indicador (T6S1): si «cuanto más bajo, mejor», hay que darle la vuelta a la comparación (`<=`).
+- Los iconos son de [Bootstrap Icons](https://icons.getbootstrap.com/). Los colores dependen del tema de vuestra web.
+
+
+## Trabajar con Gemini
+
+La IA escribe código muy rápido, pero **no conoce vuestros datos** y se equivoca con seguridad. Vuestro trabajo es decirle bien qué queréis y **comprobar** lo que devuelve.
+
+**Cómo pedirlo.** Un buen prompt dice qué herramienta, qué datos y qué resultado:
+
+> Tengo un Excel `indicadores.xlsx` en formato largo con estas columnas: `id`, `indicador`, `servicio`, `periodo`, `valor`, `unidad`, `meta`, `fuente`. Quiero un **Quarto dashboard** (`format: dashboard`) en **R** que lea el Excel con `readxl` y muestre: una tarjeta de valor con el último valor del indicador I02 y su meta, y un gráfico de líneas del I01 con la meta como línea discontinua. **No escribas los datos en el código**: léelos del Excel.
+
+**Errores típicos de la IA:**
+
+| Error | Cómo detectarlo |
+|----|----|
+| Usa **flexdashboard**, **shinydashboard** o **Shiny** | En la cabecera no pone `format: dashboard` |
+| Se **inventa columnas** que no tenéis | Error tipo `object 'xxx' not found` |
+| Escribe los **datos a mano** en el código | Veis números vuestros dentro del código |
+| Usa paquetes que no tenéis instalados | Error `there is no package called...` |
+| El eje de las barras **no empieza en 0** | Miradlo: la S1 sigue valiendo |
+
+**La regla de oro:** cada número que sale en el dashboard tiene que coincidir con el del Excel. Comprobadlo.
+
+## Publicar
+
+1. Añadid vuestro dashboard al menú de la web en `_quarto.yml`, como el resto de páginas.
+2. **Render** en RStudio y comprobad que se ve bien.
+3. **Commit** y **push**, y comprobad que aparece en la web publicada.
