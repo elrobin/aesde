@@ -1,5 +1,5 @@
 ---
-title: "Revisar la web de un caso práctico"
+title: "Cierre final de la web"
 ---
 
 ::: callout-note

@@ -2,145 +2,145 @@
   {
     "objectID": "tema7/sesion3.html",
     "href": "tema7/sesion3.html",
-    "title": "Revisar la web de un caso práctico",
+    "title": "Cierre final de la web",
     "section": "",
     "text": "Objetivos de la sesión\n\n\n\nAl terminar esta sesión deberíais ser capaces de:\n\nPensar la web del caso práctico como un producto documental dirigido a lectores concretos.\nRevisar su estructura, su navegación y su contenido con criterios claros.\nIntegrar los indicadores y el dashboard en el conjunto de la web.\nAplicar una lista de comprobación para detectar vosotras mismas lo que hay que mejorar.",
     "crumbs": [
       "Más sobre mí",
       "T7 Del indicador al dashboard",
-      "Revisar la web de un caso práctico"
+      "Cierre final de la web"
     ]
   },
   {
     "objectID": "tema7/sesion3.html#una-web-también-se-evalúa",
     "href": "tema7/sesion3.html#una-web-también-se-evalúa",
-    "title": "Revisar la web de un caso práctico",
+    "title": "Cierre final de la web",
     "section": "Una web también se evalúa",
     "text": "Una web también se evalúa\nA lo largo de la asignatura habéis evaluado la calidad de un servicio de información: si responde a lo que necesitan sus usuarios, si es fiable, si se entiende. La web del caso práctico es otro producto de información, y se le puede (y se le debe) exigir lo mismo.\nEn esta sesión no hay contenido nuevo que aplicar: hay una mirada crítica que dirigir hacia vuestro propio trabajo.",
     "crumbs": [
       "Más sobre mí",
       "T7 Del indicador al dashboard",
-      "Revisar la web de un caso práctico"
+      "Cierre final de la web"
     ]
   },
   {
     "objectID": "tema7/sesion3.html#para-quién-es-la-web",
     "href": "tema7/sesion3.html#para-quién-es-la-web",
-    "title": "Revisar la web de un caso práctico",
+    "title": "Cierre final de la web",
     "section": "¿Para quién es la web?",
     "text": "¿Para quién es la web?\nLa web de un caso práctico tiene un público mixto. Cada parte se escribe pensando en un lector distinto:\n\n\n\n\n\n\n\n\n\nParte de la web\nLector principal\nQué necesita\nQué le sobra\n\n\n\n\nPresentación de la organización\nAlguien de fuera, que no la conoce\nSaber qué es, a quién sirve, cómo funciona\nSiglas sin explicar, jerga interna\n\n\nSistema de información y diagnóstico (calidad, evaluación, benchmarking)\nAlguien de fuera y la dirección\nEntender cómo funciona el sistema y cómo se ha evaluado\nTeoría general copiada de los apuntes\n\n\nIndicadores y dashboard\nLa dirección de la organización\nVer si se cumplen los objetivos y decidir\nExplicaciones largas; necesita ir al grano\n\n\n\nAl escribir o revisar cada página, preguntaos: ¿quién va a leer esto y qué tiene que poder hacer después?",
     "crumbs": [
       "Más sobre mí",
       "T7 Del indicador al dashboard",
-      "Revisar la web de un caso práctico"
+      "Cierre final de la web"
     ]
   },
   {
     "objectID": "tema7/sesion3.html#la-web-cuenta-una-historia",
     "href": "tema7/sesion3.html#la-web-cuenta-una-historia",
-    "title": "Revisar la web de un caso práctico",
+    "title": "Cierre final de la web",
     "section": "La web cuenta una historia",
     "text": "La web cuenta una historia\nUna web no es una carpeta de trabajos sueltos. Tiene que leerse de principio a fin como un razonamiento: conocemos la organización, describimos su sistema de información, lo evaluamos y, a partir de esa evaluación, proponemos cómo medirlo y seguirlo.\n\n\n\n\n\nflowchart LR\n    A[\"La organización&lt;br/&gt;quién es, contexto\"] --&gt; B[\"Su sistema de información&lt;br/&gt;servicios, procesos, flujos\"]\n    B --&gt; C[\"Calidad y evaluación&lt;br/&gt;instrumento, normas,&lt;br/&gt;benchmarking\"]\n    C --&gt; D[\"Indicadores&lt;br/&gt;qué medimos y por qué\"]\n    D --&gt; E[\"Dashboard&lt;br/&gt;seguimiento para decidir\"]\n    E --&gt; F[\"Conclusiones&lt;br/&gt;qué hemos aprendido,&lt;br/&gt;qué recomendamos\"]\n\n\n\n\n\n\nEl menú es el índice de esa historia. Si alguien lee solo los títulos del menú, debería entender de qué va la web.\n\nComprobad:\n\n¿Cada página tiene un sitio claro en la historia?\n¿El orden del menú sigue la lógica del razonamiento?\n¿Las secciones del menú agrupan páginas que van juntas?\n¿Hay páginas que no aparecen en el menú? (existen, pero nadie llega a ellas)\n¿Hay una página de conclusiones que cierre la historia?",
     "crumbs": [
       "Más sobre mí",
       "T7 Del indicador al dashboard",
-      "Revisar la web de un caso práctico"
+      "Cierre final de la web"
     ]
   },
   {
     "objectID": "tema7/sesion3.html#navegación",
     "href": "tema7/sesion3.html#navegación",
-    "title": "Revisar la web de un caso práctico",
+    "title": "Cierre final de la web",
     "section": "Navegación",
     "text": "Navegación\nUna página a la que no se puede llegar no existe para el lector. Y un enlace que lleva a un error hace desconfiar de todo lo demás.\n\n\n\n\n\n\n\nQué revisar\nCómo detectarlo\n\n\n\n\nEnlaces rotos (en el menú o dentro de las páginas)\nAl renderizar, Quarto avisa: WARN: Unable to resolve link target: .... Leed esos avisos, no los ignoréis\n\n\nPáginas fuera del menú\nQuarto no avisa: las genera igual. Comparad la lista de ficheros .qmd con lo que aparece en _quarto.yml\n\n\nTítulos del menú\nLeedlos en voz alta: ¿dicen qué hay dentro? ¿tienen erratas?\n\n\nLa web publicada\nAbridla y clicad todo, como haría un visitante\n\n\n\nEn el _quarto.yml, cada ruta tiene que coincidir exactamente con la carpeta y el fichero (mayúsculas, espacios y tildes incluidos), y las páginas de cada sección van bajo contents: (en plural):\nwebsite:\n  sidebar:\n    contents:\n      - section: \"La organización\"\n        contents:\n          - href: organizacion/presentacion.qmd\n            text: \"Presentación\"\n          - href: organizacion/contexto.qmd\n            text: \"Contexto\"",
     "crumbs": [
       "Más sobre mí",
       "T7 Del indicador al dashboard",
-      "Revisar la web de un caso práctico"
+      "Cierre final de la web"
     ]
   },
   {
     "objectID": "tema7/sesion3.html#ficheros-y-carpetas",
     "href": "tema7/sesion3.html#ficheros-y-carpetas",
-    "title": "Revisar la web de un caso práctico",
+    "title": "Cierre final de la web",
     "section": "Ficheros y carpetas",
     "text": "Ficheros y carpetas\nEl nombre de un fichero acaba en la dirección web de la página. Si tiene espacios, la dirección se llena de %20 al compartirla; si mezcla mayúsculas, un enlace escrito a mano puede fallar en el servidor.\n\n\n\n\n\n\n\n\nMejor no\nMejor así\nPor qué\n\n\n\n\nsesion1.qmd, t2s3.qmd\ncontexto.qmd\nEl nombre dice qué contiene, no cuándo se hizo\n\n\nevaluacion del sistema/\nevaluacion/\nSin espacios\n\n\ndiseño-encuesta.qmd\ndiseno-encuesta.qmd\nSin tildes ni eñes\n\n\nBenchmarking_Final_v2.qmd\nbenchmarking.qmd\nMinúsculas, sin versiones en el nombre (para eso está Git)\n\n\npaginanuevaprueba.qmd\nindicadores.qmd\nCorto y descriptivo\n\n\n\nCambiar el nombre de un fichero obliga a actualizar el menú y todos los enlaces que apuntan a él. Hacedlo una vez, bien, y renderizad para comprobar los avisos.",
     "crumbs": [
       "Más sobre mí",
       "T7 Del indicador al dashboard",
-      "Revisar la web de un caso práctico"
+      "Cierre final de la web"
     ]
   },
   {
     "objectID": "tema7/sesion3.html#cada-página",
     "href": "tema7/sesion3.html#cada-página",
-    "title": "Revisar la web de un caso práctico",
+    "title": "Cierre final de la web",
     "section": "Cada página",
     "text": "Cada página\nCada página debería poder leerse sola, aunque alguien llegue a ella desde un buscador.\n\n\n\n\n\n\n\nElemento\nQué tiene que hacer\n\n\n\n\nTítulo\nDecir de qué va la página. Igual (o casi) que en el menú\n\n\nEntradilla\n1-2 frases al principio: qué es esto y por qué está aquí\n\n\nEstructura\nEncabezados que permitan escanear la página\n\n\nFormato\nCoherente con el resto: mismos niveles de encabezado, mismo estilo de tablas y figuras\n\n\nCierre\nUna conclusión breve y, si procede, un enlace a la página siguiente",
     "crumbs": [
       "Más sobre mí",
       "T7 Del indicador al dashboard",
-      "Revisar la web de un caso práctico"
+      "Cierre final de la web"
     ]
   },
   {
     "objectID": "tema7/sesion3.html#el-contenido",
     "href": "tema7/sesion3.html#el-contenido",
-    "title": "Revisar la web de un caso práctico",
+    "title": "Cierre final de la web",
     "section": "El contenido",
     "text": "El contenido\n\n\n\n\n\n\n\nComprobación\nEjemplo de problema\n\n\n\n\nFuentes citadas y enlazadas\n«Según los datos de la biblioteca…» ¿qué datos? ¿dónde están?\n\n\nDatos con fecha y ámbito\nUna cifra sin año, o sin decir si es de la sede o de toda la red\n\n\nConsistencia entre páginas\nUn servicio que se llama distinto en dos páginas; dos cifras distintas para lo mismo\n\n\nNada de relleno genérico\nPárrafos de IA que valen para cualquier organización y no dicen nada de esta\n\n\nNada de teoría copiada\nLa definición de calidad ya está en los apuntes; aquí va su aplicación al caso\n\n\nOrtografía y erratas\nPasad un corrector; leed los títulos con especial cuidado\n\n\n\n\n🤔 La prueba del relleno. Coged un párrafo y cambiad el nombre de la organización por el de otra. Si sigue siendo verdad, ese párrafo no aporta nada al caso.",
     "crumbs": [
       "Más sobre mí",
       "T7 Del indicador al dashboard",
-      "Revisar la web de un caso práctico"
+      "Cierre final de la web"
     ]
   },
   {
     "objectID": "tema7/sesion3.html#indicadores-y-dashboard-dentro-de-la-web",
     "href": "tema7/sesion3.html#indicadores-y-dashboard-dentro-de-la-web",
-    "title": "Revisar la web de un caso práctico",
+    "title": "Cierre final de la web",
     "section": "Indicadores y dashboard dentro de la web",
     "text": "Indicadores y dashboard dentro de la web\nLos indicadores y el dashboard no son un añadido final: son la consecuencia de todo lo anterior. Tienen que verse conectados:\n\n\n\n\n\nflowchart LR\n    A[\"Diagnóstico&lt;br/&gt;(evaluación, benchmarking)\"] --&gt;|\"de aquí salen&lt;br/&gt;los objetivos\"| B[\"Fichas de&lt;br/&gt;indicadores\"]\n    B --&gt;|\"definen\"| C[\"Dashboard\"]\n    D[\"Datos&lt;br/&gt;(Excel)\"] --&gt;|\"alimentan\"| C\n    C -.-&gt;|\"enlaza a\"| B\n    C -.-&gt;|\"enlaza a\"| D\n\n\n\n\n\n\n\n¿Se entiende por qué se han elegido esos indicadores? (¿qué problema o qué objetivo del diagnóstico atiende cada uno?)\n¿Las fichas están en la web, en una página propia?\n¿El dashboard enlaza a las fichas y a los datos?\n¿Los datos se pueden descargar?\n¿El dashboard cumple la lista de comprobación de la sesión 2?",
     "crumbs": [
       "Más sobre mí",
       "T7 Del indicador al dashboard",
-      "Revisar la web de un caso práctico"
+      "Cierre final de la web"
     ]
   },
   {
     "objectID": "tema7/sesion3.html#la-portada",
     "href": "tema7/sesion3.html#la-portada",
-    "title": "Revisar la web de un caso práctico",
+    "title": "Cierre final de la web",
     "section": "La portada",
     "text": "La portada\nLa portada (index.qmd) es lo primero que se ve. Tiene que responder a cuatro preguntas:\n\n\n\n\n\n\n\nPregunta\nEjemplo\n\n\n\n\n¿Qué es esta web?\n«Análisis y evaluación del sistema de información de la Biblioteca X»\n\n\n¿Quién la ha hecho y en qué contexto?\nAutoras, asignatura, universidad, curso\n\n\n¿Cómo está organizada?\nUn pequeño mapa: qué hay en cada sección y en qué orden leerla\n\n\n¿Está actualizada?\nFecha de la última actualización",
     "crumbs": [
       "Más sobre mí",
       "T7 Del indicador al dashboard",
-      "Revisar la web de un caso práctico"
+      "Cierre final de la web"
     ]
   },
   {
     "objectID": "tema7/sesion3.html#accesibilidad-y-acabado",
     "href": "tema7/sesion3.html#accesibilidad-y-acabado",
-    "title": "Revisar la web de un caso práctico",
+    "title": "Cierre final de la web",
     "section": "Accesibilidad y acabado",
     "text": "Accesibilidad y acabado\nLo visto para el dashboard en la sesión 2 vale para toda la web:\n\nTexto alternativo en todas las imágenes: ![](imagen.png){fig-alt=\"Descripción de la imagen\"}.\nAbridla en el móvil: ¿se leen las tablas? ¿se ven las imágenes?\nContraste suficiente entre texto y fondo.\nImágenes con fuente: si no son vuestras, de dónde salen.",
     "crumbs": [
       "Más sobre mí",
       "T7 Del indicador al dashboard",
-      "Revisar la web de un caso práctico"
+      "Cierre final de la web"
     ]
   },
   {
     "objectID": "tema7/sesion3.html#cómo-revisar",
     "href": "tema7/sesion3.html#cómo-revisar",
-    "title": "Revisar la web de un caso práctico",
+    "title": "Cierre final de la web",
     "section": "Cómo revisar",
     "text": "Cómo revisar\nQuien escribe una página no ve sus propios fallos. Revisad páginas que no hayáis escrito vosotras, con esta lista:\n\nEstructura y navegación\n\n¿La web cuenta una historia de principio a fin?\n¿Todas las páginas están en el menú, en un orden lógico?\n¿Quarto renderiza sin avisos de enlaces rotos?\n¿Los títulos del menú son descriptivos y sin erratas?\n¿Ficheros y carpetas sin espacios, tildes ni mayúsculas?\n\nCada página\n\n¿Título claro y entradilla de 1-2 frases?\n¿Formato coherente con el resto de la web?\n¿Se sabe para quién está escrita?\n\nContenido\n\n¿Fuentes citadas y enlazadas?\n¿Datos con fecha y ámbito?\n¿Nombres y cifras iguales en todas las páginas?\n¿Sin relleno genérico ni teoría copiada?\n¿Sin erratas?\n\nIndicadores y dashboard\n\n¿Se ve de dónde salen los indicadores?\n¿Fichas, dashboard y datos enlazados entre sí?\n\nPortada y acabado\n\n¿La portada dice qué es, quién, cómo se organiza y cuándo se actualizó?\n¿Imágenes con texto alternativo y fuente?\n¿Se lee bien en el móvil?",
     "crumbs": [
       "Más sobre mí",
       "T7 Del indicador al dashboard",
-      "Revisar la web de un caso práctico"
+      "Cierre final de la web"
     ]
   },
   {
