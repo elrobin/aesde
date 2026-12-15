@@ -2,58 +2,146 @@
   {
     "objectID": "tema7/sesion3.html",
     "href": "tema7/sesion3.html",
-    "title": "Diseñar el dashboard del Colegio Máximo",
+    "title": "Revisar la web de un caso práctico",
     "section": "",
-    "text": "Objetivos de la sesión\n\n\n\nAl terminar esta sesión deberíais ser capaces de:\n\nAplicar pautas básicas de diseño para que un dashboard sea inteligible, transparente e interpretable.\nRevisar críticamente un dashboard generado con IA y pedirle los cambios necesarios.\nEstructurar un dashboard siguiendo el sistema de información: recursos, procesos, productos y servicios, y resultados.\nConstruir en grupo el dashboard de la Biblioteca del Colegio Máximo."
+    "text": "Objetivos de la sesión\n\n\n\nAl terminar esta sesión deberíais ser capaces de:\n\nPensar la web del caso práctico como un producto documental dirigido a lectores concretos.\nRevisar su estructura, su navegación y su contenido con criterios claros.\nIntegrar los indicadores y el dashboard en el conjunto de la web.\nAplicar una lista de comprobación para detectar vosotras mismas lo que hay que mejorar.",
+    "crumbs": [
+      "Más sobre mí",
+      "T7 Del indicador al dashboard",
+      "Revisar la web de un caso práctico"
+    ]
   },
   {
-    "objectID": "tema7/sesion3.html#de-dónde-venimos",
-    "href": "tema7/sesion3.html#de-dónde-venimos",
-    "title": "Diseñar el dashboard del Colegio Máximo",
-    "section": "De dónde venimos",
-    "text": "De dónde venimos\nEn la sesión anterior cada una hizo su primer dashboard con 3 indicadores. Funcionan, pero funcionar no basta: un dashboard que nadie entiende, que no dice de dónde salen los datos o que se puede leer al revés es peor que no tener dashboard (recordad las malas brújulas del T6S2).\n\nHoy vais a trabajar con IA directamente. La IA hace dashboards vistosos en segundos; lo que no hace es decidir por vosotras qué es un buen dashboard. Para eso son estas pautas."
+    "objectID": "tema7/sesion3.html#una-web-también-se-evalúa",
+    "href": "tema7/sesion3.html#una-web-también-se-evalúa",
+    "title": "Revisar la web de un caso práctico",
+    "section": "Una web también se evalúa",
+    "text": "Una web también se evalúa\nA lo largo de la asignatura habéis evaluado la calidad de un servicio de información: si responde a lo que necesitan sus usuarios, si es fiable, si se entiende. La web del caso práctico es otro producto de información, y se le puede (y se le debe) exigir lo mismo.\nEn esta sesión no hay contenido nuevo que aplicar: hay una mirada crítica que dirigir hacia vuestro propio trabajo.",
+    "crumbs": [
+      "Más sobre mí",
+      "T7 Del indicador al dashboard",
+      "Revisar la web de un caso práctico"
+    ]
   },
   {
-    "objectID": "tema7/sesion3.html#tres-preguntas-para-cualquier-dashboard",
-    "href": "tema7/sesion3.html#tres-preguntas-para-cualquier-dashboard",
-    "title": "Diseñar el dashboard del Colegio Máximo",
-    "section": "Tres preguntas para cualquier dashboard",
-    "text": "Tres preguntas para cualquier dashboard\n\n\n\n\n\n\n\n\nUn buen dashboard es…\nPregunta\nSi falla…\n\n\n\n\nInteligible\n¿Se entiende de un vistazo?\nNadie lo mira\n\n\nTransparente\n¿Se sabe de dónde sale cada número?\nNadie se fía\n\n\nInterpretable\n¿Se sabe si cada número es bueno o malo, y con qué límites?\nSe toman decisiones equivocadas\n\n\n\n\nInteligible: que se entienda de un vistazo\n\nPocos indicadores: 5-7, como en el sistema del T6S3. Si no cabe en una pantalla, sobra algo.\nLo importante, primero. Se lee de arriba abajo y de izquierda a derecha: arriba, las tarjetas con lo esencial; debajo, el detalle.\nLo que va junto, junto. Los indicadores del mismo servicio o nivel, en la misma fila o columna. La cercanía ya dice «esto está relacionado».\nTítulos que dicen qué se pregunta: «¿Llegamos a la meta de préstamos?» mejor que «Gráfico 1».\nEtiquetas directas sobre las líneas o barras, mejor que una leyenda aparte que obliga a ir y volver con la vista.\nSin decoración: nada de 3D, sombras, velocímetros ni iconos que no digan nada (recordad los patos de la S1).\nNúmeros redondeados: 4,5 préstamos por usuario, no 4,4521.\n\n\n\nTransparente: que se sepa de dónde sale cada número\n\nFuente de cada indicador visible, al pie de su tarjeta.\nPeriodo y fecha de actualización de los datos.\nÁmbito: Colegio Máximo o BUG, siempre explícito.\nEnlace a las fichas de los indicadores (vuestra página del T6S3): ahí está la fórmula, las definiciones y las limitaciones.\nEnlace a los datos: el Excel, para quien quiera comprobarlo o recalcularlo.\nQuién lo mantiene: un nombre o un rol, para saber a quién preguntar.\n\n\n\nInterpretable: que se sepa si es bueno o malo, y hasta dónde\n\nCada indicador con su referencia: meta, año anterior o benchmark (S1).\nEl sentido claro: si «más alto es mejor» no es evidente (tiempo de espera, quejas), decidlo.\nColor con significado y siempre el mismo: si el verde es «cumple la meta» en una tarjeta, lo es en todas. Y si no significa nada, gris.\nNo solo color: alrededor de uno de cada doce hombres (y una de cada doscientas mujeres) tiene algún tipo de daltonismo, y el rojo y el verde son la combinación más problemática. Acompañad el color con un icono o un texto: ✅ cumple / ⚠️ no cumple.\nAvisos a la vista: rupturas de serie, datos que faltan, cambios de cuestionario. Lo que estaba en el campo de limitaciones de la ficha, aquí en una nota.\nRendimiento y satisfacción juntos: así un indicador equilibra al otro (Goodhart, T6S2).\n\n\n🤔 La prueba del desconocido. Enseñad el dashboard a alguien de otro grupo durante 10 segundos y preguntadle: ¿va bien o mal la biblioteca?, ¿en qué?, ¿de dónde salen los datos? Si no sabe contestar, el dashboard no funciona."
+    "objectID": "tema7/sesion3.html#para-quién-es-la-web",
+    "href": "tema7/sesion3.html#para-quién-es-la-web",
+    "title": "Revisar la web de un caso práctico",
+    "section": "¿Para quién es la web?",
+    "text": "¿Para quién es la web?\nLa web de un caso práctico tiene un público mixto. Cada parte se escribe pensando en un lector distinto:\n\n\n\n\n\n\n\n\n\nParte de la web\nLector principal\nQué necesita\nQué le sobra\n\n\n\n\nPresentación de la organización\nAlguien de fuera, que no la conoce\nSaber qué es, a quién sirve, cómo funciona\nSiglas sin explicar, jerga interna\n\n\nSistema de información y diagnóstico (calidad, evaluación, benchmarking)\nAlguien de fuera y la dirección\nEntender cómo funciona el sistema y cómo se ha evaluado\nTeoría general copiada de los apuntes\n\n\nIndicadores y dashboard\nLa dirección de la organización\nVer si se cumplen los objetivos y decidir\nExplicaciones largas; necesita ir al grano\n\n\n\nAl escribir o revisar cada página, preguntaos: ¿quién va a leer esto y qué tiene que poder hacer después?",
+    "crumbs": [
+      "Más sobre mí",
+      "T7 Del indicador al dashboard",
+      "Revisar la web de un caso práctico"
+    ]
   },
   {
-    "objectID": "tema7/sesion3.html#estructurar-el-dashboard-el-sistema-de-información",
-    "href": "tema7/sesion3.html#estructurar-el-dashboard-el-sistema-de-información",
-    "title": "Diseñar el dashboard del Colegio Máximo",
-    "section": "Estructurar el dashboard: el sistema de información",
-    "text": "Estructurar el dashboard: el sistema de información\n¿En qué orden ponemos los indicadores? En el Tema 1 describimos la biblioteca como un sistema: tiene recursos, los transforma mediante procesos en productos y servicios, y eso produce resultados en los usuarios. Es la misma idea de entradas y salidas de la potencia del sistema (T6S2).\n\n\n\n\n\nflowchart LR\n    A[\"Recursos&lt;br/&gt;presupuesto, personal,&lt;br/&gt;colección, puestos\"] --&gt; B[\"Procesos&lt;br/&gt;tiempos, plazos,&lt;br/&gt;errores\"]\n    B --&gt; C[\"Productos y servicios&lt;br/&gt;préstamos, consultas,&lt;br/&gt;cursos\"]\n    C --&gt; D[\"Resultados&lt;br/&gt;satisfacción,&lt;br/&gt;uso, aplicación\"]\n\n\n\n\n\n\nVuestro Excel ya tiene esa información: es la columna nivel (recurso, proceso, producto o resultado). Basta con ordenar el dashboard siguiendo esa columna.\nUn boceto con el ejemplo de EC3metrics del T6S1:\n\n\n\n\n\n\n\n\n\nRecursos\nProcesos\nProductos y servicios\nResultados\n\n\n\n\nHoras de consultoría por cliente\n% de expedientes con subsanación (meta ≤ 5%)\nInformes por consultor\n% de asistentes que aplican lo aprendido (meta ≥ 60%)\n\n\n\n% de informes en plazo (meta ≥ 90%)\nAsistentes por curso\n% de revistas indexadas en 2 años (meta ≥ 30%)\n\n\n\nLeído de izquierda a derecha cuenta una historia: con qué contamos, cómo trabajamos, qué hacemos y qué consigue. Si los resultados van mal, el dashboard permite buscar la causa hacia la izquierda.\nNo es la única organización posible: también se puede ordenar por servicio (Préstamo, Espacios, Formación…). Lo importante es que el orden responda a una lógica y se explique."
+    "objectID": "tema7/sesion3.html#la-web-cuenta-una-historia",
+    "href": "tema7/sesion3.html#la-web-cuenta-una-historia",
+    "title": "Revisar la web de un caso práctico",
+    "section": "La web cuenta una historia",
+    "text": "La web cuenta una historia\nUna web no es una carpeta de trabajos sueltos. Tiene que leerse de principio a fin como un razonamiento: conocemos la organización, describimos su sistema de información, lo evaluamos y, a partir de esa evaluación, proponemos cómo medirlo y seguirlo.\n\n\n\n\n\nflowchart LR\n    A[\"La organización&lt;br/&gt;quién es, contexto\"] --&gt; B[\"Su sistema de información&lt;br/&gt;servicios, procesos, flujos\"]\n    B --&gt; C[\"Calidad y evaluación&lt;br/&gt;instrumento, normas,&lt;br/&gt;benchmarking\"]\n    C --&gt; D[\"Indicadores&lt;br/&gt;qué medimos y por qué\"]\n    D --&gt; E[\"Dashboard&lt;br/&gt;seguimiento para decidir\"]\n    E --&gt; F[\"Conclusiones&lt;br/&gt;qué hemos aprendido,&lt;br/&gt;qué recomendamos\"]\n\n\n\n\n\n\nEl menú es el índice de esa historia. Si alguien lee solo los títulos del menú, debería entender de qué va la web.\n\nComprobad:\n\n¿Cada página tiene un sitio claro en la historia?\n¿El orden del menú sigue la lógica del razonamiento?\n¿Las secciones del menú agrupan páginas que van juntas?\n¿Hay páginas que no aparecen en el menú? (existen, pero nadie llega a ellas)\n¿Hay una página de conclusiones que cierre la historia?",
+    "crumbs": [
+      "Más sobre mí",
+      "T7 Del indicador al dashboard",
+      "Revisar la web de un caso práctico"
+    ]
   },
   {
-    "objectID": "tema7/sesion3.html#pedirle-a-la-ia-un-dashboard-bien-diseñado",
-    "href": "tema7/sesion3.html#pedirle-a-la-ia-un-dashboard-bien-diseñado",
-    "title": "Diseñar el dashboard del Colegio Máximo",
-    "section": "Pedirle a la IA un dashboard bien diseñado",
-    "text": "Pedirle a la IA un dashboard bien diseñado\nLa IA no aplica estas pautas si no se las pedís, y aun pidiéndoselas se le olvidan. Dos consejos:\n1. Incluid los requisitos de diseño en el prompt, no solo los datos:\n\nConstruye un Quarto dashboard (format: dashboard) en R que lea indicadores.xlsx (columnas: …). Organiza los indicadores en columnas según la variable nivel: recurso, proceso, producto, resultado. Cada indicador debe mostrar su meta y su fuente. Usa gris por defecto y color solo para indicar si se cumple la meta, acompañado de un icono. Sin 3D ni velocímetros. Las barras empiezan en 0. Añade una nota al pie con el periodo, el ámbito (Colegio Máximo) y un enlace a las fichas de los indicadores. No escribas datos en el código.\n\n2. Revisad el resultado con la lista de comprobación (en la tarea) y pedid los cambios uno a uno: «la tarjeta de satisfacción no indica la escala», «el gráfico de ocupación no empieza en 0». Es más eficaz que un «mejóralo»."
+    "objectID": "tema7/sesion3.html#navegación",
+    "href": "tema7/sesion3.html#navegación",
+    "title": "Revisar la web de un caso práctico",
+    "section": "Navegación",
+    "text": "Navegación\nUna página a la que no se puede llegar no existe para el lector. Y un enlace que lleva a un error hace desconfiar de todo lo demás.\n\n\n\n\n\n\n\nQué revisar\nCómo detectarlo\n\n\n\n\nEnlaces rotos (en el menú o dentro de las páginas)\nAl renderizar, Quarto avisa: WARN: Unable to resolve link target: .... Leed esos avisos, no los ignoréis\n\n\nPáginas fuera del menú\nQuarto no avisa: las genera igual. Comparad la lista de ficheros .qmd con lo que aparece en _quarto.yml\n\n\nTítulos del menú\nLeedlos en voz alta: ¿dicen qué hay dentro? ¿tienen erratas?\n\n\nLa web publicada\nAbridla y clicad todo, como haría un visitante\n\n\n\nEn el _quarto.yml, cada ruta tiene que coincidir exactamente con la carpeta y el fichero (mayúsculas, espacios y tildes incluidos), y las páginas de cada sección van bajo contents: (en plural):\nwebsite:\n  sidebar:\n    contents:\n      - section: \"La organización\"\n        contents:\n          - href: organizacion/presentacion.qmd\n            text: \"Presentación\"\n          - href: organizacion/contexto.qmd\n            text: \"Contexto\"",
+    "crumbs": [
+      "Más sobre mí",
+      "T7 Del indicador al dashboard",
+      "Revisar la web de un caso práctico"
+    ]
   },
   {
-    "objectID": "tema7/sesion3.html#cómo-trabajamos-hoy",
-    "href": "tema7/sesion3.html#cómo-trabajamos-hoy",
-    "title": "Diseñar el dashboard del Colegio Máximo",
-    "section": "Cómo trabajamos hoy",
-    "text": "Cómo trabajamos hoy\n\n\n\n\n\n\n\n\nTiempo\nQué\nQuién\n\n\n\n\n20 min\nPuesta en común: cada una enseña su dashboard de la S2 (2 min) y el grupo lo pasa por las tres preguntas\nTodo el grupo\n\n\n20 min\nBoceto común en papel: qué 5-7 indicadores, en qué orden y por qué\nTodo el grupo, cierra Coordinación\n\n\n40 min\nIntegración del dashboard del grupo con IA\nUna persona integra\n\n\n20 min\nRevisión con issues en GitHub y corrección\nLas demás revisan; quien integra corrige\n\n\n\nMientras una integra, las demás no esperan: preparan los textos de las notas, comprueban los números contra el Excel y aplican la prueba del desconocido con otros grupos.\n\nCómo abrir un issue de revisión\nEn el repositorio del grupo, pestaña Issues → New issue:\n\nTítulo: el criterio entre corchetes y el problema. [Interpretable] La tarjeta de satisfacción no indica la escala\nDescripción: qué veis, por qué es un problema y una propuesta concreta.\n\nQuien integra lo corrige y cierra el issue con un comentario que diga qué ha cambiado."
+    "objectID": "tema7/sesion3.html#ficheros-y-carpetas",
+    "href": "tema7/sesion3.html#ficheros-y-carpetas",
+    "title": "Revisar la web de un caso práctico",
+    "section": "Ficheros y carpetas",
+    "text": "Ficheros y carpetas\nEl nombre de un fichero acaba en la dirección web de la página. Si tiene espacios, la dirección se llena de %20 al compartirla; si mezcla mayúsculas, un enlace escrito a mano puede fallar en el servidor.\n\n\n\n\n\n\n\n\nMejor no\nMejor así\nPor qué\n\n\n\n\nsesion1.qmd, t2s3.qmd\ncontexto.qmd\nEl nombre dice qué contiene, no cuándo se hizo\n\n\nevaluacion del sistema/\nevaluacion/\nSin espacios\n\n\ndiseño-encuesta.qmd\ndiseno-encuesta.qmd\nSin tildes ni eñes\n\n\nBenchmarking_Final_v2.qmd\nbenchmarking.qmd\nMinúsculas, sin versiones en el nombre (para eso está Git)\n\n\npaginanuevaprueba.qmd\nindicadores.qmd\nCorto y descriptivo\n\n\n\nCambiar el nombre de un fichero obliga a actualizar el menú y todos los enlaces que apuntan a él. Hacedlo una vez, bien, y renderizad para comprobar los avisos.",
+    "crumbs": [
+      "Más sobre mí",
+      "T7 Del indicador al dashboard",
+      "Revisar la web de un caso práctico"
+    ]
   },
   {
-    "objectID": "tema7/sesion3.html#tarea-el-dashboard-de-la-biblioteca-del-colegio-máximo",
-    "href": "tema7/sesion3.html#tarea-el-dashboard-de-la-biblioteca-del-colegio-máximo",
-    "title": "Diseñar el dashboard del Colegio Máximo",
-    "section": "Tarea: el dashboard de la Biblioteca del Colegio Máximo",
-    "text": "Tarea: el dashboard de la Biblioteca del Colegio Máximo\n\nPaso 1. El boceto (en grupo)\nEn la wiki, bajo el encabezado T7S3, subid una foto del boceto y explicad en un párrafo:\n\nQué indicadores habéis elegido y por qué esos.\nCómo habéis organizado la pantalla (por nivel, por servicio…) y por qué.\n\nPaso 2. El dashboard (una integra, todas participan)\nUn único dashboard.qmd en la web del grupo que:\n\nLea los datos de vuestro Excel, sin datos escritos a mano.\nMuestre entre 5 y 7 indicadores, organizados según vuestro boceto.\nCumpla la lista de comprobación.\n\nDocumentad en la wiki los prompts usados, tal cual.\nPaso 3. La revisión (individual)\nCada una que no ha integrado abre al menos un issue con el formato de arriba. Quien integra los corrige y los cierra.\nLista de comprobación\nInteligible\n\n¿Entre 5 y 7 indicadores, en una pantalla?\n¿Lo importante arriba y lo relacionado junto?\n¿Títulos que dicen qué se pregunta?\n¿Sin 3D, velocímetros ni decoración?\n\nTransparente\n\n¿Cada indicador con su fuente?\n¿Periodo, ámbito y fecha de actualización visibles?\n¿Enlaces a las fichas y al Excel?\n\nInterpretable\n\n¿Cada indicador con su referencia y su sentido claro?\n¿El color significa siempre lo mismo y va acompañado de icono o texto?\n¿Rupturas, huecos y limitaciones avisados?\n¿Los números coinciden con los del Excel?\n\nEntrega. Boceto y prompts en la wiki, dashboard en la web e issues en el repositorio. Commit antes de que acabe la clase."
+    "objectID": "tema7/sesion3.html#cada-página",
+    "href": "tema7/sesion3.html#cada-página",
+    "title": "Revisar la web de un caso práctico",
+    "section": "Cada página",
+    "text": "Cada página\nCada página debería poder leerse sola, aunque alguien llegue a ella desde un buscador.\n\n\n\n\n\n\n\nElemento\nQué tiene que hacer\n\n\n\n\nTítulo\nDecir de qué va la página. Igual (o casi) que en el menú\n\n\nEntradilla\n1-2 frases al principio: qué es esto y por qué está aquí\n\n\nEstructura\nEncabezados que permitan escanear la página\n\n\nFormato\nCoherente con el resto: mismos niveles de encabezado, mismo estilo de tablas y figuras\n\n\nCierre\nUna conclusión breve y, si procede, un enlace a la página siguiente",
+    "crumbs": [
+      "Más sobre mí",
+      "T7 Del indicador al dashboard",
+      "Revisar la web de un caso práctico"
+    ]
   },
   {
-    "objectID": "tema7/sesion3.html#lo-que-viene",
-    "href": "tema7/sesion3.html#lo-que-viene",
-    "title": "Diseñar el dashboard del Colegio Máximo",
-    "section": "Lo que viene",
-    "text": "Lo que viene\nEste dashboard es la pieza central de vuestra presentación del caso práctico del 21 de diciembre. Tenéis hasta entonces para pulirlo, pero lo que entreguéis hoy es lo que cuenta para la mini-entrega."
+    "objectID": "tema7/sesion3.html#el-contenido",
+    "href": "tema7/sesion3.html#el-contenido",
+    "title": "Revisar la web de un caso práctico",
+    "section": "El contenido",
+    "text": "El contenido\n\n\n\n\n\n\n\nComprobación\nEjemplo de problema\n\n\n\n\nFuentes citadas y enlazadas\n«Según los datos de la biblioteca…» ¿qué datos? ¿dónde están?\n\n\nDatos con fecha y ámbito\nUna cifra sin año, o sin decir si es de la sede o de toda la red\n\n\nConsistencia entre páginas\nUn servicio que se llama distinto en dos páginas; dos cifras distintas para lo mismo\n\n\nNada de relleno genérico\nPárrafos de IA que valen para cualquier organización y no dicen nada de esta\n\n\nNada de teoría copiada\nLa definición de calidad ya está en los apuntes; aquí va su aplicación al caso\n\n\nOrtografía y erratas\nPasad un corrector; leed los títulos con especial cuidado\n\n\n\n\n🤔 La prueba del relleno. Coged un párrafo y cambiad el nombre de la organización por el de otra. Si sigue siendo verdad, ese párrafo no aporta nada al caso.",
+    "crumbs": [
+      "Más sobre mí",
+      "T7 Del indicador al dashboard",
+      "Revisar la web de un caso práctico"
+    ]
+  },
+  {
+    "objectID": "tema7/sesion3.html#indicadores-y-dashboard-dentro-de-la-web",
+    "href": "tema7/sesion3.html#indicadores-y-dashboard-dentro-de-la-web",
+    "title": "Revisar la web de un caso práctico",
+    "section": "Indicadores y dashboard dentro de la web",
+    "text": "Indicadores y dashboard dentro de la web\nLos indicadores y el dashboard no son un añadido final: son la consecuencia de todo lo anterior. Tienen que verse conectados:\n\n\n\n\n\nflowchart LR\n    A[\"Diagnóstico&lt;br/&gt;(evaluación, benchmarking)\"] --&gt;|\"de aquí salen&lt;br/&gt;los objetivos\"| B[\"Fichas de&lt;br/&gt;indicadores\"]\n    B --&gt;|\"definen\"| C[\"Dashboard\"]\n    D[\"Datos&lt;br/&gt;(Excel)\"] --&gt;|\"alimentan\"| C\n    C -.-&gt;|\"enlaza a\"| B\n    C -.-&gt;|\"enlaza a\"| D\n\n\n\n\n\n\n\n¿Se entiende por qué se han elegido esos indicadores? (¿qué problema o qué objetivo del diagnóstico atiende cada uno?)\n¿Las fichas están en la web, en una página propia?\n¿El dashboard enlaza a las fichas y a los datos?\n¿Los datos se pueden descargar?\n¿El dashboard cumple la lista de comprobación de la sesión 2?",
+    "crumbs": [
+      "Más sobre mí",
+      "T7 Del indicador al dashboard",
+      "Revisar la web de un caso práctico"
+    ]
+  },
+  {
+    "objectID": "tema7/sesion3.html#la-portada",
+    "href": "tema7/sesion3.html#la-portada",
+    "title": "Revisar la web de un caso práctico",
+    "section": "La portada",
+    "text": "La portada\nLa portada (index.qmd) es lo primero que se ve. Tiene que responder a cuatro preguntas:\n\n\n\n\n\n\n\nPregunta\nEjemplo\n\n\n\n\n¿Qué es esta web?\n«Análisis y evaluación del sistema de información de la Biblioteca X»\n\n\n¿Quién la ha hecho y en qué contexto?\nAutoras, asignatura, universidad, curso\n\n\n¿Cómo está organizada?\nUn pequeño mapa: qué hay en cada sección y en qué orden leerla\n\n\n¿Está actualizada?\nFecha de la última actualización",
+    "crumbs": [
+      "Más sobre mí",
+      "T7 Del indicador al dashboard",
+      "Revisar la web de un caso práctico"
+    ]
+  },
+  {
+    "objectID": "tema7/sesion3.html#accesibilidad-y-acabado",
+    "href": "tema7/sesion3.html#accesibilidad-y-acabado",
+    "title": "Revisar la web de un caso práctico",
+    "section": "Accesibilidad y acabado",
+    "text": "Accesibilidad y acabado\nLo visto para el dashboard en la sesión 2 vale para toda la web:\n\nTexto alternativo en todas las imágenes: ![](imagen.png){fig-alt=\"Descripción de la imagen\"}.\nAbridla en el móvil: ¿se leen las tablas? ¿se ven las imágenes?\nContraste suficiente entre texto y fondo.\nImágenes con fuente: si no son vuestras, de dónde salen.",
+    "crumbs": [
+      "Más sobre mí",
+      "T7 Del indicador al dashboard",
+      "Revisar la web de un caso práctico"
+    ]
+  },
+  {
+    "objectID": "tema7/sesion3.html#cómo-revisar",
+    "href": "tema7/sesion3.html#cómo-revisar",
+    "title": "Revisar la web de un caso práctico",
+    "section": "Cómo revisar",
+    "text": "Cómo revisar\nQuien escribe una página no ve sus propios fallos. Revisad páginas que no hayáis escrito vosotras, con esta lista:\n\nEstructura y navegación\n\n¿La web cuenta una historia de principio a fin?\n¿Todas las páginas están en el menú, en un orden lógico?\n¿Quarto renderiza sin avisos de enlaces rotos?\n¿Los títulos del menú son descriptivos y sin erratas?\n¿Ficheros y carpetas sin espacios, tildes ni mayúsculas?\n\nCada página\n\n¿Título claro y entradilla de 1-2 frases?\n¿Formato coherente con el resto de la web?\n¿Se sabe para quién está escrita?\n\nContenido\n\n¿Fuentes citadas y enlazadas?\n¿Datos con fecha y ámbito?\n¿Nombres y cifras iguales en todas las páginas?\n¿Sin relleno genérico ni teoría copiada?\n¿Sin erratas?\n\nIndicadores y dashboard\n\n¿Se ve de dónde salen los indicadores?\n¿Fichas, dashboard y datos enlazados entre sí?\n\nPortada y acabado\n\n¿La portada dice qué es, quién, cómo se organiza y cuándo se actualizó?\n¿Imágenes con texto alternativo y fuente?\n¿Se lee bien en el móvil?",
+    "crumbs": [
+      "Más sobre mí",
+      "T7 Del indicador al dashboard",
+      "Revisar la web de un caso práctico"
+    ]
   },
   {
     "objectID": "tema7/sesion1.html",

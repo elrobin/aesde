@@ -1,5 +1,5 @@
 ---
-title: "Diseñar el dashboard del Colegio Máximo"
+title: "Revisar la web de un caso práctico"
 ---
 
 ::: callout-note
@@ -7,163 +7,195 @@ title: "Diseñar el dashboard del Colegio Máximo"
 
 Al terminar esta sesión deberíais ser capaces de:
 
-- Aplicar pautas básicas de diseño para que un dashboard sea **inteligible**, **transparente** e **interpretable**.
-- **Revisar críticamente** un dashboard generado con IA y pedirle los cambios necesarios.
-- **Estructurar** un dashboard siguiendo el sistema de información: recursos, procesos, productos y servicios, y resultados.
-- Construir **en grupo** el dashboard de la Biblioteca del Colegio Máximo.
+- Pensar la web del caso práctico como un **producto documental** dirigido a lectores concretos.
+- Revisar su **estructura**, su **navegación** y su **contenido** con criterios claros.
+- Integrar los **indicadores** y el **dashboard** en el conjunto de la web.
+- Aplicar una **lista de comprobación** para detectar vosotras mismas lo que hay que mejorar.
 :::
 
-## De dónde venimos
+## Una web también se evalúa
 
-En la sesión anterior cada una hizo su primer dashboard con 3 indicadores. Funcionan, pero funcionar no basta: un dashboard que nadie entiende, que no dice de dónde salen los datos o que se puede leer al revés **es peor que no tener dashboard** (recordad las malas brújulas del T6S2).
+A lo largo de la asignatura habéis evaluado la calidad de un servicio de información: si responde a lo que necesitan sus usuarios, si es fiable, si se entiende. La web del caso práctico es **otro producto de información**, y se le puede (y se le debe) exigir lo mismo.
 
-<!-- NICOLÁS: 2-3 ejemplos reales (anónimos) de los dashboards de la S2: algo que funcione y algo que no -->
+En esta sesión no hay contenido nuevo que aplicar: hay una **mirada crítica** que dirigir hacia vuestro propio trabajo.
 
-Hoy vais a trabajar con IA directamente. La IA hace dashboards vistosos en segundos; **lo que no hace es decidir por vosotras qué es un buen dashboard**. Para eso son estas pautas.
+## ¿Para quién es la web?
 
-## Tres preguntas para cualquier dashboard
+La web de un caso práctico tiene un **público mixto**. Cada parte se escribe pensando en un lector distinto:
 
-| Un buen dashboard es... | Pregunta | Si falla... |
-|----|----|----|
-| **Inteligible** | ¿Se entiende de un vistazo? | Nadie lo mira |
-| **Transparente** | ¿Se sabe de dónde sale cada número? | Nadie se fía |
-| **Interpretable** | ¿Se sabe si cada número es bueno o malo, y con qué límites? | Se toman decisiones equivocadas |
+| Parte de la web | Lector principal | Qué necesita | Qué le sobra |
+|----|----|----|----|
+| **Presentación** de la organización | Alguien de fuera, que no la conoce | Saber qué es, a quién sirve, cómo funciona | Siglas sin explicar, jerga interna |
+| **Sistema de información** y **diagnóstico** (calidad, evaluación, benchmarking) | Alguien de fuera y la dirección | Entender cómo funciona el sistema y cómo se ha evaluado | Teoría general copiada de los apuntes |
+| **Indicadores** y **dashboard** | La **dirección** de la organización | Ver si se cumplen los objetivos y decidir | Explicaciones largas; necesita ir al grano |
 
-### Inteligible: que se entienda de un vistazo
+Al escribir o revisar cada página, preguntaos: **¿quién va a leer esto y qué tiene que poder hacer después?**
 
-- **Pocos indicadores**: 5-7, como en el sistema del T6S3. Si no cabe en una pantalla, sobra algo.
-- **Lo importante, primero.** Se lee de arriba abajo y de izquierda a derecha: arriba, las tarjetas con lo esencial; debajo, el detalle.
-- **Lo que va junto, junto.** Los indicadores del mismo servicio o nivel, en la misma fila o columna. La cercanía ya dice «esto está relacionado».
-- **Títulos que dicen qué se pregunta**: «¿Llegamos a la meta de préstamos?» mejor que «Gráfico 1».
-- **Etiquetas directas** sobre las líneas o barras, mejor que una leyenda aparte que obliga a ir y volver con la vista.
-- **Sin decoración**: nada de 3D, sombras, velocímetros ni iconos que no digan nada (recordad los patos de la S1).
-- **Números redondeados**: 4,5 préstamos por usuario, no 4,4521.
+## La web cuenta una historia
 
-### Transparente: que se sepa de dónde sale cada número
-
-- **Fuente** de cada indicador visible, al pie de su tarjeta.
-- **Periodo** y **fecha de actualización** de los datos.
-- **Ámbito**: Colegio Máximo o BUG, siempre explícito.
-- **Enlace a las fichas** de los indicadores (vuestra página del T6S3): ahí está la fórmula, las definiciones y las limitaciones.
-- **Enlace a los datos**: el Excel, para quien quiera comprobarlo o recalcularlo.
-- **Quién lo mantiene**: un nombre o un rol, para saber a quién preguntar.
-
-### Interpretable: que se sepa si es bueno o malo, y hasta dónde
-
-- **Cada indicador con su referencia**: meta, año anterior o benchmark (S1).
-- **El sentido claro**: si «más alto es mejor» no es evidente (tiempo de espera, quejas), decidlo.
-- **Color con significado y siempre el mismo**: si el verde es «cumple la meta» en una tarjeta, lo es en todas. Y si no significa nada, gris.
-- **No solo color**: alrededor de uno de cada doce hombres (y una de cada doscientas mujeres) tiene algún tipo de daltonismo, y el rojo y el verde son la combinación más problemática. Acompañad el color con un icono o un texto: ✅ cumple / ⚠️ no cumple.
-- **Avisos a la vista**: rupturas de serie, datos que faltan, cambios de cuestionario. Lo que estaba en el campo de *limitaciones* de la ficha, aquí en una nota.
-- **Rendimiento y satisfacción juntos**: así un indicador equilibra al otro (Goodhart, T6S2).
-
-::: bonus
-🤔 **La prueba del desconocido.** Enseñad el dashboard a alguien de otro grupo durante 10 segundos y preguntadle: ¿va bien o mal la biblioteca?, ¿en qué?, ¿de dónde salen los datos? Si no sabe contestar, el dashboard no funciona.
-:::
-
-## Estructurar el dashboard: el sistema de información
-
-¿En qué orden ponemos los indicadores? En el Tema 1 describimos la biblioteca como un **sistema**: tiene **recursos**, los transforma mediante **procesos** en **productos y servicios**, y eso produce **resultados** en los usuarios. Es la misma idea de entradas y salidas de la potencia del sistema (T6S2).
+Una web no es una carpeta de trabajos sueltos. Tiene que leerse **de principio a fin como un razonamiento**: conocemos la organización, describimos su sistema de información, lo evaluamos y, a partir de esa evaluación, proponemos cómo medirlo y seguirlo.
 
 ```{mermaid}
 flowchart LR
-    A["Recursos<br/>presupuesto, personal,<br/>colección, puestos"] --> B["Procesos<br/>tiempos, plazos,<br/>errores"]
-    B --> C["Productos y servicios<br/>préstamos, consultas,<br/>cursos"]
-    C --> D["Resultados<br/>satisfacción,<br/>uso, aplicación"]
+    A["La organización<br/>quién es, contexto"] --> B["Su sistema de información<br/>servicios, procesos, flujos"]
+    B --> C["Calidad y evaluación<br/>instrumento, normas,<br/>benchmarking"]
+    C --> D["Indicadores<br/>qué medimos y por qué"]
+    D --> E["Dashboard<br/>seguimiento para decidir"]
+    E --> F["Conclusiones<br/>qué hemos aprendido,<br/>qué recomendamos"]
 ```
 
-Vuestro Excel ya tiene esa información: es la columna **`nivel`** (recurso, proceso, producto o resultado). Basta con ordenar el dashboard siguiendo esa columna.
+El **menú** es el índice de esa historia. Si alguien lee solo los títulos del menú, debería entender de qué va la web.
 
-Un boceto con el ejemplo de EC3metrics del T6S1:
+::: consejo
+**Comprobad:**
 
-| Recursos | Procesos | Productos y servicios | Resultados |
-|----|----|----|----|
-| Horas de consultoría por cliente | % de expedientes con subsanación (meta ≤ 5%) | Informes por consultor | % de asistentes que aplican lo aprendido (meta ≥ 60%) |
-| | % de informes en plazo (meta ≥ 90%) | Asistentes por curso | % de revistas indexadas en 2 años (meta ≥ 30%) |
-
-Leído de izquierda a derecha cuenta una historia: **con qué contamos, cómo trabajamos, qué hacemos y qué consigue**. Si los resultados van mal, el dashboard permite buscar la causa hacia la izquierda.
-
-No es la única organización posible: también se puede ordenar **por servicio** (Préstamo, Espacios, Formación...). Lo importante es que el orden **responda a una lógica y se explique**.
-
-## Pedirle a la IA un dashboard bien diseñado
-
-La IA no aplica estas pautas si no se las pedís, y aun pidiéndoselas se le olvidan. Dos consejos:
-
-**1. Incluid los requisitos de diseño en el prompt**, no solo los datos:
-
-> Construye un Quarto dashboard (`format: dashboard`) en R que lea `indicadores.xlsx` (columnas: ...). Organiza los indicadores en columnas según la variable `nivel`: recurso, proceso, producto, resultado. Cada indicador debe mostrar su meta y su fuente. Usa gris por defecto y color solo para indicar si se cumple la meta, acompañado de un icono. Sin 3D ni velocímetros. Las barras empiezan en 0. Añade una nota al pie con el periodo, el ámbito (Colegio Máximo) y un enlace a las fichas de los indicadores. No escribas datos en el código.
-
-**2. Revisad el resultado con la lista de comprobación** (en la tarea) y pedid los cambios **uno a uno**: «la tarjeta de satisfacción no indica la escala», «el gráfico de ocupación no empieza en 0». Es más eficaz que un «mejóralo».
-
-## Cómo trabajamos hoy
-
-| Tiempo | Qué | Quién |
-|----|----|----|
-| 20 min | **Puesta en común**: cada una enseña su dashboard de la S2 (2 min) y el grupo lo pasa por las tres preguntas | Todo el grupo |
-| 20 min | **Boceto común** en papel: qué 5-7 indicadores, en qué orden y por qué | Todo el grupo, cierra Coordinación |
-| 40 min | **Integración** del dashboard del grupo con IA | Una persona integra |
-| 20 min | **Revisión** con *issues* en GitHub y corrección | Las demás revisan; quien integra corrige |
-
-Mientras una integra, las demás no esperan: preparan los textos de las notas, comprueban los números contra el Excel y aplican la prueba del desconocido con otros grupos.
-
-### Cómo abrir un *issue* de revisión
-
-En el repositorio del grupo, pestaña **Issues → New issue**:
-
-- **Título**: el criterio entre corchetes y el problema. `[Interpretable] La tarjeta de satisfacción no indica la escala`
-- **Descripción**: qué veis, por qué es un problema y una propuesta concreta.
-
-Quien integra lo corrige y **cierra el issue** con un comentario que diga qué ha cambiado.
-
-## Tarea: el dashboard de la Biblioteca del Colegio Máximo
-
-::: ejercicio
-**Paso 1. El boceto (en grupo)**
-
-En la wiki, bajo el encabezado **T7S3**, subid una foto del boceto y explicad en un párrafo:
-
-- Qué indicadores habéis elegido y por qué esos.
-- Cómo habéis organizado la pantalla (por nivel, por servicio...) y por qué.
-
-**Paso 2. El dashboard (una integra, todas participan)**
-
-Un único `dashboard.qmd` en la web del grupo que:
-
-- Lea los datos de vuestro Excel, sin datos escritos a mano.
-- Muestre entre 5 y 7 indicadores, organizados según vuestro boceto.
-- Cumpla la lista de comprobación.
-
-Documentad en la wiki los **prompts** usados, tal cual.
-
-**Paso 3. La revisión (individual)**
-
-Cada una que no ha integrado abre **al menos un *issue*** con el formato de arriba. Quien integra los corrige y los cierra.
-
-**Lista de comprobación**
-
-*Inteligible*
-
-- [ ] ¿Entre 5 y 7 indicadores, en una pantalla?
-- [ ] ¿Lo importante arriba y lo relacionado junto?
-- [ ] ¿Títulos que dicen qué se pregunta?
-- [ ] ¿Sin 3D, velocímetros ni decoración?
-
-*Transparente*
-
-- [ ] ¿Cada indicador con su fuente?
-- [ ] ¿Periodo, ámbito y fecha de actualización visibles?
-- [ ] ¿Enlaces a las fichas y al Excel?
-
-*Interpretable*
-
-- [ ] ¿Cada indicador con su referencia y su sentido claro?
-- [ ] ¿El color significa siempre lo mismo y va acompañado de icono o texto?
-- [ ] ¿Rupturas, huecos y limitaciones avisados?
-- [ ] ¿Los números coinciden con los del Excel?
-
-**Entrega.** Boceto y prompts en la wiki, dashboard en la web e *issues* en el repositorio. Commit antes de que acabe la clase.
+- [ ] ¿Cada página tiene un sitio claro en la historia?
+- [ ] ¿El orden del menú sigue la lógica del razonamiento?
+- [ ] ¿Las secciones del menú agrupan páginas que van juntas?
+- [ ] ¿Hay páginas que no aparecen en el menú? (existen, pero nadie llega a ellas)
+- [ ] ¿Hay una página de conclusiones que cierre la historia?
 :::
 
-## Lo que viene
+## Navegación
 
-Este dashboard es la pieza central de vuestra **presentación del caso práctico del 21 de diciembre**. Tenéis hasta entonces para pulirlo, pero lo que entreguéis hoy es lo que cuenta para la mini-entrega.
+Una página a la que no se puede llegar **no existe** para el lector. Y un enlace que lleva a un error hace desconfiar de todo lo demás.
+
+| Qué revisar | Cómo detectarlo |
+|----|----|
+| **Enlaces rotos** (en el menú o dentro de las páginas) | Al renderizar, Quarto avisa: `WARN: Unable to resolve link target: ...`. Leed esos avisos, no los ignoréis |
+| **Páginas fuera del menú** | Quarto **no avisa**: las genera igual. Comparad la lista de ficheros `.qmd` con lo que aparece en `_quarto.yml` |
+| **Títulos del menú** | Leedlos en voz alta: ¿dicen qué hay dentro? ¿tienen erratas? |
+| **La web publicada** | Abridla y **clicad todo**, como haría un visitante |
+
+En el `_quarto.yml`, cada ruta tiene que coincidir **exactamente** con la carpeta y el fichero (mayúsculas, espacios y tildes incluidos), y las páginas de cada sección van bajo `contents:` (en plural):
+
+```yaml
+website:
+  sidebar:
+    contents:
+      - section: "La organización"
+        contents:
+          - href: organizacion/presentacion.qmd
+            text: "Presentación"
+          - href: organizacion/contexto.qmd
+            text: "Contexto"
+```
+
+## Ficheros y carpetas
+
+El nombre de un fichero acaba en la **dirección web** de la página. Si tiene espacios, la dirección se llena de `%20` al compartirla; si mezcla mayúsculas, un enlace escrito a mano puede fallar en el servidor.
+
+| Mejor no | Mejor así | Por qué |
+|----|----|----|
+| `sesion1.qmd`, `t2s3.qmd` | `contexto.qmd` | El nombre dice qué contiene, no cuándo se hizo |
+| `evaluacion del sistema/` | `evaluacion/` | Sin espacios |
+| `diseño-encuesta.qmd` | `diseno-encuesta.qmd` | Sin tildes ni eñes |
+| `Benchmarking_Final_v2.qmd` | `benchmarking.qmd` | Minúsculas, sin versiones en el nombre (para eso está Git) |
+| `paginanuevaprueba.qmd` | `indicadores.qmd` | Corto y descriptivo |
+
+Cambiar el nombre de un fichero obliga a actualizar el menú y **todos los enlaces** que apuntan a él. Hacedlo una vez, bien, y renderizad para comprobar los avisos.
+
+## Cada página
+
+Cada página debería poder leerse **sola**, aunque alguien llegue a ella desde un buscador.
+
+| Elemento | Qué tiene que hacer |
+|----|----|
+| **Título** | Decir de qué va la página. Igual (o casi) que en el menú |
+| **Entradilla** | 1-2 frases al principio: qué es esto y por qué está aquí |
+| **Estructura** | Encabezados que permitan escanear la página |
+| **Formato** | Coherente con el resto: mismos niveles de encabezado, mismo estilo de tablas y figuras |
+| **Cierre** | Una conclusión breve y, si procede, un enlace a la página siguiente |
+
+## El contenido
+
+| Comprobación | Ejemplo de problema |
+|----|----|
+| **Fuentes citadas y enlazadas** | «Según los datos de la biblioteca...» ¿qué datos? ¿dónde están? |
+| **Datos con fecha y ámbito** | Una cifra sin año, o sin decir si es de la sede o de toda la red |
+| **Consistencia entre páginas** | Un servicio que se llama distinto en dos páginas; dos cifras distintas para lo mismo |
+| **Nada de relleno genérico** | Párrafos de IA que valen para cualquier organización y no dicen nada de esta |
+| **Nada de teoría copiada** | La definición de calidad ya está en los apuntes; aquí va **su aplicación** al caso |
+| **Ortografía y erratas** | Pasad un corrector; leed los títulos con especial cuidado |
+
+::: bonus
+🤔 **La prueba del relleno.** Coged un párrafo y cambiad el nombre de la organización por el de otra. Si sigue siendo verdad, ese párrafo no aporta nada al caso.
+:::
+
+## Indicadores y dashboard dentro de la web
+
+Los indicadores y el dashboard no son un añadido final: son la **consecuencia** de todo lo anterior. Tienen que verse conectados:
+
+```{mermaid}
+flowchart LR
+    A["Diagnóstico<br/>(evaluación, benchmarking)"] -->|"de aquí salen<br/>los objetivos"| B["Fichas de<br/>indicadores"]
+    B -->|"definen"| C["Dashboard"]
+    D["Datos<br/>(Excel)"] -->|"alimentan"| C
+    C -.->|"enlaza a"| B
+    C -.->|"enlaza a"| D
+```
+
+- [ ] ¿Se entiende **por qué** se han elegido esos indicadores? (¿qué problema o qué objetivo del diagnóstico atiende cada uno?)
+- [ ] ¿Las fichas están en la web, en una página propia?
+- [ ] ¿El dashboard enlaza a las fichas y a los datos?
+- [ ] ¿Los datos se pueden **descargar**?
+- [ ] ¿El dashboard cumple la lista de comprobación de la [sesión 2](sesion2.qmd)?
+
+## La portada
+
+La portada (`index.qmd`) es lo primero que se ve. Tiene que responder a cuatro preguntas:
+
+| Pregunta | Ejemplo |
+|----|----|
+| **¿Qué es esta web?** | «Análisis y evaluación del sistema de información de la Biblioteca X» |
+| **¿Quién la ha hecho y en qué contexto?** | Autoras, asignatura, universidad, curso |
+| **¿Cómo está organizada?** | Un pequeño mapa: qué hay en cada sección y en qué orden leerla |
+| **¿Está actualizada?** | Fecha de la última actualización |
+
+## Accesibilidad y acabado
+
+Lo visto para el dashboard en la [sesión 2](sesion2.qmd) vale para toda la web:
+
+- **Texto alternativo** en todas las imágenes: `![](imagen.png){fig-alt="Descripción de la imagen"}`.
+- **Abridla en el móvil**: ¿se leen las tablas? ¿se ven las imágenes?
+- **Contraste suficiente** entre texto y fondo.
+- **Imágenes con fuente**: si no son vuestras, de dónde salen.
+
+## Cómo revisar
+
+Quien escribe una página no ve sus propios fallos. **Revisad páginas que no hayáis escrito vosotras**, con esta lista:
+
+::: consejo
+**Estructura y navegación**
+
+- [ ] ¿La web cuenta una historia de principio a fin?
+- [ ] ¿Todas las páginas están en el menú, en un orden lógico?
+- [ ] ¿Quarto renderiza sin avisos de enlaces rotos?
+- [ ] ¿Los títulos del menú son descriptivos y sin erratas?
+- [ ] ¿Ficheros y carpetas sin espacios, tildes ni mayúsculas?
+
+**Cada página**
+
+- [ ] ¿Título claro y entradilla de 1-2 frases?
+- [ ] ¿Formato coherente con el resto de la web?
+- [ ] ¿Se sabe para quién está escrita?
+
+**Contenido**
+
+- [ ] ¿Fuentes citadas y enlazadas?
+- [ ] ¿Datos con fecha y ámbito?
+- [ ] ¿Nombres y cifras iguales en todas las páginas?
+- [ ] ¿Sin relleno genérico ni teoría copiada?
+- [ ] ¿Sin erratas?
+
+**Indicadores y dashboard**
+
+- [ ] ¿Se ve de dónde salen los indicadores?
+- [ ] ¿Fichas, dashboard y datos enlazados entre sí?
+
+**Portada y acabado**
+
+- [ ] ¿La portada dice qué es, quién, cómo se organiza y cuándo se actualizó?
+- [ ] ¿Imágenes con texto alternativo y fuente?
+- [ ] ¿Se lee bien en el móvil?
+:::
