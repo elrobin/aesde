@@ -1,0 +1,849 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+%
+\documentclass[
+  letterpaper,
+  DIV=11,
+  numbers=noendperiod]{scrartcl}
+
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math}
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else  
+    % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+% Make \paragraph and \subparagraph free-standing
+\makeatletter
+\ifx\paragraph\undefined\else
+  \let\oldparagraph\paragraph
+  \renewcommand{\paragraph}{
+    \@ifstar
+      \xxxParagraphStar
+      \xxxParagraphNoStar
+  }
+  \newcommand{\xxxParagraphStar}[1]{\oldparagraph*{#1}\mbox{}}
+  \newcommand{\xxxParagraphNoStar}[1]{\oldparagraph{#1}\mbox{}}
+\fi
+\ifx\subparagraph\undefined\else
+  \let\oldsubparagraph\subparagraph
+  \renewcommand{\subparagraph}{
+    \@ifstar
+      \xxxSubParagraphStar
+      \xxxSubParagraphNoStar
+  }
+  \newcommand{\xxxSubParagraphStar}[1]{\oldsubparagraph*{#1}\mbox{}}
+  \newcommand{\xxxSubParagraphNoStar}[1]{\oldsubparagraph{#1}\mbox{}}
+\fi
+\makeatother
+
+
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\def\maxwidth{\ifdim\Gin@nat@width>\linewidth\linewidth\else\Gin@nat@width\fi}
+\def\maxheight{\ifdim\Gin@nat@height>\textheight\textheight\else\Gin@nat@height\fi}
+\makeatother
+% Scale images if necessary, so that they will not overflow the page
+% margins by default, and it is still possible to overwrite the defaults
+% using explicit options in \includegraphics[width, height, ...]{}
+\setkeys{Gin}{width=\maxwidth,height=\maxheight,keepaspectratio}
+% Set default figure placement to htbp
+\makeatletter
+\def\fps@figure{htbp}
+\makeatother
+
+\KOMAoption{captions}{tableheading}
+\makeatletter
+\@ifpackageloaded{tcolorbox}{}{\usepackage[skins,breakable]{tcolorbox}}
+\@ifpackageloaded{fontawesome5}{}{\usepackage{fontawesome5}}
+\definecolor{quarto-callout-color}{HTML}{909090}
+\definecolor{quarto-callout-note-color}{HTML}{0758E5}
+\definecolor{quarto-callout-important-color}{HTML}{CC1914}
+\definecolor{quarto-callout-warning-color}{HTML}{EB9113}
+\definecolor{quarto-callout-tip-color}{HTML}{00A047}
+\definecolor{quarto-callout-caution-color}{HTML}{FC5300}
+\definecolor{quarto-callout-color-frame}{HTML}{acacac}
+\definecolor{quarto-callout-note-color-frame}{HTML}{4582ec}
+\definecolor{quarto-callout-important-color-frame}{HTML}{d9534f}
+\definecolor{quarto-callout-warning-color-frame}{HTML}{f0ad4e}
+\definecolor{quarto-callout-tip-color-frame}{HTML}{02b875}
+\definecolor{quarto-callout-caution-color-frame}{HTML}{fd7e14}
+\makeatother
+\makeatletter
+\@ifpackageloaded{caption}{}{\usepackage{caption}}
+\AtBeginDocument{%
+\ifdefined\contentsname
+  \renewcommand*\contentsname{Tabla de contenidos}
+\else
+  \newcommand\contentsname{Tabla de contenidos}
+\fi
+\ifdefined\listfigurename
+  \renewcommand*\listfigurename{Listado de Figuras}
+\else
+  \newcommand\listfigurename{Listado de Figuras}
+\fi
+\ifdefined\listtablename
+  \renewcommand*\listtablename{Listado de Tablas}
+\else
+  \newcommand\listtablename{Listado de Tablas}
+\fi
+\ifdefined\figurename
+  \renewcommand*\figurename{Figura}
+\else
+  \newcommand\figurename{Figura}
+\fi
+\ifdefined\tablename
+  \renewcommand*\tablename{Tabla}
+\else
+  \newcommand\tablename{Tabla}
+\fi
+}
+\@ifpackageloaded{float}{}{\usepackage{float}}
+\floatstyle{ruled}
+\@ifundefined{c@chapter}{\newfloat{codelisting}{h}{lop}}{\newfloat{codelisting}{h}{lop}[chapter]}
+\floatname{codelisting}{Listado}
+\newcommand*\listoflistings{\listof{codelisting}{Listado de Listados}}
+\makeatother
+\makeatletter
+\makeatother
+\makeatletter
+\@ifpackageloaded{caption}{}{\usepackage{caption}}
+\@ifpackageloaded{subcaption}{}{\usepackage{subcaption}}
+\makeatother
+
+\ifLuaTeX
+\usepackage[bidi=basic]{babel}
+\else
+\usepackage[bidi=default]{babel}
+\fi
+\babelprovide[main,import]{spanish}
+% get rid of language-specific shorthands (see #6817):
+\let\LanguageShortHands\languageshorthands
+\def\languageshorthands#1{}
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\usepackage{bookmark}
+
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same} % disable monospaced font for URLs
+\hypersetup{
+  pdftitle={El contexto de la organización},
+  pdflang={es},
+  colorlinks=true,
+  linkcolor={blue},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={Blue},
+  pdfcreator={LaTeX via pandoc}}
+
+
+\title{El contexto de la organización}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+
+\begin{tcolorbox}[enhanced jigsaw, opacitybacktitle=0.6, colback=white, breakable, bottomrule=.15mm, coltitle=black, arc=.35mm, toprule=.15mm, opacityback=0, bottomtitle=1mm, title=\textcolor{quarto-callout-note-color}{\faInfo}\hspace{0.5em}{Objetivos de la sesión}, leftrule=.75mm, left=2mm, colbacktitle=quarto-callout-note-color!10!white, toptitle=1mm, colframe=quarto-callout-note-color-frame, titlerule=0mm, rightrule=.15mm]
+
+Al terminar esta sesión deberíais ser capaces de:
+
+\begin{itemize}
+\tightlist
+\item
+  Explicar por qué no se puede evaluar un sistema de información sin
+  conocer antes el contexto de la organización a la que sirve.
+\item
+  Distinguir entre cuestiones \textbf{internas} y \textbf{externas} y
+  entre \textbf{competencia directa} y \textbf{amenazas del entorno}.
+\item
+  Interpretar lo que piden los apartados 4.1 y 4.2 de la ISO 9001:2026 y
+  lo que \textbf{no} piden.
+\item
+  Aplicar tres herramientas sencillas de análisis del contexto: PESTEL,
+  DAFO y la matriz de poder e interés.
+\item
+  Situar la vigilancia como el mecanismo que mantiene vivo el análisis
+  del contexto.
+\end{itemize}
+
+\end{tcolorbox}
+
+\subsection{¿Qué es el contexto de la
+organización?}\label{quuxe9-es-el-contexto-de-la-organizaciuxf3n}
+
+Para ello deberemos de irnos a la norma
+\href{https://elrobin.github.io/aesde/lecturas/UNE-EN_ISO_9000=2026.pdf}{ISO
+9000} donde aparecen las definiciones relacionadas con la gestión de la
+calidad y la
+\href{https://elrobin.github.io/aesde/lecturas/UNE-EN_ISO_9001=2026.pdf}{ISO
+9001} donde indica cómo auditar la calidad de una organización.
+
+\begin{description}
+\item[\textbf{Contexto}]
+La organización debe determinar las \textbf{cuestiones externas e
+internas} que son pertinentes para su propósito y su dirección
+estratégica y que afectan a su capacidad para lograr los resultados
+previstos de su sistema de gestión de la calidad.
+\end{description}
+
+También indica que ``la organización debe determinar si el cambio
+climático es una cuestión pertinente''. Por último ``debe realizar el
+seguimiento y la revisión de la información sobre estas cuestiones
+externas e internas''.
+
+Hasta ahora hemos mirado casi siempre \textbf{hacia dentro}:
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Tema 1} - Describimos el sistema de información de la
+  organizaicón
+\item
+  \textbf{Tema 2} - Nos preguntamos por la calidad del sistema
+\item
+  \textbf{Tema 3} - Auditamos el sistema contra la ISO 9001.
+\item
+  \textbf{Tema 4} - El único momento en el que nos asomamos a otras
+  organizaciones, aunque con el fin de comparar procesos, servicios y
+  productos.
+\end{itemize}
+
+En este caso no se trata de medir una brecha con respecto a otras
+organizaciones que se toman de referencia, sino de identificar factores
+que puedan afectar a la organización tanto en positivo como en negativo.
+
+En este sentido es importante tener en mente los siguientes aspectos:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Partes interesadas.} Identificar a las partes interesadas que
+  son pertinentes para el sistema y comprender cuáles son sus
+  necesidades y expectativas
+\item
+  \textbf{Tiempo}. Tener en cuenta que las cuestiones internas y
+  externas cambian con el tiempo.
+\item
+  \textbf{Alcance}. En el caso de que una organización sea parte de una
+  entidad mayor, delimitar los límites competenciales
+\item
+  \textbf{Riesgo/Oportunidad}. Identificar los riesgos y oportunidades
+  que se presentan y contrastarlos con las fortalezas y debilidades del
+  sistema.
+\end{enumerate}
+
+\includegraphics[width=8.53in,height=1.79in]{sesion1_files/figure-latex/mermaid-figure-1.png}
+
+\begin{quote}
+\textbf{¿Qué factores identificáis que puedan afectar a la biblioteca
+del Colegio Máximo?}
+\end{quote}
+
+\begin{center}
+\includegraphics[width=4.8125in,height=\textheight]{../images/t5-amenazas.png}
+\end{center}
+
+\subsection{Contexto externo e
+interno}\label{contexto-externo-e-interno}
+
+\subsubsection{El caso de la Encyclopaedia
+Britannica}\label{el-caso-de-la-encyclopaedia-britannica}
+
+\begin{quote}
+¿Sabéis qué es la \emph{Encyclopaedia Britannica}?
+\end{quote}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.1274}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.8726}}@{}}
+\toprule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\includegraphics[width=2.22917in,height=\textheight]{../images/t5-britannica.png}
+& \begin{minipage}[t]{\linewidth}\raggedright
+La \emph{Encyclopaedia Britannica} se publicó por primera vez en
+Edimburgo en 1768. En marzo de 2012 anunció que dejaba de imprimirse
+después de \textbf{244 años}. Por entonces la edición impresa suponía
+menos del 1\% de sus ingresos.
+
+La explicación habitual es que \textbf{la mató Wikipedia}, nacida en
+2001. Pero en un artículo de \emph{Wired} de 2012 titulado
+\href{https://www.wired.com/2012/03/wikipedia-didnt-kill-brittanica-windows-did/}{\emph{Wikipedia
+Didn't Kill Britannica. Windows Did}}, sostiene que se trata de un error
+de cálculo que llegó mucho antes:
+
+\begin{itemize}
+\item
+  Microsoft había ofrecido a Britannica hacer una versión para ordenador
+  en los años 80 que Britannica rechazó.
+\item
+  En 1993, Microsoft lanzó su propia enciclopedia, \textbf{Encarta}, que
+  se vendía en CD.
+\item
+  Una vez la gente se acostumbró a consultar la enciclopedia a través
+  del ordenador, la Britannica tenía ya sus días contados. Wikipedia
+  llegó después.
+\end{itemize}
+
+Lo curioso es que la propia Encarta duró solo 17 años: Microsoft la
+cerró en 2009. El caso español sería la Espasa, otro viejo clásico de
+las casas.
+\end{minipage} \\
+\end{longtable}
+
+\begin{tcolorbox}[enhanced jigsaw, opacitybacktitle=0.6, colback=white, breakable, bottomrule=.15mm, coltitle=black, arc=.35mm, toprule=.15mm, opacityback=0, bottomtitle=1mm, title=\textcolor{quarto-callout-important-color}{\faExclamation}\hspace{0.5em}{Lo que nos enseña Britannica}, leftrule=.75mm, left=2mm, colbacktitle=quarto-callout-important-color!10!white, toptitle=1mm, colframe=quarto-callout-important-color-frame, titlerule=0mm, rightrule=.15mm]
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{La amenaza no siempre es un competidor del mismo tipo.}
+  Britannica se medía con otras enciclopedias impresas. El cambio vino
+  de una \textbf{tecnología} (el ordenador personal) y de un
+  \textbf{cambio social} (la información gratuita y colaborativa).
+\item
+  \textbf{El entorno cambia más deprisa que la organización.} Doscientos
+  años de éxito no protegen de veinte años de cambio.
+\item
+  \textbf{La misma lógica se aplica a una biblioteca.} Si Britannica
+  solo hubiera vigilado a otras enciclopedias, habría estado mirando en
+  la dirección equivocada. ¿A quién vigila una biblioteca universitaria?
+\end{enumerate}
+
+\end{tcolorbox}
+
+\subsubsection{El caso de Kodak}\label{el-caso-de-kodak}
+
+En diciembre de 1975, un ingeniero de Kodak de 24 años, \textbf{Steven
+Sasson}, construyó la primera cámara digital autónoma. Pesaba 3,6 kilos,
+hacía fotos de 100 × 100 píxeles en blanco y negro y tardaba 23 segundos
+en guardar cada imagen en una cinta de casete.
+
+\url{https://vimeo.com/22180298}
+
+\emph{Inventor Portrait: Steven Sasson} (David Friedman, 2011). Unos
+tres minutos.
+
+Pero Kodak vivía de vender carretes y revelarlos y vieron en la cámara
+digital una amenaza a su negocio.
+
+\begin{quote}
+\emph{{[}M{]}anagement' reaction was, that's cute -- but don't tell
+anyone about it.'}
+\end{quote}
+
+En
+\href{https://chunkamui.medium.com/how-kodak-failed-e1f929e12aa7}{este
+artículo} cuentan las razones por las que Kodak acabó fracasando y
+quebrando en 2012.
+
+\begin{itemize}
+\tightlist
+\item
+  A principios de los 80, Kodak encargó un estudio de mercado que
+  concluyó que tenía unos diez años para prepararse para la fotografía
+  digital. Identificó bien el factor externo
+\item
+  En lugar de verlo como oportunidad, lo identificó como amenaza a su
+  modelo de negocio.
+\item
+  Cuando apostó por lo digital, llegó a liderar la venta de cámaras
+  digitales en Estados Unidos en 2004 y 2005.
+\item
+  En 2007 otra nueva tecnología, el \emph{iPhone}, le comió la tostada
+  otra vez.
+\item
+  En enero de 2012 se declaró en quiebra. Ahora Kodak es mucho más
+  pequeña y se dedica a la impresión comercial.
+\end{itemize}
+
+El problema no fue tanto la falta de información como la
+\textbf{incapacidad de la organización para actuar sobre ella}: su
+cultura, su modelo de negocio y sus incentivos. Es decir,
+\textbf{cuestiones internas}.
+
+Las dos historias se complementan:
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2267}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.4133}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3533}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Britannica
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Kodak
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\textbf{Qué falló} & Mirar fuera en la dirección equivocada & Ver el
+cambio y no reaccionar \\
+\textbf{Tipo de cuestión} & Sobre todo \textbf{externa}: tecnología,
+hábitos sociales & Sobre todo \textbf{interna}: cultura, modelo de
+negocio \\
+\textbf{Pregunta para la biblioteca} & ¿Qué cambios fuera del sector
+pueden vaciar nuestras salas? & ¿Qué sabemos ya que no estamos
+usando? \\
+\end{longtable}
+
+\subsection{La novedad: el cambio
+climático}\label{la-novedad-el-cambio-climuxe1tico}
+
+Una de las grandes novedades de la ISO 9001:2026 es la inclusión de la
+frase \textbf{determinar si el cambio climático es una cuestión
+pertinente}. Y también cuando indica que las partes interesadas
+pertinentes \textbf{pueden tener requisitos relacionados con el cambio
+climático}.
+
+\textbf{No} obliga a tener un plan climático ni a medir la huella de
+carbono. Solo obliga a \textbf{decidir si es pertinente} y a poder
+justificarlo.
+
+\begin{quote}
+¿Qué tiene que ver el cambio climático con la Biblioteca del Colegio
+Máximo? ¿Es pertinente o no?
+\end{quote}
+
+\subsection{Necesidades y expectativas de las partes
+interesadas}\label{necesidades-y-expectativas-de-las-partes-interesadas}
+
+Tres ideas clave:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{No hay que ser exhaustivo.} Solo lo que es \emph{pertinente} y
+  \emph{afecta a los resultados}.
+\item
+  \textbf{Hay cuestiones internas y externas, positivas y negativas.} El
+  que sean positivas o negativas también depende de cómo se encaren.
+\end{enumerate}
+
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+Contexto externo & Contexto interno \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Legal & Dirección estratégica \\
+Tecnológico & Valores \\
+Competitivo & Cultura \\
+De mercado & Recursos \\
+Cultural & Conocimientos \\
+Político & Desempeño \\
+Social & \\
+Económico & \\
+Ambiental & \\
+\end{longtable}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{2}
+\tightlist
+\item
+  \textbf{Es necesaria una vigilancia constante.} Lo que hoy puede no
+  ser una oportunidad o amenaza, mañana sí, aquí es donde entra el
+  concepto de \textbf{Vigilancia}.
+\end{enumerate}
+
+\subsubsection{Definiciones de la ISO
+9000}\label{definiciones-de-la-iso-9000}
+
+\begin{description}
+\item[\textbf{Parte interesada}]
+La persona u organización que puede \textbf{afectar}, \textbf{verse
+afectada} o \textbf{percibirse como afectada} por una decisión o
+actividad. La ISO 9001 pide determinar tres cosas:
+\end{description}
+
+\begin{enumerate}
+\def\labelenumi{\alph{enumi})}
+\item
+  las partes interesadas que son \textbf{pertinentes} para el sistema de
+  gestión de la calidad;
+\item
+  los \textbf{requisitos pertinentes} de estas partes interesadas;
+\item
+  \textbf{cuáles de estos requisitos se abordarán} mediante el sistema
+  de gestión de la calidad.
+\end{enumerate}
+
+El punto c) es importante: la organización no está obligada a atender
+todo lo que cada parte interesada quiera, pero sí a \textbf{decidir
+conscientemente} qué atiende y qué no. Y, tiene que hacer
+\textbf{seguimiento y revisión} de esta información, porque las partes
+interesadas y sus requisitos también cambian.
+
+\subsection{Herramientas para analizar el
+contexto}\label{herramientas-para-analizar-el-contexto}
+
+Hay tres herramientas que casi todas las organizaciones emplean para
+analizar el contexto al tratarse de herramientas sencillas que y
+complementarias:
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{PESTEL} sirve para \textbf{ordenar el entorno externo}. Es una
+  lista de comprobación que obliga a repasar todas sus dimensiones
+  (política, económica, social, tecnológica, ecológica y legal) para no
+  dejarse ninguna fuera.
+\item
+  \textbf{DAFO} sirve para \textbf{cruzar lo externo con lo interno}.
+  Toma las oportunidades y amenazas del entorno, muchas de ellas
+  detectadas con el PESTEL, y las pone frente a las fortalezas y
+  debilidades de la propia organización.
+\item
+  \textbf{Matriz de poder e interés} que sirve para medir hasta qué
+  punto ese factor \textbf{es prioritario o no en base a la parte
+  interesada} a la que le afecta.
+\end{itemize}
+
+Dicho de otro modo: el PESTEL nos ayuda a ver qué pasa fuera, y la DAFO
+a decidir qué significa eso para nosotros.
+
+\subsubsection{PESTEL}\label{pestel}
+
+PESTEL es una lista de comprobación para no olvidarse de ninguna
+dimensión del entorno externo. Para cada dimensión nos hacemos una
+pregunta y buscamos qué factores concretos afectan a nuestra
+organización.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.0776}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2672}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.6509}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Dimensión
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Pregunta
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Ejemplo
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\textbf{P}olítica & ¿Qué decisiones de gobiernos e instituciones nos
+afectan? & Una cooperativa de aceite ve cómo los aranceles de un país
+importador encarecen sus exportaciones y la obligan a buscar otros
+mercados \\
+\textbf{E}conómica & ¿Cómo evolucionan costes y presupuestos? & Una
+inmobiliaria pierde compradores cuando la subida de los tipos de interés
+encarece las hipotecas \\
+\textbf{S}ocial & ¿Cómo cambian los hábitos y la composición de la
+población? & Una farmacia de barrio recibe más demanda de servicios como
+la medición de la tensión o la entrega a domicilio por el envejecimiento
+de la población \\
+\textbf{T}ecnológica & ¿Qué tecnologías cambian la forma de producir o
+consumir? & Una agencia de traducción recibe menos encargos de
+traducción y más de revisión por la traducción automática con IA \\
+\textbf{E}cológica & ¿Qué condiciones ambientales nos afectan? & Una
+estación de esquí tiene que depender de la nieve artificial o buscar
+actividades de verano porque los inviernos traen menos nieve \\
+\textbf{L}egal & ¿Qué normas nos obligan? & Una plataforma de alquiler
+vacacional ve limitada su oferta por las restricciones municipales a los
+pisos turísticos \\
+\end{longtable}
+
+Si comparáis el PESTEL con la lista de la norma, veréis que la ISO 9001
+incluye tres dimensiones que el PESTEL no tiene: lo
+\textbf{competitivo}, lo \textbf{de mercado} y lo \textbf{cultural}.
+PESTEL mira el entorno general, pero no a quién compite con nosotros.
+
+\subsubsection{DAFO}\label{dafo}
+
+La DAFO (en inglés, SWOT) cruza las dos dimensiones del 4.1:
+
+\begin{longtable}[]{@{}lll@{}}
+\toprule\noalign{}
+& \textbf{Positivo} & \textbf{Negativo} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\textbf{Interno} & \textbf{F}ortalezas & \textbf{D}ebilidades \\
+\textbf{Externo} & \textbf{O}portunidades & \textbf{A}menazas \\
+\end{longtable}
+
+Es la herramienta más usada y la que más se usa \textbf{mal}. Dos
+errores típicos:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Confundir interno y externo.} «Hay mucha competencia» no es
+  una debilidad, es una amenaza. «No tenemos personal formado en datos»
+  no es una amenaza, es una debilidad.
+\item
+  \textbf{Quedarse en la lista.} Una DAFO solo sirve si después se
+  cruzan los cuadrantes: ¿qué fortaleza nos permite aprovechar esta
+  oportunidad?, ¿qué debilidad nos deja expuestos a esta amenaza? Ese
+  cruce es lo que la ISO 9001 llama, en el apartado 6.1, \textbf{riesgos
+  y oportunidades}.
+\end{enumerate}
+
+\subsubsection{La matriz de poder e
+interés}\label{la-matriz-de-poder-e-interuxe9s}
+
+Una vez hemos identificado los factores del entorno (PESTEL y lo hemos
+calificado con respecto a la organización (DAFO), toca priorizar con
+respecto a las partes interesadas que hemos identificado. Una forma
+clásica es la de cruzar dos preguntas: \textbf{¿cuánto poder tiene sobre
+nosotros?} y \textbf{¿cuánto le interesa lo que hacemos?}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.1006}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.4860}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.4078}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Poco interés}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Mucho interés}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\textbf{Mucho poder} & \textbf{Mantener satisfecha.} Puede afectarnos
+mucho aunque no esté pendiente de nosotros & \textbf{Gestionar de
+cerca.} Implicarla en las decisiones \\
+\textbf{Poco poder} & \textbf{Seguimiento mínimo.} Vigilar por si cambia
+de posición & \textbf{Mantener informada.} Suele ser buena aliada y
+fuente de información \\
+\end{longtable}
+
+\begin{tcolorbox}[enhanced jigsaw, opacitybacktitle=0.6, colback=white, breakable, bottomrule=.15mm, coltitle=black, arc=.35mm, toprule=.15mm, opacityback=0, bottomtitle=1mm, title=\textcolor{quarto-callout-note-color}{\faInfo}\hspace{0.5em}{Caso: la Universidad de California contra Elsevier}, leftrule=.75mm, left=2mm, colbacktitle=quarto-callout-note-color!10!white, toptitle=1mm, colframe=quarto-callout-note-color-frame, titlerule=0mm, rightrule=.15mm]
+
+\emph{¿Quién tiene más poder sobre una biblioteca universitaria: sus
+usuarios o sus proveedores?}
+
+\begin{itemize}
+\item
+  En febrero de 2019, la Universidad de California \textbf{canceló sus
+  suscripciones a Elsevier} después de meses de negociación. Pagaba unos
+  11 millones de dólares al año, el 25\% de su gasto en revistas. Pedía
+  dos cosas: bajar costes y que todo lo que publicaran sus autores en
+  Elsevier fuera en \textbf{acceso abierto} por defecto.
+\item
+  Elsevier ofreció algo parecido, pero con un aumento de los pagos del
+  80\%.
+\end{itemize}
+
+La negociación movilizó a muchas partes interesadas:
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{El proveedor} (Elsevier), con un poder enorme: controlaba el
+  acceso a revistas imprescindibles.
+\item
+  \textbf{El profesorado}, a través de su Senado Académico, que había
+  fijado los principios de acceso abierto. Parte del profesorado dejó de
+  revisar para revistas de Elsevier.
+\item
+  \textbf{Los usuarios} (estudiantes e investigadores), que se quedaban
+  sin acceso directo a lo nuevo.
+\item
+  \textbf{Otras universidades y consorcios}, que miraban el caso como
+  precedente. Las alemanas ya habían cancelado antes por el mismo
+  motivo.
+\end{itemize}
+
+En marzo de 2021, las dos partes firmaron un acuerdo de acceso abierto.
+
+\textbf{Para pensar:} ¿dónde colocaríais a cada una de estas partes
+interesadas en la matriz? ¿Cambió su posición durante el conflicto?
+
+\end{tcolorbox}
+
+\subsection{La vigilancia}\label{la-vigilancia}
+
+Para \textbf{hacer seguimiento y revisar} la información sobre el
+contexto se suelen emplear técnicas de \textbf{vigilancia}, que conviene
+distinguir de la \textbf{inteligencia}:
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2421}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3263}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.4211}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Vigilancia
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Inteligencia
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\textbf{Actitud} & Más pasiva: captar y filtrar & Activa: analizar y
+recomendar \\
+\textbf{Punto de partida} & Un área que interesa vigilar & Un problema o
+una decisión concreta \\
+\textbf{Resultado} & Información seleccionada & Información interpretada
+para decidir \\
+\end{longtable}
+
+La vigilancia tiene distintos tipos (tecnológica, competitiva,
+comercial, jurídica, del entorno\ldots) y un ciclo propio: identificar
+necesidades, buscar, analizar, difundir y usar. Todo eso se trabaja a
+fondo en la optativa
+\href{https://www.ugr.es/estudiantes/grados/grado-informacion-documentacion/vigilancia-tecnologica-inteligencia-competitiva/guia-docente}{\textbf{Vigilancia
+Tecnológica e Inteligencia Competitiva}}.
+
+Volvamos a la pregunta del principio:
+
+\begin{quote}
+\textbf{¿Qué factores identificáis que puedan afectar a la biblioteca
+del Colegio Máximo?} Distingue entre \emph{amenazas} y
+\emph{oportunidades.}
+\end{quote}
+
+\subsection{Tarea}\label{tarea}
+
+\textbf{No hace falta buscar información nueva.} En vuestra web ya
+tenéis buena parte del material: la Carta de Servicios, la Estrategia
+BUG 2024--2031, el Mapa de Alianzas, el CBUA, REBIUN\ldots{} Se trata de
+\textbf{reordenarlo} con las herramientas de hoy.
+
+\textbf{1. Cuestiones del contexto.} Una tabla de \textbf{5 filas como
+máximo}:
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.1217}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.1739}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2696}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.4174}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Cuestión
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Interna o externa
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Dimensión (PESTEL o interna)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+¿Fortaleza, debilidad, oportunidad o amenaza?
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+& & & \\
+\end{longtable}
+
+Al menos una cuestión tiene que referirse a un \textbf{competidor que no
+sea una biblioteca}.
+
+\textbf{2. Cambio climático.} Un párrafo: ¿es una cuestión pertinente
+para la biblioteca? Decidid sí o no y justificadlo. Las dos respuestas
+son válidas si están bien argumentadas.
+
+\textbf{3. Partes interesadas.} Una tabla de \textbf{5 filas como
+máximo}:
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.1638}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.4569}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.1724}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.1897}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Parte interesada
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Requisito pertinente ¿Qué espera de la biblioteca?
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Poder (alto/bajo)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Interés (alto/bajo)
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+& & & \\
+\end{longtable}
+
+Al menos una parte interesada \textbf{no} puede ser usuaria de la
+biblioteca.
+
+\textbf{Antes de dar la tarea por terminada}, comprobad:
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  ¿Cada celda tiene una justificación de una frase, no un párrafo?
+\item[$\square$]
+  ¿Ninguna cuestión interna aparece como amenaza u oportunidad, ni
+  ninguna externa como fortaleza o debilidad?
+\item[$\square$]
+  ¿Cada fila tiene una fuente identificable (autor o institución, fecha
+  y enlace)?
+\item[$\square$]
+  ¿La tabla de cuestiones incluye al menos un competidor que no sea una
+  biblioteca?
+\item[$\square$]
+  ¿Hay al menos una parte interesada que no sea usuaria?
+\end{itemize}
+
+\textbf{Entrega.} Commit al repositorio antes de que acabe la clase.
+
+
+
+
+\end{document}

@@ -1,0 +1,737 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+%
+\documentclass[
+  letterpaper,
+  DIV=11,
+  numbers=noendperiod]{scrartcl}
+
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math}
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else  
+    % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\ifLuaTeX
+  \usepackage{luacolor}
+  \usepackage[soul]{lua-ul}
+\else
+  \usepackage{soul}
+  
+\fi
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+% Make \paragraph and \subparagraph free-standing
+\makeatletter
+\ifx\paragraph\undefined\else
+  \let\oldparagraph\paragraph
+  \renewcommand{\paragraph}{
+    \@ifstar
+      \xxxParagraphStar
+      \xxxParagraphNoStar
+  }
+  \newcommand{\xxxParagraphStar}[1]{\oldparagraph*{#1}\mbox{}}
+  \newcommand{\xxxParagraphNoStar}[1]{\oldparagraph{#1}\mbox{}}
+\fi
+\ifx\subparagraph\undefined\else
+  \let\oldsubparagraph\subparagraph
+  \renewcommand{\subparagraph}{
+    \@ifstar
+      \xxxSubParagraphStar
+      \xxxSubParagraphNoStar
+  }
+  \newcommand{\xxxSubParagraphStar}[1]{\oldsubparagraph*{#1}\mbox{}}
+  \newcommand{\xxxSubParagraphNoStar}[1]{\oldsubparagraph{#1}\mbox{}}
+\fi
+\makeatother
+
+
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\def\maxwidth{\ifdim\Gin@nat@width>\linewidth\linewidth\else\Gin@nat@width\fi}
+\def\maxheight{\ifdim\Gin@nat@height>\textheight\textheight\else\Gin@nat@height\fi}
+\makeatother
+% Scale images if necessary, so that they will not overflow the page
+% margins by default, and it is still possible to overwrite the defaults
+% using explicit options in \includegraphics[width, height, ...]{}
+\setkeys{Gin}{width=\maxwidth,height=\maxheight,keepaspectratio}
+% Set default figure placement to htbp
+\makeatletter
+\def\fps@figure{htbp}
+\makeatother
+
+\KOMAoption{captions}{tableheading}
+\makeatletter
+\@ifpackageloaded{tcolorbox}{}{\usepackage[skins,breakable]{tcolorbox}}
+\@ifpackageloaded{fontawesome5}{}{\usepackage{fontawesome5}}
+\definecolor{quarto-callout-color}{HTML}{909090}
+\definecolor{quarto-callout-note-color}{HTML}{0758E5}
+\definecolor{quarto-callout-important-color}{HTML}{CC1914}
+\definecolor{quarto-callout-warning-color}{HTML}{EB9113}
+\definecolor{quarto-callout-tip-color}{HTML}{00A047}
+\definecolor{quarto-callout-caution-color}{HTML}{FC5300}
+\definecolor{quarto-callout-color-frame}{HTML}{acacac}
+\definecolor{quarto-callout-note-color-frame}{HTML}{4582ec}
+\definecolor{quarto-callout-important-color-frame}{HTML}{d9534f}
+\definecolor{quarto-callout-warning-color-frame}{HTML}{f0ad4e}
+\definecolor{quarto-callout-tip-color-frame}{HTML}{02b875}
+\definecolor{quarto-callout-caution-color-frame}{HTML}{fd7e14}
+\makeatother
+\makeatletter
+\@ifpackageloaded{caption}{}{\usepackage{caption}}
+\AtBeginDocument{%
+\ifdefined\contentsname
+  \renewcommand*\contentsname{Tabla de contenidos}
+\else
+  \newcommand\contentsname{Tabla de contenidos}
+\fi
+\ifdefined\listfigurename
+  \renewcommand*\listfigurename{Listado de Figuras}
+\else
+  \newcommand\listfigurename{Listado de Figuras}
+\fi
+\ifdefined\listtablename
+  \renewcommand*\listtablename{Listado de Tablas}
+\else
+  \newcommand\listtablename{Listado de Tablas}
+\fi
+\ifdefined\figurename
+  \renewcommand*\figurename{Figura}
+\else
+  \newcommand\figurename{Figura}
+\fi
+\ifdefined\tablename
+  \renewcommand*\tablename{Tabla}
+\else
+  \newcommand\tablename{Tabla}
+\fi
+}
+\@ifpackageloaded{float}{}{\usepackage{float}}
+\floatstyle{ruled}
+\@ifundefined{c@chapter}{\newfloat{codelisting}{h}{lop}}{\newfloat{codelisting}{h}{lop}[chapter]}
+\floatname{codelisting}{Listado}
+\newcommand*\listoflistings{\listof{codelisting}{Listado de Listados}}
+\makeatother
+\makeatletter
+\makeatother
+\makeatletter
+\@ifpackageloaded{caption}{}{\usepackage{caption}}
+\@ifpackageloaded{subcaption}{}{\usepackage{subcaption}}
+\makeatother
+
+\ifLuaTeX
+\usepackage[bidi=basic]{babel}
+\else
+\usepackage[bidi=default]{babel}
+\fi
+\babelprovide[main,import]{spanish}
+% get rid of language-specific shorthands (see #6817):
+\let\LanguageShortHands\languageshorthands
+\def\languageshorthands#1{}
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\usepackage{bookmark}
+
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same} % disable monospaced font for URLs
+\hypersetup{
+  pdftitle={El origen del `benchmarking'},
+  pdflang={es},
+  colorlinks=true,
+  linkcolor={blue},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={Blue},
+  pdfcreator={LaTeX via pandoc}}
+
+
+\title{El origen del `benchmarking'}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+
+\subsection{Definición}\label{definiciuxf3n}
+
+\emph{Benchmarking} significa básicamente comparar. Compararse con otros
+para mejorar es tan antiguo como las propias organizaciones. Desde la
+versión más extrema de compararse para copiar hasta otras maneras más
+éticas de comparación. Sin embargo, no será hasta finales de los 70,
+principios de los 80 que se formaliza dentro de las empresas.
+
+\subsubsection{El origen del término}\label{el-origen-del-tuxe9rmino}
+
+\emph{Benchmark} es un término que viene de la \textbf{topografía}. Los
+topógrafos tallaban en piedra (en iglesias, puentes o muros) una marca
+horizontal con una flecha debajo. En esa marca se encajaba un hierro en
+ángulo que servía de soporte, el \emph{bench}, para la mira de
+nivelación. Así se podía volver a medir exactamente desde el mismo punto
+años después. La palabra está documentada en este sentido desde 1838.
+
+\begin{figure}[H]
+
+{\centering \includegraphics[width=0.6\textwidth,height=\textheight]{../images/t4-benchmark-os.jpg}
+
+}
+
+\caption{Marca de nivelación de la Ordnance Survey británica en el
+contrafuerte de una iglesia. ©
+\href{https://www.geograph.org.uk/photo/6118353}{Richard Law}, licencia
+Creative Commons}
+
+\end{figure}%
+
+Lo interesante es que \textbf{la altura de cada marca no tiene valor por
+sí misma}: se calcula respecto a las marcas vecinas, en una red que
+parte de un punto de referencia fundamental (el nivel medio del mar). Un
+\emph{benchmark} es, literalmente, \hl{un punto de referencia con el que
+compararse}.
+
+\subsubsection{Las primeras comparativas entre
+organizaciones}\label{las-primeras-comparativas-entre-organizaciones}
+
+Una de las pioneras en establecer comparaciones con el fin de mejorar
+procesos y evaluar fue Florence Nightingale. En su libro \emph{Notes on
+Hospitals} (1859, 3.ª ed.~1863), Nightingale hizo dos cosas que hoy
+podríamos considerar como \emph{benchmarking}:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Comparó prácticas.} Analizó cómo se construían y gestionaban
+  los hospitales de Londres y de París (ventilación, distribución de las
+  salas, cocinas, lavanderías) y propuso modelos a imitar, como el
+  hospital Lariboisière de París.
+\item
+  \textbf{Comparó resultados.} Usó tasas de mortalidad para argumentar
+  que los hospitales de Londres eran mucho más peligrosos que los de
+  provincias.
+\end{enumerate}
+
+Al intentarlo se encontró con un problema: \hl{cada hospital registraba
+y clasificaba sus datos a su manera}, así que no había forma de
+compararlos. Por eso diseñó un \textbf{formulario estadístico uniforme}
+para hospitales, que presentó en el Congreso Internacional de
+Estadística de 1860.
+
+\begin{tcolorbox}[enhanced jigsaw, leftrule=.75mm, colback=white, opacitybacktitle=0.6, bottomtitle=1mm, arc=.35mm, coltitle=black, colbacktitle=quarto-callout-note-color!10!white, bottomrule=.15mm, toprule=.15mm, colframe=quarto-callout-note-color-frame, left=2mm, breakable, opacityback=0, rightrule=.15mm, toptitle=1mm, titlerule=0mm, title=\textcolor{quarto-callout-note-color}{\faInfo}\hspace{0.5em}{¿Quién fue Florence Nightingale?}]
+
+\textbf{Florence Nightingale} (Florencia, 1820 - Londres, 1910) es
+conocida como la fundadora de la enfermería moderna. Se hizo famosa
+durante la \textbf{Guerra de Crimea} (1853-1856), donde dirigió a las
+enfermeras de los hospitales militares británicos en Scutari (actual
+Üsküdar, Estambul). La prensa la convirtió en «la dama de la lámpara».
+
+Menos conocida es su faceta de \textbf{estadística}. A su vuelta utilizó
+los datos de mortalidad del ejército para demostrar que la mayoría de
+soldados morían por enfermedades evitables, no por heridas, y popularizó
+gráficos como el \textbf{diagrama de área polar} para convencer a
+políticos que no leían tablas. Fue la primera mujer elegida miembro de
+la Royal Statistical Society. Para ella, la estadística era un arma para
+la reforma.
+
+\href{https://es.wikipedia.org/wiki/Florence_Nightingale}{Florence
+Nightingale en Wikipedia}
+
+\end{tcolorbox}
+
+\begin{figure}[H]
+
+{\centering \includegraphics{../images/t4-nightingale.jpg}
+
+}
+
+\caption{Diagrama de las causas de la mortalidad del ejército en el
+Este, por Florence Nightingale.}
+
+\end{figure}%
+
+\subsubsection{La comparación como método de
+aprendizaje}\label{la-comparaciuxf3n-como-muxe9todo-de-aprendizaje}
+
+Tras la Segunda Guerra Mundial, Japón puso en marcha con Estados Unidos
+el \textbf{Programa de Productividad}. Desde 1955, miles de directivos,
+ingenieros y sindicalistas japoneses viajaron a EE. UU. para ver cómo
+trabajaban sus fábricas y oficinas. Cuando la financiación
+estadounidense terminó, las empresas japonesas siguieron pagando estos
+viajes de su bolsillo: aprender de los mejores se había convertido en
+una costumbre.
+
+Treinta años después, las empresas japonesas, con Toyota a la cabeza,
+superaban a las estadounidenses en productividad y calidad. Los alumnos
+habían superado a los maestros, y fue precisamente eso lo que puso
+contra las cuerdas a Xerox.
+
+\subsection{Comparar no es copiar}\label{comparar-no-es-copiar}
+
+Copiar y hacer benchmarking pueden parecer lo mismo, pero no lo son:
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Copiar
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Benchmarking
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\textbf{Qué se obtiene} & El resultado (un producto, un diseño) & El
+proceso que produce ese resultado \\
+\textbf{Cómo se obtiene} & Sin consentimiento, o desmontando el producto
+del otro & Con consentimiento e intercambio de información \\
+\textbf{Qué se entiende} & \emph{Qué} hace el otro & \emph{Cómo} y
+\emph{por qué} lo hace \\
+\textbf{Qué se hace después} & Reproducirlo tal cual & Adaptarlo al
+propio contexto y mejorarlo \\
+\end{longtable}
+
+\begin{tcolorbox}[enhanced jigsaw, leftrule=.75mm, colback=white, opacitybacktitle=0.6, bottomtitle=1mm, arc=.35mm, coltitle=black, colbacktitle=quarto-callout-important-color!10!white, bottomrule=.15mm, toprule=.15mm, colframe=quarto-callout-important-color-frame, left=2mm, breakable, opacityback=0, rightrule=.15mm, toptitle=1mm, titlerule=0mm, title=\textcolor{quarto-callout-important-color}{\faExclamation}\hspace{0.5em}{Espionaje industrial}]
+
+Obtener información de otra empresa sin su consentimiento no es
+benchmarking: es \textbf{espionaje industrial}. En España, apoderarse de
+datos o documentos para descubrir un secreto de empresa es delito (art.
+278 del Código Penal).
+
+El benchmarking se basa en la \textbf{reciprocidad}: el socio comparte
+información porque también aprende algo a cambio. Cuando se compara con
+competidores directos, se recurre a menudo a \textbf{terceros} que
+recogen los datos y los anonimizan, para que nadie vea la información
+confidencial del otro.
+
+\end{tcolorbox}
+
+\subsection{La formalización del benchmarking: Xerox,
+1979-1981}\label{la-formalizaciuxf3n-del-benchmarking-xerox-1979-1981}
+
+Se considera que entre \textbf{1979 y 1981} se establece en Xerox el
+primer procedimiento formal de benchmarking en una empresa: con nombre,
+pasos definidos y carácter continuo. En 1981 la dirección de Xerox lo
+declaró procedimiento estándar en toda la empresa.
+
+\begin{tcolorbox}[enhanced jigsaw, leftrule=.75mm, colback=white, opacitybacktitle=0.6, bottomtitle=1mm, arc=.35mm, coltitle=black, colbacktitle=quarto-callout-note-color!10!white, bottomrule=.15mm, toprule=.15mm, colframe=quarto-callout-note-color-frame, left=2mm, breakable, opacityback=0, rightrule=.15mm, toptitle=1mm, titlerule=0mm, title=\textcolor{quarto-callout-note-color}{\faInfo}\hspace{0.5em}{Robert Camp y la crisis de Xerox}]
+
+\begin{figure}[H]
+
+{\centering \includegraphics[width=0.3\textwidth,height=\textheight]{../images/t4-camp-portada.jpg}
+
+}
+
+\caption{Portada del libro de Robert C. Camp sobre Benchmarking}
+
+\end{figure}%
+
+\textbf{Robert C. Camp} fue el responsable de introducir el benchmarking
+en la logística de Xerox en 1981. Ingeniero civil por Cornell y doctor
+en logística, está considerado el padre del benchmarking moderno. En
+1989 publicó el libro de referencia de la disciplina.
+
+\textbf{El problema.} Xerox había creado el mercado de las
+fotocopiadoras y lo dominaba. A finales de los 70, fabricantes japoneses
+empezaron a vender máquinas de buena calidad \textbf{a un precio igual a
+lo que a Xerox le costaba fabricarlas}. Su cuota de mercado cayó del
+80\% al 18\%: la empresa estuvo a punto de desaparecer.
+
+\textbf{Cómo lo abordaron.}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Primero compraron las máquinas de la competencia y las
+  \textbf{desmontaron} para comparar sus características. Descubrieron
+  que eran buenas, pero no \emph{cómo} conseguían fabricarlas tan
+  baratas.
+\item
+  Para entenderlo, un equipo viajó a \textbf{Fuji-Xerox}, su filial
+  japonesa, a estudiar en detalle cómo trabajaban. Después estudiaron
+  también las operaciones de empresas competidoras. La respuesta no era
+  la mano de obra barata ni las subvenciones, sino \textbf{los procesos
+  de fabricación}.
+\item
+  Lo aprendido redujo rápidamente los costes sin perder calidad. El
+  éxito fue tal que extendieron el método a toda la empresa, y desde
+  allí se difundió en los años 80 a otras grandes empresas y, después,
+  al sector servicios.
+\end{enumerate}
+
+\textbf{Referencias}
+
+\begin{itemize}
+\tightlist
+\item
+  Camp, R. C. (1989). \emph{Benchmarking: The search for industry best
+  practices that lead to superior performance}. ASQC Quality Press.
+\item
+  Flower, J. (1993). The source {[}Entrevista a Robert Camp{]}.
+  \emph{The Healthcare Forum Journal}, 36(1).
+  \href{https://web.archive.org/web/20230807042416/people.well.com/~bbear/camp.html}{Leer
+  la entrevista}
+\end{itemize}
+
+\end{tcolorbox}
+
+\begin{tcolorbox}[enhanced jigsaw, leftrule=.75mm, colback=white, opacitybacktitle=0.6, bottomtitle=1mm, arc=.35mm, coltitle=black, colbacktitle=quarto-callout-important-color!10!white, bottomrule=.15mm, toprule=.15mm, colframe=quarto-callout-important-color-frame, left=2mm, breakable, opacityback=0, rightrule=.15mm, toptitle=1mm, titlerule=0mm, title=\textcolor{quarto-callout-important-color}{\faExclamation}\hspace{0.5em}{Definición}]
+
+Camp define el benchmarking como \textbf{el proceso continuo de medir
+nuestros productos, servicios y prácticas frente a los de la competencia
+o los de las organizaciones líderes}.
+
+Dentro de Xerox lo resumían así: \hl{encontrar e implantar las mejores
+prácticas}.
+
+\end{tcolorbox}
+
+\subsection{Qué se compara: productos, servicios y
+prácticas}\label{quuxe9-se-compara-productos-servicios-y-pruxe1cticas}
+
+Camp distingue tres cosas que se pueden comparar, y recomienda
+\textbf{empezar siempre por las prácticas}, porque son lo que realmente
+se puede cambiar.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Qué es
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Ejemplo en un supermercado
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\textbf{Proceso} & Lo que se hace & El cobro en caja \\
+\textbf{Paso del proceso} & Una de sus partes & Registrar los
+productos \\
+\textbf{Práctica} & \emph{Cómo} se hace ese paso & Escanear el código de
+barras (frente a teclear el precio a mano) \\
+\end{longtable}
+
+\begin{tcolorbox}[enhanced jigsaw, leftrule=.75mm, colback=white, opacitybacktitle=0.6, bottomtitle=1mm, arc=.35mm, coltitle=black, colbacktitle=quarto-callout-tip-color!10!white, bottomrule=.15mm, toprule=.15mm, colframe=quarto-callout-tip-color-frame, left=2mm, breakable, opacityback=0, rightrule=.15mm, toptitle=1mm, titlerule=0mm, title=\textcolor{quarto-callout-tip-color}{\faLightbulb}\hspace{0.5em}{Las bibliotecas, adelantadas}]
+
+Camp cuenta que el código de barras se puso a punto en los supermercados
+y que \textbf{bibliotecas y bancos de sangre lo implantaron antes que
+muchas grandes empresas industriales}. Si esas empresas hubieran hecho
+benchmarking fuera de su sector, se habrían ahorrado años.
+
+\end{tcolorbox}
+
+\subsection{Tipos de benchmarking}\label{tipos-de-benchmarking}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Tipo
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Con quién nos comparamos
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Ventaja
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Inconveniente
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\textbf{Interno} & Otras unidades de la misma organización & Datos
+accesibles, mismo contexto & Difícilmente aprenderemos algo radicalmente
+nuevo \\
+\textbf{Competitivo} & Competidores directos del mismo sector &
+Comparación muy directa & Reticencia a compartir información \\
+\textbf{Funcional} & Organizaciones de otro sector con una función
+parecida & Más apertura, menos actitud defensiva & Hay que adaptar lo
+aprendido \\
+\textbf{Genérico} & Quien haga mejor un proceso concreto, sea del sector
+que sea & Máximo potencial de innovación & Más difícil de identificar y
+de trasladar \\
+\end{longtable}
+
+\subsubsection{Ejemplos}\label{ejemplos}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Tipo
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Ejemplo (Xerox, según Camp)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Ejemplo en evaluación de la investigación
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\textbf{Interno} & Xerox tenía 65 distritos comerciales en EE. UU.
+haciendo lo mismo. ¿Por qué unos rendían más que otros? & Comparar la
+producción científica de distintos departamentos de una misma
+universidad \\
+\textbf{Competitivo} & Xerox frente a los fabricantes japoneses de
+fotocopiadoras, empezando por su propia filial, Fuji-Xerox & Una
+universidad frente a otras universidades públicas españolas \\
+\textbf{Funcional} & El almacén de Xerox frente al de L.L. Bean, una
+empresa de venta por catálogo & La oficina de transferencia de una
+universidad frente al departamento de transferencia de una empresa
+tecnológica \\
+\textbf{Genérico} & Para reducir errores en sus facturas, Xerox estudió
+a quienes emiten los documentos con menos errores: bancos y empresas de
+tarjetas de crédito & Para mejorar la evaluación de proyectos, estudiar
+cómo seleccionan las candidaturas organizaciones que reciben miles de
+solicitudes \\
+\end{longtable}
+
+\subsubsection{¿Por qué salir del propio
+sector?}\label{por-quuxe9-salir-del-propio-sector}
+
+Camp da dos razones:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Dentro del sector todos acaban haciendo lo mismo.} Si solo
+  miras a tus competidores, como mucho los alcanzarás, pero nunca los
+  adelantarás. Por eso Xerox llegó a hacer más del 80\% de su
+  benchmarking fuera de su sector.
+\item
+  \textbf{Menos actitud defensiva.} Si llevas al responsable de un
+  almacén al almacén de la competencia, se pone a la defensiva: «eso ya
+  lo probamos y no funcionaba». Si lo llevas al almacén de una empresa
+  de recambios de automóvil, no se siente amenazado y está dispuesto a
+  aprender.
+\end{enumerate}
+
+\begin{tcolorbox}[enhanced jigsaw, leftrule=.75mm, colback=white, opacitybacktitle=0.6, bottomtitle=1mm, arc=.35mm, coltitle=black, colbacktitle=quarto-callout-warning-color!10!white, bottomrule=.15mm, toprule=.15mm, colframe=quarto-callout-warning-color-frame, left=2mm, breakable, opacityback=0, rightrule=.15mm, toptitle=1mm, titlerule=0mm, title=\textcolor{quarto-callout-warning-color}{\faExclamationTriangle}\hspace{0.5em}{Adaptar, no trasplantar}]
+
+Xerox quiso imitar la garantía de L.L. Bean: si no estás satisfecho, te
+devolvemos el dinero. Pero los clientes de Xerox le dijeron que no
+querían el dinero: \textbf{querían que la máquina funcionara}.
+
+Xerox adaptó la idea: si en tres años el cliente no estaba satisfecho,
+le cambiaban la máquina las veces que hiciera falta. Una buena práctica
+de otro sector rara vez funciona tal cual; \hl{hay que adaptarla y, si
+se puede, superarla}.
+
+\end{tcolorbox}
+
+\subsection{El proceso de
+benchmarking}\label{el-proceso-de-benchmarking}
+
+Camp organizó el proceso en \textbf{10 pasos agrupados en 4 fases}:
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Fase
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Paso
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Pregunta clave
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\textbf{Planificación} & 1. Identificar qué se va a comparar & ¿Qué
+proceso queremos mejorar? \\
+& 2. Identificar con quién compararse & ¿Quién lo hace mejor? \\
+& 3. Decidir cómo recoger los datos y recogerlos & ¿Qué fuentes hay?
+¿Hay que visitar al socio? \\
+\textbf{Análisis} & 4. Determinar la brecha actual de rendimiento & ¿A
+qué distancia estamos? \\
+& 5. Proyectar el rendimiento futuro & Si no hacemos nada, ¿la distancia
+crecerá o se reducirá? \\
+\textbf{Integración} & 6. Comunicar los resultados y conseguir que se
+acepten & ¿Lo aceptan quienes tienen que cambiar? \\
+& 7. Establecer objetivos & ¿Qué queremos conseguir, y cuándo? \\
+\textbf{Acción} & 8. Elaborar planes de acción & ¿Qué hay que hacer
+exactamente? \\
+& 9. Implantar las acciones y hacer seguimiento & ¿Está funcionando? \\
+& 10. Recalibrar los benchmarks & ¿Siguen siendo los mejores? ¿Hay
+alguien mejor ahora? \\
+\end{longtable}
+
+Cuando el benchmarking se integra en los procesos habituales y se repite
+de forma continua, se alcanza una quinta fase, la \textbf{madurez}. Como
+dice Camp, en el benchmarking \hl{no hay línea de meta}.
+
+\subsubsection{Elegir con quién
+compararse}\label{elegir-con-quiuxe9n-compararse}
+
+El paso 2 es el más delicado. Xerox elaboraba una lista de 40 a 60
+posibles socios y la reducía a unos 6. Para decidir si un candidato
+merecía la pena, le pedía \textbf{un indicador general de rendimiento}
+(por ejemplo, pedidos preparados al día). Si la diferencia con Xerox era
+grande, era una buena señal.
+
+Es decir, los indicadores no son el objetivo del benchmarking, pero
+\hl{sirven para saber dónde mirar}.
+
+\begin{tcolorbox}[enhanced jigsaw, leftrule=.75mm, colback=white, opacitybacktitle=0.6, bottomtitle=1mm, arc=.35mm, coltitle=black, colbacktitle=quarto-callout-note-color!10!white, bottomrule=.15mm, toprule=.15mm, colframe=quarto-callout-note-color-frame, left=2mm, breakable, opacityback=0, rightrule=.15mm, toptitle=1mm, titlerule=0mm, title=\textcolor{quarto-callout-note-color}{\faInfo}\hspace{0.5em}{Qué comparar y cómo compararlo: dos ejemplos}]
+
+\textbf{Universidades.} Abrid el
+\href{https://www.scimagoir.com}{SCImago Institutions Rankings} y buscad
+la Universidad de Granada.
+
+\begin{itemize}
+\tightlist
+\item
+  ¿Con qué universidades aparece comparada? ¿Son comparables?
+\item
+  ¿Qué pasa con su posición si cambiáis el país, el sector o el
+  indicador?
+\item
+  ¿El ranking compara productos, servicios o prácticas?
+\end{itemize}
+
+\textbf{Medios de comunicación.} Abrid el
+\href{https://www.scimagomedia.com}{SCImago Media Rankings}.
+
+\begin{itemize}
+\tightlist
+\item
+  ¿Qué se está midiendo exactamente?
+\item
+  ¿Tiene sentido comparar un periódico generalista con un medio
+  especializado?
+\item
+  Si fuerais un medio, ¿os serviría este ranking para mejorar?
+\end{itemize}
+
+\textbf{Para los dos.} Ambos rankings se presentan a sí mismos como
+herramientas de \emph{benchmarking}. Según la definición de Camp, ¿lo
+son?
+
+\end{tcolorbox}
+
+\subsection{Tarea}\label{tarea}
+
+\textbf{¿Con quién comparar la Biblioteca del Colegio Máximo?}
+
+Primero lo discutimos en clase. Después lo incorporáis a la web del
+grupo.
+
+Para cada tipo de benchmarking, proponed \textbf{un socio} para la
+Biblioteca del Colegio Máximo:
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 12\tabcolsep) * \real{0.1429}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Tipo
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Socio
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Qué se compara
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+¿Producto, servicio o práctica?
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Por qué este socio
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Indicador para validar el socio
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Fuente de los datos
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Interno & & & & & & \\
+Competitivo & & & & & & \\
+Funcional & & & & & & \\
+Genérico & & & & & & \\
+\end{longtable}
+
+Recordad la pregunta de control del Tema 3: \emph{si cerrara el Colegio
+Máximo, ¿esto seguiría existiendo?} Algunos socios tendrán sentido para
+el Colegio Máximo y otros solo para el conjunto de la BUG.
+
+\textbf{Antes de dar la tarea por terminada}, comprobad:
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  ¿Hay un socio para cada uno de los cuatro tipos?
+\item[$\square$]
+  ¿Está claro en cada caso si se compara un producto, un servicio o una
+  práctica?
+\item[$\square$]
+  ¿Hay al menos una práctica (no solo resultados)?
+\item[$\square$]
+  ¿Cada socio tiene un indicador y una fuente de datos que existan de
+  verdad?
+\end{itemize}
+
+\textbf{Entrega.} Commit en la web del grupo, cada una con su usuario.
+
+
+
+
+\end{document}
